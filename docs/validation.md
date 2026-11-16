@@ -2,6 +2,15 @@
 
 > 历史记录中的旧包名、版本、安装路径和现场测试结果仅描述当时的环境；不代表当前合并版已完成同样的现场验收。当前安装与迁移方式以根目录 README 为准。
 
+## 新版 Host API 与标签重叠修复（1.3.5，2026-11-16）
+
+- 当前安装的 DSH CLI 为 `0.2.2-rc.3`，Host Electron 为 `44.7.0`。从本机当前 ASAR 核实：AgentRegistry 已移除 `roots()`，通过 `list()` 枚举所有 live agents；官方以 `session.header.origin === "subagent"` 区分子代理，普通 fork 不能因含 `parentSession` 而被排除。插件保留旧 `roots()` 优先分支，新版使用 `list()` 过滤，并使用新版 `turnBoundaryOf()` 恢复未决请求（旧版回退 projection）。
+- 新增新版/旧版完整 Host 用例及真实安装模块隔离集成：186/186 单元与集成测试通过、无跳过。设置 `DSH_TEST_ELECTRON` 与 `DSH_TEST_HOST_ROOT` 后，直接加载实际 Cordis、AgentRegistry、Session、SessionProjectionRegistry、UserQuestionService 和标题投影；验证根会话/子代理/fork、生命周期、已有及延迟恢复的审批/提问、PTC continued 问答、标题变化及清理。该用例仅 stub transport 和 helper，不连接当前 Host 或用户会话。
+- 新版原生标签按钮具有 `margin: -10px -10px 0`，配合 32px 间距；主题改成 6px 间距却继承负 margin，造成 14px 重叠及错误命中。修复仅对 Windows 会话主题标签设置 `margin: 0`，实际间距恢复为 6px，普通 Web 原生布局保持不变。
+- 真实 Chromium 离线布局回归：新测试覆盖 360/389/500/900px、明暗主题、html/body Windows 标记与 Web、短标签及长标签，共 48 组合/576 断言；修复前 128 项断言失败，修复后全通过。检查真实指针点击、命中区域、焦点、标题/PTC与标签行分离和阅读区域样式。连同既有布局测试共 839 项通过。
+- `npm run check`、`git diff --check`、轻量打包通过；正式 tgz 约 6.48 MB、21 个文件。隔离安装后全部 21 文件与源码逐字节一致，Host ESM 可导入。用实际 Host 执行器启动该安装中的真实桌宠代码，收到 `BRIDGE_READY`，正常关闭；使用独立临时偏好目录，无正式偏好修改。
+- **验证边界：**布局截图是依据当前 Host DOM/CSS 构造的真实 Chromium fixture，不是用户当前 GUI 会话截图；未在当前运行 Host 内安装替换或重启，未做完整真实用户会话的端到端交互验收。更新正式插件后需完整重启 Host；npm 发布状态以 registry 核验为准。
+
 ## 空白底板修复（1.3.4，2026-11-03）
 
 - 合入 `fix-empty-surfaces-lab` 的 issue #1 / #2 修复：空流程节点不再绘制底板，空会话只保留布局控件时不再绘制整行底色；移动端卡片同步应用非空条件。

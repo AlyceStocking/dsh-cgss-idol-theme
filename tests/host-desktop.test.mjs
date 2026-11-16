@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test as nodeTest } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 import { apply, installDesktop } from '../lib/index.js';
 import { DesktopState } from '../lib/desktop-state.js';
@@ -7,18 +7,31 @@ import { CARDS } from '../lib/assets.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 
-// Match the installed Host contracts: subject-first Session events, scoped Agent
-// payloads, explicit runtime roots, and onChanged(session, key, value, asOfSeq).
-function host({ roots = [], children = [], profile = 'desktop', initial = new Map() } = {}) {
+// Exercise both the legacy roots() registry and the installed list()/origin
+// contract. Event payloads and onChanged(session, key, value, asOfSeq) are shared.
+function createHost({ roots = [], children = [], profile = 'desktop', initial = new Map(), api = 'current' } = {}) {
+  for (const child of children) child.session.header.origin = 'subagent';
   const events = new Map(), projectionListeners = new Set(), routes = new Map(), effects = [];
   const values = new Map(initial), warnings = [], sent = [];
   const agents = new Map([...roots, ...children].map(agent => [agent.id, agent]));
   let callbacks, closeCount = 0;
   const services = {
     profileContext: { name: profile }, webServer: {},
-    agents: { roots: () => [...roots], get: id => agents.get(id) },
+    agents: {
+      get: id => agents.get(id),
+      ...(api === 'legacy' ? {
+        roots: () => [...roots],
+        list() { throw new Error('Legacy roots() must remain authoritative when both methods exist'); },
+      } : {
+        list: () => [...agents.values()],
+        turnBoundaryOf: session => values.get(session.id)?.turnBoundary,
+      }),
+    },
     sessionProjections: {
-      stateOf(session, key) { return values.get(session.id)?.[key]; },
+      stateOf(session, key) {
+        assert.ok(api !== 'current' || key !== 'turnBoundary', 'current Host uses agents.turnBoundaryOf()');
+        return values.get(session.id)?.[key];
+      },
       onChanged(listener) {
         projectionListeners.add(listener);
         return () => projectionListeners.delete(listener);
@@ -85,6 +98,10 @@ function agent(id, { status = 'idle', events = [], parentSession } = {}) {
 const questionView = active => ({ questions: { active, settled: [] } });
 const noticeKeys = state => state.snapshot().notices.map(notice => notice.key).sort();
 
+for (const api of ['legacy', 'current']) {
+const test = (name, ...args) => nodeTest(`${api}: ${name}`, ...args);
+const host = options => createHost({ ...options, api });
+
 test('RPC registration passes the consumer owner explicitly and avoids the scoped provider facade', async () => {
   const h = host();
   try {
@@ -96,7 +113,7 @@ test('RPC registration passes the consumer owner explicitly and avoids the scope
 });
 
 test('root Agents from different sessions are monitored; live children are excluded and resumed forks remain roots', async t => {
-  const first = agent('session-a'), resumed = agent('session-fork', { parentSession: 'session-old' });
+  const first = agent('session-a'), resumed = agent('session-fork', { parentSession: first.id });
   const child = agent('session-child', { status: 'running', parentSession: first.id });
   const h = host({ roots: [first, resumed], children: [child] });
   t.after(() => h.dispose());
@@ -138,6 +155,27 @@ test('startup joins legacy open calls, continued question projections and unmatc
   assert.deepEqual(noticeKeys(h.state), ['approval:waiting', 'question:continued', 'question:legacy']);
   assert.ok(h.state.snapshot().notices.every(notice => notice.title === '会话标题' && notice.persistent));
   assert.equal(h.state.snapshot().runningCount, 1);
+});
+
+test('resumed roots created after plugin activation restore open-turn approvals and questions', t => {
+  const h = host();
+  t.after(() => h.dispose());
+  const resumed = agent('session-late', { status: 'running', parentSession: 'old-parent', events: [
+    { type: 'turn/start', data: { turn: 1 } },
+    { type: 'approval/asked', data: { id: 'late-approval' } },
+    { type: 'tool/call', data: { name: 'ask_user_question', callId: 'late-question' } },
+  ] });
+  h.project(resumed.session, 'turnBoundary', { openTurnStartSeq: 0 });
+  h.project(resumed.session, 'userQuestions', questionView([{ callId: 'continued', state: 'continued' }]));
+  h.roots.push(resumed); h.agents.set(resumed.id, resumed);
+  h.emit('agent/created', { agent: resumed, source: 'resume' });
+  assert.deepEqual(noticeKeys(h.state), ['approval:late-approval', 'question:continued', 'question:late-question']);
+  assert.equal(h.state.snapshot().runningCount, 1);
+  h.roots.splice(h.roots.indexOf(resumed), 1); h.agents.delete(resumed.id);
+  h.emit('agent/disposed', { agent: resumed });
+  h.emit('agent/status', { agent: resumed, status: 'running' });
+  assert.equal(h.state.snapshot().runningCount, 0, 'removed roots are not resurrected by stale status events');
+  assert.deepEqual(h.warnings, []);
 });
 
 test('late tool results and answered projections clear only their question; unrelated pending requests survive', t => {
@@ -287,5 +325,17 @@ test('helper exit restores browser state and dispose removes observers and close
 test('apply leaves the ordinary web profile unchanged', () => {
   let touched = false;
   apply({ get(name) { assert.equal(name, 'profileContext'); return { name: 'web' }; }, on() { touched = true; } });
+  assert.equal(touched, false);
+});
+}
+
+nodeTest('unknown Agent registry fails clearly before attaching observers or starting a helper', () => {
+  let touched = false;
+  const ctx = {
+    get: name => name === 'agents' ? {} : undefined,
+    on() { touched = true; },
+    effect() { touched = true; },
+  };
+  assert.throws(() => installDesktop(ctx, { startHelper() { touched = true; } }), /Unsupported agents registry: expected roots\(\) or list\(\)/);
   assert.equal(touched, false);
 });

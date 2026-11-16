@@ -22,6 +22,19 @@ test('reading surfaces keep primary and secondary text above 4.5:1 over any back
   }
 });
 
+test('Windows conversation pills reset native hit-target margins without restyling other tabs', () => {
+  const theme = loadTheme();
+  const css = [...theme.styles][0].textContent;
+  const rule = css.split('\n').find(line => line.includes(' [data-conversation-tabs] [role=tab] {'));
+  assert.ok(rule, 'conversation tab rule exists');
+  assert.ok(rule.startsWith('[data-slot="conversation.header"] > header[data-window-drag]:has([data-conversation-tabs]):where([data-windows-titlebar] *)'));
+  assert.match(rule, /margin: 0;/);
+  assert.match(rule, /min-height: 28px;/);
+  assert.match(rule, /padding: 6px 12px;/);
+  assert.equal(css.split('\n').some(line => /^\[role=tab\]/.test(line)), false, 'no global tab geometry override');
+  theme.dispose();
+});
+
 test('disposing plugin removes its styles and token overrides', () => {
   const theme = loadTheme();
   assert.equal(theme.styles.size, 1);
