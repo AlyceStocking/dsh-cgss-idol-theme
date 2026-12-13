@@ -17,6 +17,7 @@ let currentNotices = { persistent: [], transient: null, queuedCount: 0 };
 let flipSequence = 0, flipPending = 0, outfitPending = 0, flipping = false, lastNoticeSignature = '';
 let dialogueTimer, longPressTimer, clickTimer, pointer, regionFrame = 0;
 let runningCount = 0, greeted = false;
+let talkMinutes, talkTimer;
 const NOTICE_KIND_LABEL = { question: '需要你回答', approval: '需要审批', completed: '本轮完成', error: '本轮失败', aborted: '本轮中止' };
 let spriteRequest = 0, appearanceRequest = 0, requestedSpriteUrl = '';
 
@@ -95,7 +96,7 @@ function refreshPreferences() {
     stamp.hidden = !source;
     if (source) stamp.src = source; else stamp.removeAttribute('src');
   }
-  pet.setAttribute?.("aria-label", "与" + character.name + "互动；双击换装，长按设置");
+  pet.setAttribute?.("aria-label", "与" + character.name + "互动；双击换装，右键打开小屋与桌宠菜单，长按设置");
   if (renderedCharacter !== character.id) { renderedCharacter = character.id; renderChoices(); idolPicker.setSelected(character.id, true); }
   const url = spriteUrl(preferences);
   if (requestedSpriteUrl !== url) {
@@ -160,6 +161,7 @@ function acceptState(packet) {
   const switched = next.characterId !== preferences.characterId;
   preferences = next; currentNotices = packet.notices;
   if (Number.isInteger(packet.runningCount)) runningCount = packet.runningCount;
+  if (!settingsOnly) scheduleTalk(packet.talkMinutes ?? 10);
   syncAccent();
   refreshPreferences(); renderNotices();
   if (!settingsOnly && switched) say(sceneLine('stamina'));
@@ -172,7 +174,7 @@ function acceptState(packet) {
     sprites.retainWarm?.(urls);
     sprites.warm(urls);
   }
-  const running = element('running'); running.hidden = packet.runningCount === 0; running.textContent = sceneLine('event') || PLACEHOLDER;
+  const running = element('running'); running.hidden = runningCount === 0; running.textContent = `运行中 · ${runningCount}`;
   if (!settingsOnly && packet.layout) acceptLayout(packet.layout); else layoutPanels();
   if (Number.isInteger(packet.flipSequence) && packet.flipSequence > flipSequence) {
     flipPending += packet.flipSequence - flipSequence; flipSequence = packet.flipSequence; performFlip();
@@ -205,10 +207,11 @@ function syncAccent() {
 }
 
 function say(text) {
-  if (!text) return;
+  if (!text || !notices.hidden || settingsOnly) return;
   dialogue.textContent = text; dialogue.hidden = false;
   layoutPanels();
-  clearTimeout(dialogueTimer); dialogueTimer = setTimeout(() => { dialogue.hidden = true; layoutPanels(); }, 3200);
+  const duration = Math.min(15000, Math.max(3200, 1500 + Array.from(text).length * 180));
+  clearTimeout(dialogueTimer); dialogueTimer = setTimeout(() => { dialogue.hidden = true; layoutPanels(); }, duration);
 }
 function sceneLine(key) {
   return sceneText(preferences.characterId, key);
@@ -289,24 +292,32 @@ window.addEventListener('blur', cancelPointer);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !event.isComposing && event.keyCode !== 229) setPanel(false);
   if (event.target === pet && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); interact(); }
-  if (event.target === pet && event.key === 'ContextMenu') { event.preventDefault(); setPanel(); }
+  // Leave ContextMenu and Shift+F10 to Chromium's native context-menu event.
 });
 if (settingsOnly) {
   document.title = '偶像 · 选择面板';
   desktop.classList.add('settings-window'); settings.hidden = false; petWrap.hidden = true;
 }
-api.onState(acceptState);
-api.onLayout(acceptLayout);
-// Every ten minutes the pet says something on its own; a task-dependent scene takes 30% of those.
-if (!settingsOnly) setInterval(() => {
-  if (flipping) return;
+function scheduleTalk(minutes) {
+  if (minutes === talkMinutes || ![0, 5, 10, 30].includes(minutes)) return;
+  talkMinutes = minutes;
+  clearInterval(talkTimer);
+  if (minutes) talkTimer = setInterval(autoTalk, minutes * 60_000);
+}
+function autoTalk() {
+  if (flipping || !notices.hidden || !dialogue.hidden) return;
   const speaker = getCharacter(preferences.characterId);
   const scene = runningCount > 0 ? 'treadmill' : 'stamina';
   const picked = sceneText(speaker.id, scene);
   say(Math.random() < 0.3 && picked ? picked : nextLine(speaker, speaker.outfitIds[preferences.cardIndex]));
-}, 600_000);
+}
+if (!settingsOnly) api.onRoom(key => {
+  if (['bed', 'aroma', 'doll', 'dresser', 'treadmill', 'stand'].includes(key)) say(sceneLine(key));
+});
+api.onState(acceptState);
+api.onLayout(acceptLayout);
 window.addEventListener('resize', layoutPanels);
 refreshPreferences(); reportRegions();
 const initial = await api.ready(); acceptState(initial);
 // The pet's idle movement is at most six pixels; keep the cursor mask aligned.
-setInterval(reportRegions, 80);
+if (!settingsOnly) setInterval(reportRegions, 80);

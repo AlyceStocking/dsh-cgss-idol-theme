@@ -112,23 +112,24 @@ function controlledCache(initialUrl) {
   };
 }
 
-async function harness(mode = 'pet') {
+async function harness(mode = 'pet', { initial = {}, sceneText = characters.sceneText } = {}) {
   const clock = new Clock(), cache = controlledCache(sprite(7));
   const ids = ['settings-header', 'pet', 'pet-wrap', 'desktop', 'notices', 'notice-list', 'notice-heading', 'settings', 'dialogue', 'fallback', 'running', 'close-settings', 'toggle-sign', 'toggle-mobamas', 'outfits', 'backgrounds', 'character-search', 'idol-picker', 'character-options', 'character-favorite', 'character-empty', 'character-status'];
   const nodes = Object.fromEntries(ids.map(id => [id, new Element(id)]));
   for (const id of ['notices', 'settings', 'dialogue', 'fallback', 'running']) nodes[id].hidden = true;
   let preferences = { cardIndex: 7, petitIndex: 0, bg: assets.CARDS[23].url, showSign: true, showMobamas: false };
-  let stateListener;
+  let stateListener, roomListener;
   const updates = [], panels = [], panelDrags = [];
   const packet = () => ({ preferences: { ...preferences }, notices: { persistent: [], transient: null, queuedCount: 0 }, runningCount: 0, flipSequence: 0, newlyShown: [] });
   const api = {
     mode, panelDrag(...args) { panelDrags.push(args); }, panel(open) { panels.push(open); },
-    onState(listener) { stateListener = listener; }, onLayout() {}, ready: async () => packet(),
+    onState(listener) { stateListener = listener; }, onRoom(listener) { roomListener = listener; },
+    onLayout() {}, ready: async () => ({ ...packet(), ...initial }),
     setPreferences(value) { preferences = plain(value); updates.push({ at: clock.now, preferences }); stateListener(packet()); },
     setRegions() {}, shown() {}, drag() {}, openSession() {},
   };
   const sandbox = {
-    __assets: characters, __cache: cache, createIdolPicker: options => createIdolPicker({ ...options, eventTarget: undefined }),
+    __assets: { ...characters, sceneText }, __cache: cache, createIdolPicker: options => createIdolPicker({ ...options, eventTarget: undefined }),
     window: { yukimiDesktop: api, addEventListener() {} },
     document: { getElementById: id => nodes[id], createElement: () => new Element(), addEventListener() {} },
     innerWidth: 360, innerHeight: 600, getComputedStyle: () => ({ transform: 'none' }),
@@ -144,6 +145,8 @@ async function harness(mode = 'pet') {
   assert.equal(nodes.pet.src, sprite(7), 'the initial decoded sprite must be visible');
   return {
     clock, cache, nodes, updates, panels, panelDrags,
+    room(key) { roomListener(key); },
+    packet(fields) { stateListener({ ...packet(), ...fields }); },
     get preferences() { return preferences; },
     async doubleClick() {
       nodes.pet.dispatch('pointerdown'); nodes.pet.dispatch('pointerup');
@@ -162,6 +165,98 @@ async function harness(mode = 'pet') {
     select(cardIndex) { nodes.outfits.children[cardIndex].dispatch('click'); },
     state(patch) { preferences = { ...preferences, ...patch }; stateListener(packet()); },
   };
+}
+
+test('room actions use only the six room scenes of the currently selected idol', async () => {
+  const h = await harness('pet', { initial: { talkMinutes: 0 } });
+  for (const characterId of ['yukimi', 'arisu']) {
+    h.state({ characterId, cardIndex: 0, petitIndex: 0 });
+    for (const key of ['bed', 'aroma', 'doll', 'dresser', 'treadmill', 'stand']) {
+      h.room(key);
+      assert.equal(h.nodes.dialogue.hidden, false);
+      assert.equal(h.nodes.dialogue.textContent, characters.sceneText(characterId, key));
+    }
+  }
+  await h.clock.advance(30_000);
+  for (const key of ['morning', 'pushBusiness', '__proto__', 'missing', null, ['bed']]) {
+    h.room(key);
+    assert.equal(h.nodes.dialogue.hidden, true, `ignored ${key}`);
+  }
+  assert.deepEqual(h.updates, []);
+});
+
+test('room dialogue grants long lines more reading time and cancels stale expiry', async () => {
+  const h = await harness('pet', { sceneText: (_, key) => key === 'bed' ? '短' : '长'.repeat(65) });
+  const { dialogue } = h.nodes;
+  h.room('bed');
+  await h.clock.advance(3199);
+  assert.equal(dialogue.hidden, false);
+  while (!dialogue.hidden && h.clock.now < 20_000) await h.clock.advance(100);
+  assert.equal(dialogue.hidden, true);
+  const shortLifetime = h.clock.now;
+  h.room('bed');
+  await h.clock.advance(3000);
+  h.room('aroma');
+  await h.clock.advance(shortLifetime);
+  assert.equal(dialogue.hidden, false);
+  await h.clock.advance(30_000);
+  assert.equal(dialogue.hidden, true);
+});
+
+test('the running badge shows live counts and disappears at zero', async () => {
+  const h = await harness();
+  for (const runningCount of [3, 1, 0]) {
+    h.packet({ runningCount });
+    assert.equal(h.nodes.running.hidden, runningCount === 0);
+    if (runningCount) assert.equal(h.nodes.running.textContent, `运行中 · ${runningCount}`);
+  }
+});
+
+test('auto talk defaults to ten minutes, skips unchanged settings and reschedules on change', async () => {
+  const h = await harness();
+  const minute = 60_000;
+  for (const minutes of [10, 5, 30]) {
+    if (minutes !== 10) h.packet({ talkMinutes: minutes });
+    // Sample each minute to detect a stale interval even if its bubble expires before the deadline.
+    for (let elapsed = 1; elapsed < minutes; elapsed++) {
+      await h.clock.advance(minute);
+      assert.equal(h.nodes.dialogue.hidden, true, `${minutes} min: early at ${elapsed}`);
+      h.packet({ talkMinutes: minutes, runningCount: elapsed });
+    }
+    await h.clock.advance(minute - 1);
+    assert.equal(h.nodes.dialogue.hidden, true);
+    await h.clock.advance(1);
+    assert.equal(h.nodes.dialogue.hidden, false, `due at ${minutes} min`);
+  }
+  h.packet({ talkMinutes: 0 });
+  for (let i = 0; i < 3; i++) {
+    await h.clock.advance(10 * minute);
+    assert.equal(h.nodes.dialogue.hidden, true);
+  }
+  h.packet({ talkMinutes: 5 });
+  await h.clock.advance(5 * minute);
+  assert.equal(h.nodes.dialogue.hidden, false);
+});
+
+for (const persistent of [true, false]) {
+  test(`${persistent ? 'pending' : 'transient'} notice blocks greeting, switch, room, auto and click dialogue`, async () => {
+    const notice = { id: 'n1', sessionId: 's1', kind: persistent ? 'question' : 'completed', title: 'Test', text: 'Notice', persistent };
+    const initial = { talkMinutes: 5, notices: { persistent: persistent ? [notice] : [], transient: persistent ? null : notice, queuedCount: 0 } };
+    const h = await harness('pet', { initial });
+    const { dialogue, notices, pet } = h.nodes;
+    assert.equal(notices.hidden, false);
+    assert.equal(dialogue.hidden, true);
+    h.packet({ ...initial, preferences: { characterId: 'arisu' } });
+    assert.equal(dialogue.hidden, true);
+    h.room('doll');
+    assert.equal(dialogue.hidden, true);
+    await h.clock.advance(300_000);
+    assert.equal(dialogue.hidden, true);
+    pet.dispatch('pointerdown'); pet.dispatch('pointerup');
+    await h.clock.advance(300);
+    assert.equal(dialogue.hidden, true);
+    assert.equal(notices.hidden, false);
+  });
 }
 
 test('switching character waits for decode and rebuilds only the selected wardrobe', async () => {
