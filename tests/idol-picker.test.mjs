@@ -201,7 +201,7 @@ test('orange star toggles persist across fresh loads and favorites lead in origi
   assert.equal(p.favorite().props['aria-pressed'], false);
   p.favorite().props.onClick();
   assert.equal(p.favorite().props['aria-pressed'], true);
-  assert.equal(p.favorite().props.style.color, '#c65d00');
+  assert.equal(p.favorite().props.style.color, 'var(--yukimi-favorite)');
   assert.equal(text(p.favorite()), '★');
   assert.deepEqual(JSON.parse(storage.getItem(STORAGE_KEY)), ['arisu', 'uzuki', 'yukimi']);
   assert.equal('favorites' in p.theme.preferences.getSnapshot(), false);

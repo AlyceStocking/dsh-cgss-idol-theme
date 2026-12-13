@@ -1,5 +1,6 @@
 // Build the approved 190-idol scope from checked-in metadata; no network at build time.
 import { readFile, writeFile } from 'node:fs/promises';
+import { identityOf, paletteOf } from './palette.mjs';
 const directory = new URL('../research/roster/', import.meta.url);
 const { roster } = JSON.parse(await readFile(new URL('index.json', directory), 'utf8'));
 const root = 'https://patchwiki.biligame.com/images/imascg/';
@@ -9,13 +10,13 @@ let dialogue = {}, serifu = {}, visual = {};
 try { dialogue = JSON.parse(await readFile(new URL('lines.json', directory), 'utf8')).lines ?? {}; } catch { /* no common dialogue collected yet */ }
 try { serifu = JSON.parse(await readFile(new URL('serifu.json', directory), 'utf8')).blocks ?? {}; } catch { /* no per-outfit dialogue collected yet */ }
 try { visual = JSON.parse(await readFile(new URL('visual.json', directory), 'utf8')).characters ?? {}; } catch { /* no accent or sticker metadata yet */ }
-const lighten = (hex, ratio) => '#' + [1, 3, 5].map(index => Math.round(parseInt(hex.slice(index, index + 2), 16) * (1 - ratio) + 255 * ratio).toString(16).padStart(2, '0')).join('');
 const visualOf = person => {
   const entry = visual[person.page];
-  if (!entry?.colour || !/^#[0-9a-f]{6}$/i.test(entry.colour)) return null;
+  const identity = identityOf(person, entry?.colour?.toLowerCase());
+  const palette = paletteOf(identity);
   const stamp = (entry.stamps ?? []).find(file => /Mobamas贴纸/.test(file.label) && file.size < 200 * 1024) ?? (entry.stamps ?? [])[0];
   const anim = (entry.anims ?? []).find(file => /\.gif$/i.test(file.title) && file.size <= 160 * 1024) ?? null;
-  return { accent: entry.colour.toLowerCase(), accentDark: lighten(entry.colour, .45), ...(stamp?.url ? { stamp: stamp.url } : {}), ...(anim?.url ? { anim: anim.url } : {}) };
+  return { accent: identity.primary, accentDark: palette.dark.brand, palette, ...(stamp?.url ? { stamp: stamp.url } : {}), ...(anim?.url ? { anim: anim.url } : {}) };
 };
 const linesOf = person => (dialogue[person.page] ?? []).map(entry => entry?.text).filter(text => typeof text === 'string' && text.length > 1 && text.length <= 120);
 const scenesOf = person => Object.fromEntries((dialogue[person.page] ?? []).filter(entry => entry?.scene && typeof entry.text === 'string' && entry.text.length > 1).map(entry => [entry.scene, entry.text]));
@@ -24,6 +25,7 @@ const defer = (person, issue) => { issues.push({ name: person.page, issue, unava
 const aliases = { arisu: 'tachibana arisu 橘ありす' };
 const trusted = file => file?.info?.url?.startsWith(root) && /^image\//.test(file.info.mime);
 for (const person of roster) {
+  const visualEntry = visualOf(person); // Validate even the two deferred entries.
   const sample = JSON.parse(await readFile(new URL(encodeURIComponent(person.page) + '.json', directory), 'utf8'));
   if (sample.error) { defer(person, sample.error); continue; }
   const { files, stem, id } = sample;
@@ -61,8 +63,7 @@ for (const person of roster) {
   if (Object.keys(scenes).length) characterScenes[id] = scenes;
   const outfitLines = Object.fromEntries(Object.entries(serifuOf(person)).filter(([outfit]) => availableOutfits.has(outfit)));
   if (Object.keys(outfitLines).length) characterSerifu[id] = outfitLines;
-  const visualEntry = visualOf(person);
-  if (visualEntry) characterVisual[id] = visualEntry;
+  characterVisual[id] = visualEntry;
   // Preserve Yukimi's established ordering/defaults and legacy preferences.
   if (id !== 'yukimi') characters[id] = character;
 }

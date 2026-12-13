@@ -66,6 +66,7 @@
   },
   "devDependencies": {
     "@electron/packager": "20.3.0",
+    "culori": "4.0.2",
     "electron": "44.5.1"
   },
   "engines": {

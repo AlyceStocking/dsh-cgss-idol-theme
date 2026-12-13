@@ -205,5 +205,6 @@ test('desktop markup and renderer use one combobox and explicitly independent lo
   assert.match(html, /与 Web 端独立/);
   assert.ok(renderer.includes('idolPicker.setSelected(preferences.characterId, true)'));
   assert.ok(renderer.includes('idolPicker.setSelected(character.id, true)'));
-  assert.ok(css.includes('#character-favorite.is-favorite, .idol-option-star { color: #de7900;'));
+  assert.ok(css.includes('#character-favorite.is-favorite, .idol-option-star { color: var(--idol-favorite);'));
+  assert.ok(css.includes('#close-settings:focus-visible { outline-color: var(--idol-onBrand);'));
 });

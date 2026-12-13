@@ -160,7 +160,7 @@ function acceptState(packet) {
   const switched = next.characterId !== preferences.characterId;
   preferences = next; currentNotices = packet.notices;
   if (Number.isInteger(packet.runningCount)) runningCount = packet.runningCount;
-  syncAccent();
+  if (switched) syncAccent();
   refreshPreferences(); renderNotices();
   if (!settingsOnly && switched) say(sceneLine('stamina'));
   if (!settingsOnly && !greeted) { greeted = true; say(greetingLine()); }
@@ -201,8 +201,13 @@ function syncAccent() {
   const style = document.documentElement && document.documentElement.style;
   if (!style) return;
   const visual = visualOf(preferences.characterId);
-  style.setProperty('--yukimi-accent', visual.accent ?? '#171c8f');
+  const { light, dark } = visual.palette;
+  style.setProperty('--yukimi-accent', visual.accent);
+  for (const key of Object.keys(light)) {
+    style.setProperty(`--idol-${key}`, `light-dark(${light[key]}, ${dark[key]})`);
+  }
 }
+syncAccent();
 
 function say(text) {
   if (!text) return;

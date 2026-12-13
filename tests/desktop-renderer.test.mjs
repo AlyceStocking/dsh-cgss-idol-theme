@@ -130,7 +130,7 @@ async function harness(mode = 'pet') {
   const sandbox = {
     __assets: characters, __cache: cache, createIdolPicker: options => createIdolPicker({ ...options, eventTarget: undefined }),
     window: { yukimiDesktop: api, addEventListener() {} },
-    document: { getElementById: id => nodes[id], createElement: () => new Element(), addEventListener() {} },
+    document: { documentElement: new Element('html'), getElementById: id => nodes[id], createElement: () => new Element(), addEventListener() {} },
     innerWidth: 360, innerHeight: 600, getComputedStyle: () => ({ transform: 'none' }),
     DOMMatrixReadOnly: class { m11 = 1; },
     setTimeout: (callback, delay = 0) => clock.schedule(callback, delay), clearTimeout: id => clock.clear(id),
@@ -143,7 +143,7 @@ async function harness(mode = 'pet') {
   await flush();
   assert.equal(nodes.pet.src, sprite(7), 'the initial decoded sprite must be visible');
   return {
-    clock, cache, nodes, updates, panels, panelDrags,
+    clock, cache, nodes, updates, panels, panelDrags, colors: sandbox.document.documentElement.style,
     get preferences() { return preferences; },
     async doubleClick() {
       nodes.pet.dispatch('pointerdown'); nodes.pet.dispatch('pointerup');
@@ -163,6 +163,19 @@ async function harness(mode = 'pet') {
     state(patch) { preferences = { ...preferences, ...patch }; stateListener(packet()); },
   };
 }
+
+test('U149 pet and settings use both system schemes from the committed identity', async () => {
+  for (const mode of ['pet', 'settings']) {
+    const h = await harness(mode);
+    for (const characterId of ['yukimi', 'momoka', 'miria', 'yukimi']) {
+      h.state(characters.normalizeAppearance({ characterId }));
+      const { light, dark } = characters.visualOf(characterId).palette;
+      for (const key of Object.keys(light)) {
+        assert.equal(h.colors[`--idol-${key}`], `light-dark(${light[key]}, ${dark[key]})`);
+      }
+    }
+  }
+});
 
 test('switching character waits for decode and rebuilds only the selected wardrobe', async () => {
   const h = await harness();
