@@ -1,7 +1,36 @@
 import { DEFAULT_APPEARANCE, normalizeAppearance } from '../lib/characters.js';
+import { profiles } from './profiles.js';
 
 export const WINDOW_SIZE = Object.freeze({ width: 360, height: 600 });
 export const PET_SIZE = 170;
+export const sizes = [96, 128, PET_SIZE, 220, 280];
+export const intervals = [5, 10, 30, 0];
+export const rooms = { bed: '休息 · 床', aroma: '香薰', doll: '娃娃', dresser: '梳妆台', treadmill: '跑步机', stand: '小屋待机' };
+
+export function desktopOptions(input) {
+  return {
+    size: sizes.includes(input?.size) ? input.size : PET_SIZE,
+    talkMinutes: intervals.includes(input?.talkMinutes) ? input.talkMinutes : 10,
+    privacy: input?.privacy === true,
+  };
+}
+
+export function profileLines(name, date = new Date()) {
+  const info = profiles[name];
+  if (!info) return [name];
+  const today = `${date.getMonth() + 1}月${date.getDate()}日`;
+  return [`${name} · ${info.group}`, info.birthday && `${today === info.birthday ? '今天生日！' : '生日'}  ${info.birthday}`,
+    info.home && `出身  ${info.home}`, info.hobby && `兴趣  ${info.hobby}`].filter(Boolean);
+}
+
+export function displayedNotices(snapshot, privacy) {
+  // The title can occur inside the translated line too. Never send either in private mode.
+  const project = notice => !privacy || !notice ? notice : {
+    id: notice.id, sessionId: notice.sessionId, kind: notice.kind, persistent: notice.persistent,
+    title: '会话已隐藏', text: '点击返回 Harness 查看',
+  };
+  return { persistent: snapshot.persistent.map(project), transient: project(snapshot.transient), queuedCount: snapshot.queuedCount };
+}
 export const DEFAULT_PREFERENCES = DEFAULT_APPEARANCE;
 const kinds = new Set(['question', 'approval', 'completed', 'error', 'aborted']);
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -52,12 +81,12 @@ export function clampWindowBounds(bounds, displays) {
 
 // Settings have their own screen coordinates; moving them never changes the pet.
 export const SETTINGS_SIZE = Object.freeze({ width: 320, height: 420 });
-export function settingsBounds(position, displays, saved) {
+export function settingsBounds(position, displays, saved, size = PET_SIZE) {
   if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) return clampWindowBounds({ ...saved, ...SETTINGS_SIZE }, displays);
-  const pet = clampWindowBounds({ ...position, width: PET_SIZE, height: PET_SIZE }, displays);
+  const pet = clampWindowBounds({ ...position, width: size, height: size }, displays);
   const areas = displays.map(display => display.workArea ?? display);
   const area = areas.find(area => pet.x >= area.x && pet.y >= area.y && pet.x < area.x + area.width && pet.y < area.y + area.height);
-  const gap = (WINDOW_SIZE.width - PET_SIZE) / 2 + 12;
+  const gap = (WINDOW_SIZE.width - size) / 2 + 12;
   const right = pet.x + pet.width + gap;
   const x = right + SETTINGS_SIZE.width <= area.x + area.width ? right : pet.x - SETTINGS_SIZE.width - gap;
   return clampWindowBounds({ x, y: pet.y + pet.height / 2 - SETTINGS_SIZE.height / 2, ...SETTINGS_SIZE }, [area]);
@@ -70,15 +99,15 @@ export function petPositionFromWindowBounds(bounds) {
 
 // The pet owns its screen position. The transparent carrier may slide around it
 // to keep panels visible, but its margins must never restrict pet movement.
-export function layoutDesktop(position, displays) {
+export function layoutDesktop(position, displays, requested = PET_SIZE) {
   const areas = displays.map(display => display.bounds ?? display.workArea ?? display)
     .filter(area => ['x', 'y', 'width', 'height'].every(key => Number.isFinite(area[key])) && area.width > 0 && area.height > 0);
   if (!areas.length) throw new TypeError('At least one display bounds rectangle is required');
   const fallback = petPositionFromWindowBounds(clampWindowBounds(WINDOW_SIZE, displays.map(display => display.workArea ?? display.bounds ?? display)));
-  const wanted = { x: Number.isFinite(position?.x) ? position.x : fallback.x, y: Number.isFinite(position?.y) ? position.y : fallback.y, width: PET_SIZE, height: PET_SIZE };
+  const wanted = { x: Number.isFinite(position?.x) ? position.x : fallback.x, y: Number.isFinite(position?.y) ? position.y : fallback.y, width: requested, height: requested };
   const placed = clampWindowBounds(wanted, areas);
   const area = areas.find(area => placed.x >= area.x && placed.y >= area.y && placed.x + placed.width <= area.x + area.width && placed.y + placed.height <= area.y + area.height);
-  const size = Math.min(PET_SIZE, placed.width, placed.height);
+  const size = Math.min(requested, placed.width, placed.height);
   const square = clampWindowBounds({ ...wanted, width: size, height: size }, [area]);
   const point = { x: square.x, y: square.y };
   const above = point.y - area.y, below = area.y + area.height - point.y - size;

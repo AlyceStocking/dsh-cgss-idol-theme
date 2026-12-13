@@ -6,6 +6,11 @@ contextBridge.exposeInMainWorld('yukimiDesktop', Object.freeze({
   panelDrag: (action, origin) => ipcRenderer.send('yukimi:panel-drag', action, origin),
   panel: open => ipcRenderer.send('yukimi:panel', open),
   ready: () => ipcRenderer.invoke('yukimi:ready'),
+  onRoom: listener => {
+    const handler = (_event, key) => listener(key);
+    ipcRenderer.on('yukimi:room', handler);
+    return () => ipcRenderer.removeListener('yukimi:room', handler);
+  },
   onState: listener => {
     if (typeof listener !== 'function') throw new TypeError('A state listener is required');
     const handler = (_event, value) => listener(value);

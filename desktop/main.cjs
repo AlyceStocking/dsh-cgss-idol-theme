@@ -1,6 +1,6 @@
 'use strict';
 
-const { app, BrowserWindow, ipcMain, screen, nativeImage, net, session, shell, protocol } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, screen, nativeImage, net, session, shell, protocol } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createConnection } = require('node:net');
@@ -19,7 +19,7 @@ const localResources = new Map([
 protocol.registerSchemesAsPrivileged([{ scheme: 'yukimi', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } }]);
 
 // The owning plugin supplies a private Windows pipe; no TCP listener is exposed.
-let settingsWindow, settingsPosition = null, settingsReady = false, settingsDrag = null;
+let settingsWindow, settingsPosition = null, settingsReady = false, settingsDrag = null, options;
 let window, logic, assets, preferences, queue, layout, noticeLayer, state = { notices: [], runningCount: 0 };
 let initialized = false, protocolReady = false, quitting = false, flipSequence = 0, rectangles = [], alphaMask = null;
 let drag = null, ignores = true, lastSnapshot = '', pendingLines = [], saveTimer, mouseTimer, stateTimer, parentTimer;
@@ -64,7 +64,7 @@ function saveNow() {
   try {
     fs.mkdirSync(dataRoot, { recursive: true });
     const temporary = preferencesPath + '.tmp';
-    fs.writeFileSync(temporary, JSON.stringify({ version: 3, preferences: assets.savedAppearance(preferences), bounds: window.getBounds(), petPosition: layout.position, settingsPosition, shownIds: [...acknowledged].slice(-5000) }), { encoding: 'utf8', mode: 0o600 });
+    fs.writeFileSync(temporary, JSON.stringify({ version: 3, options, preferences: assets.savedAppearance(preferences), bounds: window.getBounds(), petPosition: layout.position, settingsPosition, shownIds: [...acknowledged].slice(-5000) }), { encoding: 'utf8', mode: 0o600 });
     fs.renameSync(temporary, preferencesPath);
   } catch (error) { process.stderr.write(`Yukimi preferences: ${error.message}\n`); }
 }
@@ -87,7 +87,7 @@ function settingsPacket() {
 }
 function showSettings(open) {
   if (open === false || (open === undefined && settingsWindow?.isVisible())) { settingsDrag = null; settingsWindow?.hide(); return; }
-  const bounds = logic.settingsBounds(layout.position, screen.getAllDisplays(), settingsPosition);
+  const bounds = logic.settingsBounds(layout.position, screen.getAllDisplays(), settingsPosition, options.size);
   if (settingsWindow && !settingsWindow.isDestroyed()) {
     settingsWindow.setBounds(bounds);
     if (settingsReady) { settingsWindow.webContents.send('yukimi:state', settingsPacket()); settingsWindow.show(); }
@@ -166,7 +166,7 @@ app.on('window-all-closed', quit);
 function publish(force = false, snapshot = queue.advance()) {
   noticeLayer(snapshot);
   flipSequence += snapshot.newlyShown.length;
-  const packet = { preferences, layout: layout.pet, notices: { persistent: snapshot.persistent, transient: snapshot.transient, queuedCount: snapshot.queuedCount }, runningCount: state.runningCount, flipSequence, newlyShown: snapshot.newlyShown };
+  const packet = { preferences, layout: layout.pet, talkMinutes: options.talkMinutes, notices: logic.displayedNotices(snapshot, options.privacy), runningCount: state.runningCount, flipSequence, newlyShown: snapshot.newlyShown };
   const signature = JSON.stringify({ ...packet, newlyShown: [] });
   if (force || signature !== lastSnapshot || snapshot.newlyShown.length) {
     lastSnapshot = signature;
@@ -183,8 +183,38 @@ function updateMousePassthrough() {
   if (next !== ignores) { ignores = next; window.setIgnoreMouseEvents(next, { forward: true }); }
 }
 
+function showPetMenu() {
+  if (!initialized || drag || quitting) return;
+  const idol = assets.getCharacter(preferences.characterId);
+  const [heading, ...details] = logic.profileLines(idol.name);
+  const busy = Boolean(queue.persistent.length || queue.active);
+  function change(patch) {
+    options = logic.desktopOptions({ ...options, ...patch });
+    if (patch.size) {
+      const delta = layout.pet.width - options.size;
+      const { x, y } = layout.position;
+      const display = screen.getDisplayNearestPoint({ x, y });
+      movePet({ x: x + delta / 2, y: y + delta }, [display]);
+    }
+    scheduleSave(); publish();
+  }
+  const radios = (values, key, label) => values.map(value => ({
+    type: 'radio', label: label(value), checked: options[key] === value, click: () => change({ [key]: value }),
+  }));
+  Menu.buildFromTemplate([
+    { label: heading, submenu: details.map(label => ({ label: label.replaceAll('&', '&&'), enabled: false })) },
+    { label: busy ? '小屋互动（提醒显示中）' : '小屋互动', enabled: !busy,
+      submenu: Object.entries(logic.rooms).map(([key, label]) => ({ label, click: () => window.webContents.send('yukimi:room', key) })) },
+    { label: '偶像与衣装…', click: () => showSettings(true) },
+    { type: 'separator' },
+    { label: '桌宠大小', submenu: radios(logic.sizes, 'size', n => n === logic.PET_SIZE ? `${n} · 默认` : String(n)) },
+    { label: '自动台词', submenu: radios(logic.intervals, 'talkMinutes', n => n ? `每 ${n} 分钟` : '关闭') },
+    { label: '隐藏会话标题和提醒台词', type: 'checkbox', checked: options.privacy, click: item => change({ privacy: item.checked }) },
+  ]).popup({ window });
+}
+
 function movePet(position, displays = screen.getAllDisplays()) {
-  const next = logic.layoutDesktop(position, displays);
+  const next = logic.layoutDesktop(position, displays, options.size);
   const previous = layout;
   layout = next;
   if (JSON.stringify(window.getBounds()) !== JSON.stringify(next.bounds)) window.setBounds(next.bounds);
@@ -250,13 +280,14 @@ async function refreshMask() {
 app.whenReady().then(async () => {
   logic = await import('./logic.js'); assets = await import('../lib/characters.js');
   const saved = readSaved();
+  options = logic.desktopOptions(saved.options);
   if (Number.isFinite(saved.settingsPosition?.x) && Number.isFinite(saved.settingsPosition?.y)) settingsPosition = saved.settingsPosition;
   preferences = assets.restoreAppearance(saved.preferences);
   for (const id of Array.isArray(saved.shownIds) ? saved.shownIds : []) if (typeof id === 'string' && id.length <= 240) acknowledged.add(id);
   queue = new logic.NoticeQueue({ shownIds: [...acknowledged] });
   const displays = screen.getAllDisplays();
   const previousBounds = logic.clampWindowBounds({ ...(saved.bounds ?? {}), ...logic.WINDOW_SIZE }, displays);
-  layout = logic.layoutDesktop(saved.petPosition ?? logic.petPositionFromWindowBounds(previousBounds), displays);
+  layout = logic.layoutDesktop(saved.petPosition ?? logic.petPositionFromWindowBounds(previousBounds), displays, options.size);
   const bounds = layout.bounds;
   const allowedImages = assets.allowedImageUrls();
   protocol.handle('yukimi', async request => {
@@ -279,6 +310,7 @@ app.whenReady().then(async () => {
   });
   window = new BrowserWindow({ ...bounds, title: '偶像 · 桌宠', transparent: true, frame: false, resizable: false, maximizable: false, minimizable: false, alwaysOnTop: true, skipTaskbar: true, show: false, hasShadow: false, backgroundColor: '#00000000', webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: false, devTools: false } });
   window.setAlwaysOnTop(true, 'floating');
+  window.webContents.on('context-menu', showPetMenu);
   noticeLayer = logic.createNoticeLayer(window);
   window.setIgnoreMouseEvents(true, { forward: true });
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -295,7 +327,7 @@ app.whenReady().then(async () => {
   });
   window.on('moved', scheduleSave);
   window.on('close', saveNow);
-  const clamp = () => { if (!window.isDestroyed()) { drag = null; movePet(layout.position); } if (settingsWindow && !settingsWindow.isDestroyed()) settingsWindow.setBounds(logic.settingsBounds(layout.position, screen.getAllDisplays(), settingsPosition)); };
+  const clamp = () => { if (!window.isDestroyed()) { drag = null; movePet(layout.position); } if (settingsWindow && !settingsWindow.isDestroyed()) settingsWindow.setBounds(logic.settingsBounds(layout.position, screen.getAllDisplays(), settingsPosition, options.size)); };
   screen.on('display-added', clamp); screen.on('display-removed', clamp); screen.on('display-metrics-changed', clamp);
 
   ipcMain.on('yukimi:panel-drag', (event, action, origin) => {
