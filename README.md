@@ -43,6 +43,25 @@
 
 Host 与辅助程序通过带随机握手的本机命名管道通信，页面使用 DSH 认证 RPC。保留旧 `/yukimi` RPC 与部分内部命名以兼容现有实现；没有新增 TCP 监听端口。传给桌宠的是会话标识、标题、状态和预设台词，不包含聊天正文。
 
+### 其他插件如何订阅（Host 事件 v1）
+
+Windows `desktop` 配置下，同一 Host 的插件可直接订阅，不必导入主题、轮询 RPC 或运行桌宠窗口：
+
+```js
+export function apply(ctx) {
+  ctx.on('idol/character-changed', e => {
+    if (e.version === 1) console.log(e.previousCharacterId, '→', e.characterId);
+  }, { global: true });
+  ctx.on('idol/dialogue', e => {
+    if (e.version === 1 && e.kind === 'completed') console.log(e.characterId, e.scene);
+  }, { global: true });
+}
+```
+
+- `idol/character-changed`：`{ version: 1, characterId, previousCharacterId }`。仅在页面或桌宠同步的有效角色 ID 改变时触发；不重放初始状态。换装不触发。
+- `idol/dialogue`：`{ version: 1, source: 'notification', noticeId, sessionId, kind, characterId, scene, text, turn? }`。`completed → pushBusiness`、`error/aborted → idle`、`question → story`、`approval → colleague`。前三种带数字 `turn`。通知在约 25 ms 合并窗口后发布；窗口内已处理的请求不发布，同一通知重复刷新不重发。恢复中的待处理请求可能重新出现，可按 `noticeId` 去重。
+- `characterId` 和预设台词 `text` 在创建通知时确定；保留 `(营业名)` 等占位符，不传会话标题或聊天正文。事件是只读快照，不代表已显示或已播放，不含音频；不涵盖点击、闲聊、问候或普通 Web 页面的本地行为。
+
 ## 安装
 
 ### 从旧包迁移

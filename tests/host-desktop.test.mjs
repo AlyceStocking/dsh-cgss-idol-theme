@@ -52,6 +52,7 @@ function createHost({ roots = [], children = [], profile = 'desktop', initial = 
   };
   const ctx = {
     get: name => services[name],
+    emit(name, payload) { for (const listener of events.get(name) ?? []) listener(payload); },
     logger: () => ({ warn: value => warnings.push(value) }),
     on(name, listener, options) {
       assert.equal(options.global, true, 'Host observers must cross Agent scopes');
@@ -101,6 +102,62 @@ const noticeKeys = state => state.snapshot().notices.map(notice => notice.key).s
 for (const api of ['legacy', 'current']) {
 const test = (name, ...args) => nodeTest(`${api}: ${name}`, ...args);
 const host = options => createHost({ ...options, api });
+
+test('public events use the character at selection time without leaking session titles', async t => {
+  const root = agent('root'), child = agent('child');
+  const h = host({ roots: [root], children: [child] });
+  t.after(() => h.dispose());
+  const changes = [], lines = [];
+  h.ctx.on('idol/character-changed', e => changes.push(e), { global: true });
+  h.ctx.on('idol/dialogue', e => lines.push(e), { global: true });
+  h.project(root.session, 'title', 'PRIVATE');
+  const end = { type: 'turn/end', data: { turn: 7, reason: { kind: 'completed' } } };
+  for (const a of [root, child, root]) h.emit('session/event', a.session, end);
+  await h.rpc('preferences', { characterId: 'uzuki' });
+  h.message({ type: 'preferences', preferences: { characterId: 'uzuki', showSign: false } });
+  await h.flush();
+  assert.equal(lines.length, 1);
+  const [line] = lines;
+  assert.ok(Object.isFrozen(line));
+  assert.equal(line.characterId, 'yukimi');
+  assert.equal(line.scene, 'pushBusiness');
+  assert.equal(line.turn, 7);
+  assert.equal(line.kind, 'completed');
+  assert.equal(line.sessionId, root.id);
+  assert.equal(line.source, 'notification');
+  assert.equal(line.version, 1);
+  assert.match(line.text, /营业名/);
+  assert.doesNotMatch(JSON.stringify(line), /PRIVATE/);
+  assert.match(h.state.notices.get(line.noticeId).text, /PRIVATE/);
+  h.message({ type: 'preferences', preferences: { characterId: 'yukimi' } });
+  h.message({ type: 'ready' });
+  await h.flush();
+  assert.equal(lines.length, 1);
+  assert.deepEqual(changes, [
+    { version: 1, previousCharacterId: 'yukimi', characterId: 'uzuki' },
+    { version: 1, previousCharacterId: 'uzuki', characterId: 'yukimi' },
+  ]);
+});
+
+test('dialogue ignores transient approvals and isolates failing subscribers', async t => {
+  const root = agent('root'), h = host({ roots: [root] });
+  t.after(() => h.dispose());
+  const lines = [];
+  h.ctx.on('idol/dialogue', line => { lines.push(line); throw Error('subscriber'); }, { global: true });
+  for (const type of ['approval/asked', 'approval/decided']) {
+    h.emit('session/event', root.session, { type, data: { id: 'auto' } });
+  }
+  h.emit('session/event', root.session, { type: 'approval/asked', data: { id: 'pending' } });
+  h.emit('session/event', root.session, { type: 'turn/end', data: { turn: 4, reason: { kind: 'error' } } });
+  await h.flush();
+  assert.deepEqual(lines.map(e => e.scene), ['colleague', 'idle']);
+  assert.ok(!('turn' in lines[0]));
+  assert.equal(h.warnings.length, 2);
+  h.emit('session/event', root.session, { type: 'turn/end', data: { turn: 5, reason: { kind: 'aborted' } } });
+  h.dispose();
+  await h.flush();
+  assert.equal(lines.length, 2);
+});
 
 test('RPC registration passes the consumer owner explicitly and avoids the scoped provider facade', async () => {
   const h = host();

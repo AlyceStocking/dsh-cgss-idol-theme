@@ -43,6 +43,14 @@ Desktop preferences live at `$DSH_HOME/idol-desktop/preferences.json` and sync t
 
 Host/helper communication uses a local named pipe with a random handshake; pages use authenticated DSH RPC. The legacy `/yukimi` RPC and some internal names remain for compatibility. No additional TCP listener is opened. The helper receives session identifiers, titles, status and preset lines—not chat message bodies.
 
+### Public Host events (v1)
+
+In the Windows `desktop` profile, subscribe with `ctx.on('idol/dialogue', handler, { global: true })` in another Host plugin. No theme import, RPC polling or running companion window is required. Check `event.version === 1` before consuming a frozen snapshot.
+
+- `idol/character-changed`: `{ version: 1, characterId, previousCharacterId }` on a normalized ID change from the page or companion. No initial replay or outfit-only event.
+- `idol/dialogue`: `{ version: 1, source: 'notification', noticeId, sessionId, kind, characterId, scene, text, turn? }`. Kinds map to scenes: `completed → pushBusiness`, `error/aborted → idle`, `question → story`, `approval → colleague`. Only turn endings include numeric `turn`. Notices still pending after coalescing (~25 ms) publish once per notice instance; deduplicate restored requests by `noticeId`.
+- The character and preset text are captured at notice creation. Placeholders are not interpolated with session titles. No chat bodies, audio, greetings, clicks, idle chatter or Web-only interactions. Publication does not imply display or playback.
+
 ## Installation
 
 ### Migrating from the old packages
