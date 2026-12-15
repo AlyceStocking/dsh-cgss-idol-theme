@@ -112,26 +112,31 @@ function controlledCache(initialUrl) {
   };
 }
 
-async function harness(mode = 'pet', { initial = {}, sceneText = characters.sceneText } = {}) {
+async function harness(mode = 'pet', { initial = {}, sceneText = characters.sceneText, random = Math.random, createLinePicker = characters.createLinePicker } = {}) {
   const clock = new Clock(), cache = controlledCache(sprite(7));
   const ids = ['settings-header', 'pet', 'pet-wrap', 'desktop', 'notices', 'notice-list', 'notice-heading', 'settings', 'dialogue', 'fallback', 'running', 'close-settings', 'toggle-sign', 'toggle-mobamas', 'outfits', 'backgrounds', 'character-search', 'idol-picker', 'character-options', 'character-favorite', 'character-empty', 'character-status'];
   const nodes = Object.fromEntries(ids.map(id => [id, new Element(id)]));
   for (const id of ['notices', 'settings', 'dialogue', 'fallback', 'running']) nodes[id].hidden = true;
   let preferences = { cardIndex: 7, petitIndex: 0, bg: assets.CARDS[23].url, showSign: true, showMobamas: false };
-  let stateListener, roomListener;
-  const updates = [], panels = [], panelDrags = [];
+  let stateListener, roomListener, keyListener, petRequest;
+  const updates = [], panels = [], panelDrags = [], idleLines = [], clickLines = [];
   const packet = () => ({ preferences: { ...preferences }, notices: { persistent: [], transient: null, queuedCount: 0 }, runningCount: 0, flipSequence: 0, newlyShown: [] });
   const api = {
     mode, panelDrag(...args) { panelDrags.push(args); }, panel(open) { panels.push(open); },
     onState(listener) { stateListener = listener; }, onRoom(listener) { roomListener = listener; },
+    onPetRequest(listener) { petRequest = listener; },
     onLayout() {}, ready: async () => ({ ...packet(), ...initial }),
     setPreferences(value) { preferences = plain(value); updates.push({ at: clock.now, preferences }); stateListener(packet()); },
     setRegions() {}, shown() {}, drag() {}, openSession() {},
+    idleDialogue(line) { idleLines.push(plain(line)); },
+    clickDialogue(line) { clickLines.push(plain(line)); },
   };
   const sandbox = {
-    __assets: { ...characters, sceneText }, __cache: cache, createIdolPicker: options => createIdolPicker({ ...options, eventTarget: undefined }),
+    Math: Object.assign(Object.create(Math), { random }),
+    __assets: { ...characters, sceneText, createLinePicker }, __cache: cache, createIdolPicker: options => createIdolPicker({ ...options, eventTarget: undefined }),
     window: { yukimiDesktop: api, addEventListener() {} },
-    document: { documentElement: new Element('html'), getElementById: id => nodes[id], createElement: () => new Element(), addEventListener() {} },
+    document: { documentElement: new Element('html'), getElementById: id => nodes[id], createElement: () => new Element(),
+      addEventListener(type, listener) { if (type === 'keydown') keyListener = listener; } },
     innerWidth: 360, innerHeight: 600, getComputedStyle: () => ({ transform: 'none' }),
     DOMMatrixReadOnly: class { m11 = 1; },
     setTimeout: (callback, delay = 0) => clock.schedule(callback, delay), clearTimeout: id => clock.clear(id),
@@ -144,8 +149,10 @@ async function harness(mode = 'pet', { initial = {}, sceneText = characters.scen
   await flush();
   assert.equal(nodes.pet.src, sprite(7), 'the initial decoded sprite must be visible');
   return {
-    clock, cache, nodes, updates, panels, panelDrags, colors: sandbox.document.documentElement.style,
+    clock, cache, nodes, updates, panels, panelDrags, idleLines, clickLines, colors: sandbox.document.documentElement.style,
+    key(key, patch = {}) { keyListener({ key, target: nodes.pet, preventDefault() {}, ...patch }); },
     room(key) { roomListener(key); },
+    request(action) { petRequest?.(action); },
     packet(fields) { stateListener({ ...packet(), ...fields }); },
     get preferences() { return preferences; },
     async doubleClick() {
@@ -225,6 +232,86 @@ test('the running badge shows live counts and disappears at zero', async () => {
   }
 });
 
+test('pet requests reuse click speech and ignore invalid commands and settings windows', async () => {
+  for (const mode of ['pet', 'settings']) {
+    const h = await harness(mode);
+    h.request('open-session'); h.request('sync'); h.request('preferences');
+    assert.deepEqual(h.clickLines, []);
+    h.request('interact');
+    assert.equal(h.clickLines.length, mode === 'pet' ? 1 : 0);
+    if (mode === 'pet') assert.equal(h.clickLines[0].text, h.nodes.dialogue.textContent);
+  }
+});
+
+test('previous and next wrap, queue in order and commit only decoded outfits to preferences', async () => {
+  const h = await harness();
+  const last = assets.PETITS.length - 1;
+  h.state({ cardIndex: 0 });
+  h.cache.decoded(sprite(0));
+  await flush();
+  h.request('previous'); h.request('next');
+  assert.equal(h.updates.length, 0);
+  h.cache.decoded(sprite(last));
+  await h.clock.advance(1100);
+  assert.deepEqual(h.updates.map(u => u.preferences.cardIndex), [last, 0]);
+  assert.equal(h.preferences.petitIndex, 0);
+  h.request('next'); h.cache.fail(sprite(1));
+  await h.clock.advance(550);
+  assert.equal(h.updates.length, 2);
+  assert.deepEqual(h.clickLines, []);
+});
+
+test('click and focused keyboard interactions report the displayed line exactly once with auto talk off', async () => {
+  let draws = 0;
+  const h = await harness('pet', { initial: { talkMinutes: 0 },
+    createLinePicker: () => (speaker, outfit) => characters.clickLines(speaker.id, outfit)[draws++],
+  });
+  const { pet, dialogue } = h.nodes;
+  pet.dispatch('pointerdown'); pet.dispatch('pointerup');
+  await h.clock.advance(279);
+  assert.equal(h.clickLines.length, 0);
+  await h.clock.advance(1);
+  for (const [index, key] of [null, 'Enter', ' '].entries()) {
+    if (key) h.key(key);
+    assert.equal(h.clickLines.length, index + 1);
+    assert.deepEqual(h.clickLines[index], { characterId: 'yukimi', outfit: '8', scene: 'random', text: dialogue.textContent });
+  }
+  h.key(' ', { repeat: true }); h.key('Enter', { isComposing: true }); h.key('Enter', { target: h.nodes.settings });
+  assert.equal(draws, 3);
+  assert.equal(h.clickLines.length, 3);
+  assert.deepEqual(h.idleLines, []);
+});
+
+test('double press across the click deadline, dragging and long presses do not emit dialogue', async () => {
+  const h = await harness();
+  const { pet } = h.nodes;
+  pet.dispatch('pointerdown'); pet.dispatch('pointerup');
+  await h.clock.advance(250);
+  pet.dispatch('pointerdown'); await h.clock.advance(50); pet.dispatch('pointerup');
+  pet.dispatch('pointerdown'); pet.dispatch('pointermove', { screenX: 330 }); pet.dispatch('pointerup');
+  pet.dispatch('pointerdown'); await h.clock.advance(510); pet.dispatch('pointerup');
+  await h.clock.advance(300);
+  assert.deepEqual(h.clickLines, []);
+});
+
+test('only displayed auto talk is reported, without a second draw from the shuffled pool', async () => {
+  let roll = 0, draws = 0;
+  const h = await harness('pet', {
+    initial: { talkMinutes: 5 }, random: () => roll,
+    createLinePicker: () => (speaker, outfit) => characters.clickLines(speaker.id, outfit)[draws++],
+  });
+  h.room('bed');
+  assert.deepEqual(h.idleLines, []);
+  for (const [index, scene] of ['stamina', 'treadmill', 'random'].entries()) {
+    roll = scene === 'random' ? 0.9 : 0;
+    h.packet({ runningCount: index, talkMinutes: 5 });
+    await h.clock.advance(300_000);
+    assert.equal(h.idleLines.length, index + 1);
+    assert.deepEqual(h.idleLines[index], { characterId: 'yukimi', outfit: '8', scene, text: h.nodes.dialogue.textContent });
+  }
+  assert.equal(draws, 1);
+});
+
 test('auto talk defaults to ten minutes, skips unchanged settings and reschedules on change', async () => {
   const h = await harness();
   const minute = 60_000;
@@ -265,9 +352,11 @@ for (const persistent of [true, false]) {
     assert.equal(dialogue.hidden, true);
     await h.clock.advance(300_000);
     assert.equal(dialogue.hidden, true);
+    assert.deepEqual(h.idleLines, []);
     pet.dispatch('pointerdown'); pet.dispatch('pointerup');
     await h.clock.advance(300);
     assert.equal(dialogue.hidden, true);
+    assert.deepEqual(h.clickLines, []);
     assert.equal(notices.hidden, false);
   });
 }
