@@ -20,6 +20,10 @@ app.whenReady().then(async () => {
   session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*'] }, (_, done) => done({ cancel: true }));
   win = new BrowserWindow({ show: false, width: 900, height: 700, webPreferences: { backgroundThrottling: false, offscreen: true } });
   await win.loadURL('about:blank');
+  // A hidden Chromium window tracks activeElement but normally never matches
+  // :focus-visible. Emulate focus only inside this isolated test renderer.
+  win.webContents.debugger.attach();
+  await win.webContents.debugger.sendCommand('Emulation.setFocusEmulationEnabled', { enabled: true });
   const run = code => win.webContents.executeJavaScript(code);
   await run(`
     document.body.innerHTML = '<style>' +
@@ -83,6 +87,26 @@ app.whenReady().then(async () => {
       await run(`document.getElementById('fixtures').innerHTML = '<div data-chat-flow-kind="assistant-step" hidden id="hidden"><div data-slot="conversation.chat.node">Hidden answer</div></div><div data-chat-flow-kind="turn-process" data-turn-process-hidden id="folded"><div data-slot="conversation.chat.node">Folded process</div></div><div role="status" id="status">Deep exploring…</div>'`);
       await check(`['hidden','folded'].map(id => paint(id).height)`, [0,0], mode + ' hidden and folded messages stay hidden');
       await check(`paint('status').height > 0`, true, mode + ' running status stays visible');
+      await run(`
+        document.getElementById('fixtures').innerHTML = '<style>body { --dsw-alias-state-business-primary: blue; --dsw-alias-label-tertiary: gray; } [data-clock] { display:flex; height:28px } [data-clock] span { padding-right:12px; color:var(--dsw-alias-label-tertiary) } [data-tone=info] { color:var(--dsw-alias-state-business-primary) } button[data-turn-process] { height:33px; border-bottom:1px solid blue }</style>' +
+          '<div data-chat-flow-kind="user" id="user"><div data-clock="start" id="clock"><span id="stamp">12:34</span><button id="copy">Copy</button></div></div>' +
+          '<div data-chat-flow-kind="turn-process"><button id="process" data-turn-process="1">Completed</button></div>' +
+          '<div data-composer-seat><div data-composer-card><button><span data-model-id="model"><span id="badge" data-tone="info">Model</span></span></button></div></div>' +
+          '<div data-model-menu><span data-model-id="model"><span id="option" data-tone="info">Model</span></span></div><span data-tone="info" id="external">Info</span>';
+        window.styleOf = id => getComputedStyle(document.getElementById(id));
+        window.tokenColor = name => { const el = document.createElement('span'); el.style.color='var(--dsw-alias-' + name + ')'; document.body.append(el); const value = getComputedStyle(el).color; el.remove(); return value; };
+        void 0;
+      `);
+      await check(`paint('clock').background !== 'rgba(0, 0, 0, 0)' && paint('user').background === 'rgba(0, 0, 0, 0)'`, true, mode + ' protect only the user clock and actions');
+      await check(`paint('clock').height === 28 && parseFloat(styleOf('clock').width) < parseFloat(styleOf('user').width)`, true, mode + ' clock stays compact');
+      await check(`styleOf('stamp').color === tokenColor('label-secondary')`, true, mode + ' readable timestamp');
+      await check(`(() => { const user = document.getElementById('user'), bg = paint('clock').background; user.removeAttribute('data-chat-flow-kind'); user.setAttribute('data-submission-echo', ''); return paint('clock').background === bg; })()`, true, mode + ' same timestamp styling while sending');
+      await check(`document.getElementById('copy').focus(); document.activeElement.id`, 'copy', mode + ' copy remains focusable');
+      await check(`styleOf('process').borderBottomWidth`, '0px', mode + ' no blue rule inside the process summary');
+      await check(`paint('process').height`, 33, mode + ' keep the full process hit target');
+      await check(`document.getElementById('process').focus(); styleOf('process').color === tokenColor('brand-primary')`, true, mode + ' focused process keeps feedback');
+      await check(`['badge','option'].every(id => styleOf(id).color === tokenColor('brand-primary'))`, true, mode + ' model badges follow the idol');
+      await check(`styleOf('external').color`, 'rgb(0, 0, 255)', mode + ' other info tags unchanged');
       for (const windows of [true, false]) {
         await run('document.documentElement.toggleAttribute("data-windows-titlebar", ' + windows + ')');
         await run(`
@@ -97,12 +121,13 @@ app.whenReady().then(async () => {
         await check(`document.getElementById('layout').click(); layoutClicks`, 1, label + ' layout button remains actionable');
         await check(`document.getElementById('layout').focus(); document.activeElement.id`, 'layout', label + ' layout button remains focusable');
         await run(`document.getElementById('title').insertAdjacentHTML('afterbegin', '<div id="title-cluster"><nav aria-label="Session hierarchy"><span>Session title</span></nav><div data-slot="conversation.session.header.actions"><button>Rename</button></div></div>')`);
-        await check(`paint('title').background !== 'rgba(0, 0, 0, 0)'`, true, label + ' populated title without tabs retains reading surface');
+        await check(`getComputedStyle(document.querySelector('header')).backgroundColor !== 'rgba(0, 0, 0, 0)'`, true, label + ' populated title without tabs retains reading surface');
         await run(`document.querySelector('[data-slot="conversation.session.header"]').insertAdjacentHTML('beforeend', '<div id="tabs"><div data-conversation-tabs role="tablist"><button role="tab" aria-selected="true">Chat</button><button role="tab">Files</button></div></div>')`);
-        await check(`getComputedStyle(document.querySelector('header')).backgroundColor !== 'rgba(0, 0, 0, 0)'`, windows, label + ' populated tabs retain platform-specific unified header');
-        await check(`paint('title').background === 'rgba(0, 0, 0, 0)'`, windows, label + ' unified Windows header avoids stacked surfaces');
+        await check(`getComputedStyle(document.querySelector('header')).backgroundColor !== 'rgba(0, 0, 0, 0)'`, true, label + ' populated tabs share one header');
+        await check(`['title','tabs'].every(id => paint(id).background === 'rgba(0, 0, 0, 0)')`, true, label + ' no stacked surfaces');
         await run(`document.getElementById('tabs').remove(); document.getElementById('title-cluster').remove()`);
         await check(`paint('title').background`, 'rgba(0, 0, 0, 0)', label + ' returning to new session restores transparent header');
+        await check(`getComputedStyle(document.querySelector('header')).backgroundColor`, 'rgba(0, 0, 0, 0)', label + ' no outer surface on blank session');
       }
     }
   }
