@@ -16,7 +16,7 @@ app.whenReady().then(async () => {
     window.__ModuleLoader__ = { load: entry => window.plugin = entry.factory(() => ({})) };
     void 0;
   `);
-  await run(readFileSync(path.join(__dirname, '../../lib/client.js'), 'utf8') + '\n;void 0;');
+  await run(readFileSync(process.env.CGSS_THEME_CLIENT || path.join(__dirname, '../../lib/client.js'), 'utf8') + '\n;void 0;');
   await run(`
     plugin.apply({ get: key => key === 'slots' ? {inject(){}} : undefined,
       effect: fn => { const dispose = fn(); if (typeof dispose === 'function') disposers.push(dispose); } });
@@ -57,7 +57,27 @@ app.whenReady().then(async () => {
   await run(`document.getElementById('flow').outerHTML = '<div data-chat-flow id="flow" style="height:1000px">New session</div>';`);
   await settle();
   await check(`document.getElementById('flow').hasAttribute('data-yukimi-history-fade')`, true, 'switching sessions masks the new flow');
+  await run(`
+    document.body.insertAdjacentHTML('beforeend', '<aside data-sidebar-right-panel="push" style="background-image:linear-gradient(90deg,white,black)"><div data-dockkit-pane><button data-sidebar-right-tab>file</button><div data-document-preview="source"><span data-textpreview-path>file.js</span><button data-textpreview-tool="wrap" aria-pressed="true">Wrap</button><pre style="overflow:auto;height:30px"><code style="color:rgb(80, 130, 180);display:block;height:200px">const x = 1</code></pre></div></div><div data-dockkit-float></div></aside><div data-rightbar-col><div data-textpreview-state="text">Plain</div></div><div id="outside" data-document-preview></div>');
+    window.bg = selector => getComputedStyle(document.querySelector(selector)).backgroundColor;
+    void 0;
+  `);
+  for (const [mode, surface, width] of [['light', 'rgb(248, 245, 255)', 540], ['dark', 'rgb(24, 17, 26)', 240]]) {
+    await run(`
+      document.body.toggleAttribute('data-ds-dark-theme', ${mode === 'dark'});
+      document.body.style.setProperty('--dsw-alias-bg-layer-1', '${surface}');
+      document.querySelector('aside').style.width = '${width}px';
+      document.querySelector('aside pre').scrollTop = 60;
+    `);
+    for (const selector of ['[data-dockkit-pane]', '[data-dockkit-float]', 'aside [data-document-preview]', '[data-textpreview-state]']) {
+      await check(`bg('${selector}')`, surface, mode + ' opaque right surface: ' + selector);
+    }
+    await check(`bg('#outside')`, 'rgba(0, 0, 0, 0)', mode + ' unrelated preview unchanged');
+    await check(`getComputedStyle(document.querySelector('aside code')).color`, 'rgb(80, 130, 180)', mode + ' syntax color preserved');
+    await check(`document.querySelector('aside pre').scrollTop`, 60, mode + ' preview still scrolls');
+  }
   await run(`disposers.reverse().forEach(fn => fn());`);
+  await check(`bg('[data-dockkit-pane]')`, 'rgba(0, 0, 0, 0)', 'unload removes right surface');
   await check(`document.querySelectorAll('[data-yukimi-history-fade]').length`, 0, 'unloading cleans up masks');
   console.log('PASS: ' + checks + ' Chromium reading-surface checks');
   win.destroy(); app.exit(0);
