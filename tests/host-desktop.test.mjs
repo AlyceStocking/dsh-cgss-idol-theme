@@ -4,6 +4,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { apply, installDesktop } from '../lib/index.js';
 import { DesktopState } from '../lib/desktop-state.js';
 import { CARDS } from '../lib/assets.js';
+import { sceneText, clickLines, getCharacter } from '../lib/characters.js';
+import { validateHostMessage } from '../desktop/logic.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 
@@ -102,6 +104,80 @@ const noticeKeys = state => state.snapshot().notices.map(notice => notice.key).s
 for (const api of ['legacy', 'current']) {
 const test = (name, ...args) => nodeTest(`${api}: ${name}`, ...args);
 const host = options => createHost({ ...options, api });
+
+test('appearance is catalog-only and pet requests are restricted to three helper actions plus local sync', async t => {
+  const h = host();
+  t.after(() => h.dispose());
+  const appearances = [];
+  h.ctx.on('idol/appearance', line => appearances.push(line), { global: true });
+  const request = action => h.emit('idol/pet-request', { version: 1, action, preferences: { characterId: 'uzuki' } });
+  request('interact'); request('sync');
+  assert.deepEqual(h.sent, []);
+  const expected = (characterId, index) => {
+    const ch = getCharacter(characterId);
+    return { version: 1, characterId, name: ch.name, outfit: ch.outfitIds[index], avatarUrl: ch.IMG + ch.ICONS[index] };
+  };
+  assert.deepEqual(appearances, [expected('yukimi', 7)]);
+  assert.ok(Object.isFrozen(appearances[0]));
+  h.message({ type: 'preferences', preferences: { cardIndex: 4, avatarUrl: 'PRIVATE' } });
+  h.message({ type: 'ready' });
+  assert.deepEqual(appearances.slice(1), [expected('yukimi', 4), expected('yukimi', 4)]);
+  for (const invalid of [null, {}, { version: 2, action: 'sync' }, { version: 1, action: 'open-session' },
+    { version: 1, action: ['next'] }, { version: 1, action: 'preferences' }]) h.emit('idol/pet-request', invalid);
+  assert.equal(appearances.length, 3);
+  assert.deepEqual(h.sent, []);
+  for (const action of ['next', 'previous', 'interact']) {
+    request(action);
+    const message = { type: 'pet-request', action };
+    assert.deepEqual(h.sent.at(-1), message);
+    assert.deepEqual(validateHostMessage({ ...message, preferences: {}, url: 'PRIVATE' }), message);
+  }
+  for (const action of ['sync', 'open-session', ['next'], 'preferences']) assert.equal(validateHostMessage({ type: 'pet-request', action }), null);
+  const reply = await h.rpc('preferences', { characterId: 'uzuki' });
+  assert.deepEqual(appearances.at(-1), expected('uzuki', reply.value.cardIndex));
+  h.exit();
+  const before = h.sent.length;
+  request('previous'); request('sync');
+  assert.equal(h.sent.length, before);
+  assert.equal(appearances.length, 5);
+});
+
+test('click events require the current outfit pool and reject scene substitutions and extra fields', t => {
+  const h = host();
+  t.after(() => h.dispose());
+  const lines = [];
+  h.ctx.on('idol/dialogue', line => lines.push(line), { global: true });
+  const text = clickLines('yukimi', '8')[0];
+  const click = { type: 'click-dialogue', characterId: 'yukimi', outfit: '8', scene: 'random', text };
+  h.message(click);
+  h.message({ type: 'ready' });
+  for (const patch of [{ scene: 'stamina', text: sceneText('yukimi', 'stamina') }, { text: 'PRIVATE' },
+    { characterId: 'uzuki' }, { outfit: '7' }]) h.message({ ...click, ...patch });
+  h.message({ ...click, source: 'idle', sessionId: 'PRIVATE', title: 'PRIVATE' });
+  assert.deepEqual(lines, [{ version: 1, source: 'click', characterId: 'yukimi', outfit: '8', scene: 'random', text }]);
+  assert.ok(Object.isFrozen(lines[0]));
+});
+
+test('idle events only accept current catalog lines and do not forward helper fields', t => {
+  const h = host();
+  t.after(() => h.dispose());
+  const lines = [];
+  h.ctx.on('idol/dialogue', line => lines.push(line), { global: true });
+  const idle = { type: 'idle-dialogue', characterId: 'yukimi', outfit: '8', scene: 'stamina', text: sceneText('yukimi', 'stamina') };
+  h.message(idle);
+  h.message({ type: 'ready' });
+  for (const patch of [{ scene: 'story' }, { scene: 'treadmill' }, { outfit: '7' }, { characterId: 'unknown' },
+    { text: 'PRIVATE' }, { scene: 'random', text: 'PRIVATE' }, { text: [idle.text] }]) h.message({ ...idle, ...patch });
+  assert.deepEqual(lines, []);
+  for (const scene of ['stamina', 'treadmill', 'random']) {
+    const text = scene === 'random' ? clickLines('yukimi', '8')[0] : sceneText('yukimi', scene);
+    h.message({ ...idle, scene, text, sessionId: 'PRIVATE', source: 'notification', title: 'PRIVATE' });
+    assert.deepEqual(lines.at(-1), { version: 1, source: 'idle', characterId: 'yukimi', outfit: '8', scene, text });
+    assert.ok(Object.isFrozen(lines.at(-1)));
+  }
+  h.exit(); h.message(idle);
+  assert.equal(lines.length, 3);
+});
 
 test('public events use the character at selection time without leaking session titles', async t => {
   const root = agent('root'), child = agent('child');

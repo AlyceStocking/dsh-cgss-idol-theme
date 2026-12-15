@@ -1,4 +1,4 @@
-import { DEFAULT_APPEARANCE, normalizeAppearance } from '../lib/characters.js';
+import { DEFAULT_APPEARANCE, normalizeAppearance, getCharacter, clickLines, sceneText } from '../lib/characters.js';
 import { profiles } from './profiles.js';
 
 export const WINDOW_SIZE = Object.freeze({ width: 360, height: 600 });
@@ -6,6 +6,20 @@ export const PET_SIZE = 170;
 export const sizes = [96, 128, PET_SIZE, 220, 280];
 export const intervals = [5, 10, 30, 0];
 export const rooms = { bed: '休息 · 床', aroma: '香薰', doll: '娃娃', dresser: '梳妆台', treadmill: '跑步机', stand: '小屋待机' };
+
+// Both sides of the helper pipe accept only a displayed line from the current catalog.
+export function petDialogue(value, preferences, source) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return;
+  const { characterId, outfit, scene, text } = value;
+  if (source !== 'idle' && !(source === 'click' && scene === 'random')) return;
+  if (characterId !== preferences.characterId || typeof text !== 'string' || !text) return;
+  const speaker = getCharacter(characterId);
+  if (speaker.id !== characterId || typeof outfit !== 'string' || outfit !== speaker.outfitIds[preferences.cardIndex]) return;
+  if (scene === 'random') {
+    if (!clickLines(characterId, outfit).includes(text)) return;
+  } else if (!['stamina', 'treadmill'].includes(scene) || sceneText(characterId, scene) !== text) return;
+  return { characterId, outfit, scene, text };
+}
 
 export function desktopOptions(input) {
   return {
@@ -38,9 +52,11 @@ const text = (value, max) => typeof value === 'string' && value.length > 0 && va
 const identifier = value => text(value, 240) && !/[\u0000-\u001f]/u.test(value);
 
 export const normalizePreferences = normalizeAppearance;
+export const petAction = action => ['interact', 'previous', 'next'].includes(action);
 
 export function validateHostMessage(input) {
   if (!object(input)) return null;
+  if (input.type === 'pet-request') return petAction(input.action) ? { type: 'pet-request', action: input.action } : null;
   if (input.type === 'preferences' && object(input.preferences)) {
     const normalized = normalizePreferences(input.preferences);
     const patch = {};

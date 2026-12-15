@@ -114,6 +114,12 @@ function moveSettingsWithCursor() {
 function receive(message) {
   const validated = logic.validateHostMessage(message);
   if (!validated) return;
+  if (validated.type === 'pet-request') {
+    if (initialized && !quitting && window && !window.isDestroyed() && window.webContents.getURL() === PAGE_URL) {
+      window.webContents.send('yukimi:pet-request', validated.action);
+    }
+    return;
+  }
   if (validated.type === 'preferences') {
     preferences = logic.normalizePreferences(validated.preferences, preferences);
     scheduleSave(); refreshMask();
@@ -372,6 +378,13 @@ app.whenReady().then(async () => {
     }
     scheduleSave();
   });
+  for (const source of ['idle', 'click']) {
+    ipcMain.on(`yukimi:${source}-dialogue`, (event, value) => {
+      if (!trusted(event) || !initialized || (source === 'idle' && !options.talkMinutes)) return;
+      const line = logic.petDialogue(value, preferences, source);
+      if (line) output({ type: `${source}-dialogue`, ...line });
+    });
+  }
   ipcMain.on('yukimi:preferences', (event, value) => {
     if ((!trusted(event) && !trustedSettings(event)) || !value || typeof value !== 'object' || Array.isArray(value)) return;
     preferences = logic.normalizePreferences(value, preferences);

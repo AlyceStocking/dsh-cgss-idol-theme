@@ -48,9 +48,14 @@ Host/helper communication uses a local named pipe with a random handshake; pages
 
 In the Windows `desktop` profile, subscribe with `ctx.on('idol/dialogue', handler, { global: true })` in another Host plugin. No theme import, RPC polling or running companion window is required. Check `event.version === 1` before consuming a frozen snapshot.
 
+- `idol/appearance`: `{ version: 1, characterId, name, outfit, avatarUrl }` on companion readiness, preference updates (including character and outfit changes), and sync requests. Duplicates are possible. `outfit` is a string ID; `avatarUrl` is the current outfit's catalog icon. Subscribe before requesting sync.
+- `ctx.emit('idol/pet-request', { version: 1, action: 'sync' })` requests the current Host appearance only. The other allowed actions require a ready companion: `interact` reuses single-click dialogue, `previous` and `next` wrap outfits and sync preferences after successful decoding. No offline queue, new network endpoint, arbitrary text, URL, preference patch, session action or approval control.
 - `idol/character-changed`: `{ version: 1, characterId, previousCharacterId }` on a normalized ID change from the page or companion. No initial replay or outfit-only event.
 - `idol/dialogue`: `{ version: 1, source: 'notification', noticeId, sessionId, kind, characterId, scene, text, turn? }`. Kinds map to scenes: `completed → pushBusiness`, `error/aborted → idle`, `question → story`, `approval → colleague`. Only turn endings include numeric `turn`. Notices still pending after coalescing (~25 ms) publish once per notice instance; deduplicate restored requests by `noticeId`.
-- The character and preset text are captured at notice creation. Placeholders are not interpolated with session titles. No chat bodies, audio, greetings, clicks, idle chatter or Web-only interactions. Publication does not imply display or playback.
+- Notification text and character are captured at notice creation without interpolating session titles. Notification publication does not imply display.
+- `idol/dialogue` also emits `{ version: 1, source: 'idle', characterId, outfit, scene, text }` when the Windows companion shows an automatic bubble. `outfit` is a string ID. `scene` is `stamina`, `treadmill` or `random`. The exact displayed line is reused, never drawn twice. Disabled or suppressed bubbles emit nothing. Filter by `source`, not by the unrelated notification scene `idle`.
+- `idol/dialogue` sends `{ version: 1, source: 'click', characterId, outfit, scene: 'random', text }` for the exact line displayed on a single click or focused Enter/Space press, even with auto talk disabled. Double-clicks, drags, long presses, key repeats and suppressed bubbles emit nothing.
+- No session titles, chat bodies, audio, greetings or Web-only interactions are sent.
 
 ## Installation
 

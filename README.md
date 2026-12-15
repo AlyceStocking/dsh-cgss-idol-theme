@@ -50,18 +50,29 @@ Windows `desktop` 配置下，同一 Host 的插件可直接订阅，不必导�
 
 ```js
 export function apply(ctx) {
+  ctx.on('idol/appearance', e => {
+    if (e.version === 1) console.log(e.name, e.outfit, e.avatarUrl);
+  }, { global: true });
+  ctx.emit('idol/pet-request', { version: 1, action: 'sync' });
   ctx.on('idol/character-changed', e => {
     if (e.version === 1) console.log(e.previousCharacterId, '→', e.characterId);
   }, { global: true });
   ctx.on('idol/dialogue', e => {
-    if (e.version === 1 && e.kind === 'completed') console.log(e.characterId, e.scene);
+    if (e.version !== 1) return;
+    if (e.source === 'idle' || e.source === 'click') console.log(e.characterId, e.scene, e.text);
+    if (e.source === 'notification' && e.kind === 'completed') console.log(e.characterId, e.scene);
   }, { global: true });
 }
 ```
 
+- `idol/appearance`：`{ version: 1, characterId, name, outfit, avatarUrl }`。桌宠就绪、偏好同步（含切换角色或服装）或收到 `sync` 时广播，可能重复。`outfit` 是服装 ID 字符串，`avatarUrl` 是角色资料中的当前服装图标。请先订阅，再请求同步。
+- `idol/pet-request`：仅接收同一 Host 上的 `{ version: 1, action }`。`sync` 只返回 Host 当前外观；`interact` 等同单击桌宠，显示时复用 `source: 'click'` 台词；`previous` / `next` 循环换装，成功解码后同步偏好。除 `sync` 外仅在桌宠就绪时生效，不离线排队。没有新增网络入口，不接受任意文字、网址、偏好、会话或审批操作。
 - `idol/character-changed`：`{ version: 1, characterId, previousCharacterId }`。仅在页面或桌宠同步的有效角色 ID 改变时触发；不重放初始状态。换装不触发。
 - `idol/dialogue`：`{ version: 1, source: 'notification', noticeId, sessionId, kind, characterId, scene, text, turn? }`。`completed → pushBusiness`、`error/aborted → idle`、`question → story`、`approval → colleague`。前三种带数字 `turn`。通知在约 25 ms 合并窗口后发布；窗口内已处理的请求不发布，同一通知重复刷新不重发。恢复中的待处理请求可能重新出现，可按 `noticeId` 去重。
-- `characterId` 和预设台词 `text` 在创建通知时确定；保留 `(营业名)` 等占位符，不传会话标题或聊天正文。事件是只读快照，不代表已显示或已播放，不含音频；不涵盖点击、闲聊、问候或普通 Web 页面的本地行为。
+- 通知中的 `characterId` 和预设台词 `text` 在创建通知时确定；保留 `(营业名)` 等占位符，不代表通知已显示。
+- `idol/dialogue` 的另一来源：`{ version: 1, source: 'idle', characterId, outfit, scene, text }`。仅在 Windows 桌宠自动台词实际显示时发送；`scene` 为 `stamina`（体力已满）、`treadmill`（跑步机）或 `random`（普通台词池），`outfit` 是服装 ID 字符串。直接使用气泡原句，不重复抽取；关闭自动台词或气泡被阻挡时不发。区分 `source`，不要将自动闲聊与失败通知的 `scene: 'idle'` 混淆。
+- `idol/dialogue` 手动互动：`{ version: 1, source: 'click', characterId, outfit, scene: 'random', text }`。单击 Windows 桌宠，或聚焦后按 Enter / 空格，显示气泡时发送同一句台词。关闭自动台词不影响手动互动。双击换装、拖动、长按、键盘自动重复或被通知挡住时不发。
+- 事件是只读快照，不传会话标题、聊天正文或音频；不涵盖问候或普通 Web 页面的本地行为。
 
 ## 安装
 

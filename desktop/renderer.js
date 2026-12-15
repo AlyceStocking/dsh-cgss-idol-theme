@@ -14,7 +14,8 @@ let preferences = { ...DEFAULT_APPEARANCE };
 let { IMG, ICONS, PETITS, CARDS } = getCharacter(preferences.characterId);
 let renderedCharacter = null, warmedOutfit = null;
 let currentNotices = { persistent: [], transient: null, queuedCount: 0 };
-let flipSequence = 0, flipPending = 0, outfitPending = 0, flipping = false, lastNoticeSignature = '';
+const outfitSteps = [];
+let flipSequence = 0, flipPending = 0, flipping = false, lastNoticeSignature = '';
 let dialogueTimer, longPressTimer, clickTimer, pointer, regionFrame = 0;
 let runningCount = 0, greeted = false;
 let talkMinutes, talkTimer;
@@ -155,7 +156,7 @@ function renderNotices() {
 }
 function acceptState(packet) {
   if (!packet || !packet.preferences || !packet.notices) return;
-  if (packet.preferences.characterId && packet.preferences.characterId !== preferences.characterId) { appearanceRequest++; flipPending = 0; outfitPending = 0; }
+  if (packet.preferences.characterId && packet.preferences.characterId !== preferences.characterId) { appearanceRequest++; flipPending = 0; outfitSteps.length = 0; }
   const next = normalizeAppearance(packet.preferences, preferences);
   if (next.characterId !== preferences.characterId) sprites.focus?.(spriteUrl(next));
   const switched = next.characterId !== preferences.characterId;
@@ -181,14 +182,14 @@ function acceptState(packet) {
   }
   if (Array.isArray(packet.newlyShown) && packet.newlyShown.length) requestAnimationFrame(() => api.shown(packet.newlyShown));
 }
-async function performFlip(changeOutfit = false) {
-  if (changeOutfit) outfitPending++;
-  if (flipping || (outfitPending < 1 && flipPending < 1)) return;
-  changeOutfit = outfitPending > 0;
-  if (changeOutfit) outfitPending--; else flipPending--;
+async function performFlip(step = 0) {
+  if (step && outfitSteps.length < 16) outfitSteps.push(step);
+  if (flipping || (!outfitSteps.length && flipPending < 1)) return;
+  const direction = outfitSteps.shift();
+  if (!direction) flipPending--;
   flipping = true;
   const original = { characterId: preferences.characterId, cardIndex: preferences.cardIndex, petitIndex: preferences.petitIndex };
-  const patch = changeOutfit ? { cardIndex: (original.cardIndex + 1) % PETITS.length, petitIndex: 0 } : { petitIndex: (original.petitIndex + 1) % PETITS[original.cardIndex].length };
+  const patch = direction ? { cardIndex: (original.cardIndex + direction + PETITS.length) % PETITS.length, petitIndex: 0 } : { petitIndex: (original.petitIndex + 1) % PETITS[original.cardIndex].length };
   const request = appearanceRequest;
   const image = await sprites.load(spriteUrl({ ...original, ...patch }));
   if (preferences.characterId !== original.characterId) { flipping = false; performFlip(); return; }
@@ -217,6 +218,7 @@ function say(text) {
   layoutPanels();
   const duration = Math.min(15000, Math.max(3200, 1500 + Array.from(text).length * 180));
   clearTimeout(dialogueTimer); dialogueTimer = setTimeout(() => { dialogue.hidden = true; layoutPanels(); }, duration);
+  return true;
 }
 function sceneLine(key) {
   return sceneText(preferences.characterId, key);
@@ -226,10 +228,13 @@ function greetingLine() {
   return sceneLine(hour < 11 ? 'morning' : hour < 17 ? 'noon' : 'night');
 }
 function interact() {
+  if (settingsOnly) return;
   flipPending++; performFlip();
   if (!notices.hidden) return;
   const speaker = getCharacter(preferences.characterId);
-  say(nextLine(speaker, speaker.outfitIds[preferences.cardIndex]));
+  const outfit = speaker.outfitIds[preferences.cardIndex];
+  const text = nextLine(speaker, outfit);
+  if (say(text)) api.clickDialogue({ characterId: speaker.id, outfit, scene: 'random', text });
 }
 function setPanel(open) { idolPicker.close(); api.panel(open); }
 let panelDragging = false;
@@ -272,14 +277,16 @@ pet.addEventListener('dragstart', event => event.preventDefault());
 pet.addEventListener('pointerdown', event => {
   if (event.button !== 0) return;
   pet.setPointerCapture(event.pointerId);
-  pointer = { x: event.screenX, y: event.screenY, dragging: false, long: false };
+  pointer = { x: event.screenX, y: event.screenY, dragging: false, long: false, second: !!clickTimer };
+  // Reserve the second press now, before its release can race the single-click timer.
+  clearTimeout(clickTimer); clickTimer = null;
   clearTimeout(longPressTimer);
   longPressTimer = setTimeout(() => { if (pointer && !pointer.dragging) { pointer.long = true; setPanel(); } }, 500);
 });
 pet.addEventListener('pointermove', event => {
   if (!pointer || pointer.long) return;
   if (!pointer.dragging && Math.hypot(event.screenX - pointer.x, event.screenY - pointer.y) > 8) {
-    pointer.dragging = true; clearTimeout(longPressTimer); clearTimeout(clickTimer); clickTimer = null; api.drag('start', { x: pointer.x, y: pointer.y });
+    pointer.dragging = true; clearTimeout(longPressTimer); api.drag('start', { x: pointer.x, y: pointer.y });
   }
 });
 pet.addEventListener('pointerup', () => {
@@ -288,7 +295,7 @@ pet.addEventListener('pointerup', () => {
   const previous = pointer; pointer = null;
   if (previous.dragging) { api.drag('end'); return; }
   if (previous.long) return;
-  if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; performFlip(true); }
+  if (previous.second) performFlip(1);
   else clickTimer = setTimeout(() => { clickTimer = null; interact(); }, 280);
 });
 function cancelPointer() { clearTimeout(longPressTimer); if (pointer?.dragging) api.drag('end'); pointer = null; }
@@ -296,7 +303,10 @@ pet.addEventListener('pointercancel', cancelPointer);
 window.addEventListener('blur', cancelPointer);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !event.isComposing && event.keyCode !== 229) setPanel(false);
-  if (event.target === pet && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); interact(); }
+  if (event.target === pet && (event.key === 'Enter' || event.key === ' ') && !event.isComposing && event.keyCode !== 229) {
+    event.preventDefault();
+    if (!event.repeat) interact();
+  }
   // Leave ContextMenu and Shift+F10 to Chromium's native context-menu event.
 });
 if (settingsOnly) {
@@ -314,8 +324,16 @@ function autoTalk() {
   const speaker = getCharacter(preferences.characterId);
   const scene = runningCount > 0 ? 'treadmill' : 'stamina';
   const picked = sceneText(speaker.id, scene);
-  say(Math.random() < 0.3 && picked ? picked : nextLine(speaker, speaker.outfitIds[preferences.cardIndex]));
+  const outfit = speaker.outfitIds[preferences.cardIndex];
+  const useScene = Math.random() < 0.3 && !!picked;
+  const text = useScene ? picked : nextLine(speaker, outfit);
+  if (say(text)) api.idleDialogue({ characterId: speaker.id, outfit, scene: useScene ? scene : 'random', text });
 }
+if (!settingsOnly) api.onPetRequest(action => {
+  if (action === 'interact') interact();
+  else if (action === 'previous') performFlip(-1);
+  else if (action === 'next') performFlip(1);
+});
 if (!settingsOnly) api.onRoom(key => {
   if (['bed', 'aroma', 'doll', 'dresser', 'treadmill', 'stand'].includes(key)) say(sceneLine(key));
 });
