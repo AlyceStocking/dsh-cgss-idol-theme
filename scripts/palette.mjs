@@ -1,5 +1,5 @@
 // Build only: no color library, network, or image sampling in either renderer.
-import { converter, formatHex, inGamut, wcagContrast } from 'culori';
+import { converter, formatHex, inGamut, interpolate, wcagContrast } from 'culori';
 import gradients from '../research/roster/gradients.json' with { type: 'json' };
 
 const types = { Cute: '#fd99cb', Cool: '#6699ff', Passion: '#fec001' };
@@ -40,11 +40,20 @@ function backdrop(fill, alpha, dark) {
   }).join('');
 }
 
-function scheme({ primary, start, end, type, appearance }, dark) {
-  const base = oklch(primary), tint = oklch(appearance ?? start);
-  const surface = tone(tint, dark ? .19 : .975, .021);
-  const raised = tone(tint, dark ? .235 : .948, .033);
-  const selected = tone(base, dark ? .315 : .90, .058);
+// Mix Cartesian channels so hues across 0° blend correctly and opposing
+// hues can neutralize each other. Never count primary twice via start.
+const mix = (a, b, weight) => interpolate([a, b], 'oklab')(weight);
+
+// Yellow reads as brown at low lightness. Taper the chroma cap smoothly
+// toward yellow, without a hue cutoff or idol-specific exceptions.
+const warmth = seed => Math.max(0, Math.sin((seed.h ?? 0) * Math.PI / 180));
+
+function scheme({ primary, end, type }, { tint, selection }, dark) {
+  const base = oklch(primary);
+  const darkTint = 1 - .5 * warmth(tint);
+  const surface = tone(tint, dark ? .18 : .968, dark ? .014 * darkTint : .008);
+  const raised = tone(tint, dark ? .225 : .94, dark ? .022 * darkTint : .014);
+  const selected = tone(selection, dark ? .315 : .90, dark ? .05 - .02 * warmth(selection) : .038);
   const onBrand = dark ? '#101014' : '#ffffff';
   const backgrounds = [surface, raised, selected, backdrop(surface, .84, dark),
     backdrop(raised, .84, dark), backdrop(selected, .92, dark)];
@@ -57,10 +66,10 @@ function scheme({ primary, start, end, type, appearance }, dark) {
     }
     throw Error(`No readable tone for ${primary}`);
   }
-  const accent = seed => fit(seed, dark ? .78 : .48, .19);
+  const accent = seed => fit(seed, dark ? .77 : .48, dark ? .135 : .17);
   return {
-    surface, raised, selected, text: fit(tint, dark ? .96 : .22, .028, 7),
-    muted: fit(tint, dark ? .79 : .42, .035), brand: accent(base), onBrand,
+    surface, raised, selected, text: fit(tint, dark ? .96 : .22, .014, 7),
+    muted: fit(tint, dark ? .79 : .42, .024), brand: accent(base), onBrand,
     end: fit(oklch(end), dark ? .72 : .395, .19),
     type: fit(oklch(type), dark ? .74 : .5, .14, 3),
     favorite: fit(oklch('#de7900'), dark ? .81 : .49, .16),
@@ -70,5 +79,10 @@ function scheme({ primary, start, end, type, appearance }, dark) {
 // Future outfit/card fusion can supply a transformed identity here. Only an
 // optional manually sourced appearance tint is supported in this version.
 export function paletteOf(identity) {
-  return { light: scheme(identity, false), dark: scheme(identity, true) };
+  const { primary, start, end, type, appearance } = identity;
+  const seeds = {
+    tint: oklch(appearance ?? mix(mix(start, end, .75), type, .2)),
+    selection: oklch(mix(primary, end, .5)),
+  };
+  return { light: scheme(identity, seeds, false), dark: scheme(identity, seeds, true) };
 }

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { converter } from 'culori';
 import { CHARACTERS, visualOf } from '../lib/characters.js';
 import { loadTheme } from './helpers/theme-harness.mjs';
 
@@ -62,11 +63,48 @@ function overImage(value, image) {
   return [r, g, b].map(channel => channel * alpha + image * (1 - alpha));
 }
 
-test('U149 switches update live brand tokens, keep reading contrast and release overrides', () => {
+test('reading surfaces stay restrained while selections retain each sample hue', () => {
+  const lab = converter('oklab');
+  const lch = converter('oklch');
+  for (const mode of modes) {
+    const panel = id => lab(visualOf(id).palette[mode].raised);
+    const ranko = panel('ranko');
+    assert.ok(-ranko.b > Math.abs(ranko.a), 'lavender, not pink');
+    assert.ok(panel('momoka').a > .01, 'pink remains distinct');
+    const blue = panel('yukimi');
+    assert.ok(blue.b < -.01 && Math.abs(blue.a) < .2 * -blue.b, 'blue with little red or green bias');
+    assert.ok(panel('miria').b > .007 && panel('miria').b < .016, 'subtle warm gold');
+    for (const id of Object.keys(CHARACTERS)) {
+      const p = visualOf(id).palette[mode];
+      assert.ok(lch(p.surface).c < .017 && lch(p.raised).c < .025, `${id} ${mode} tint`);
+      const levels = surfaces.map(key => lch(p[key]).l);
+      if (mode === 'light') levels.reverse();
+      assert.ok(levels[0] < levels[1] && levels[1] < levels[2], `${id} ${mode} hierarchy`);
+    }
+  }
+});
+
+test('all selectable idols preserve contrast over extreme wallpapers', () => {
+  for (const id of Object.keys(CHARACTERS)) {
+    for (const mode of modes) {
+      const p = visualOf(id).palette[mode];
+      for (const key of surfaces) {
+        const alpha = key === 'selected' ? .92 : .84;
+        const image = mode === 'dark' ? 255 : 0;
+        const bg = rgb(p[key]).map(c => c * alpha + image * (1 - alpha));
+        for (const [fg, ratio] of Object.entries({ text: 7, muted: 4.5, brand: 4.5, favorite: 4.5, type: 3 })) {
+          checkContrast(rgb(p[fg]), bg, ratio, `${id} ${mode} ${fg}/${key}`);
+        }
+      }
+    }
+  }
+});
+
+test('idol switches update live brand tokens, keep reading contrast and release overrides', () => {
   const theme = loadTheme();
   try {
     const brands = new Set();
-    for (const characterId of ['momoka', 'miria', 'yukimi']) {
+    for (const characterId of ['momoka', 'miria', 'yukimi', 'ranko']) {
       theme.update({ characterId });
       assert.equal(theme.preferences.getSnapshot().characterId, characterId);
       const tokens = theme.currentTokens();
@@ -89,7 +127,7 @@ test('U149 switches update live brand tokens, keep reading contrast and release 
         }
       }
     }
-    assert.equal(brands.size, 3, 'the three sample idols must not share a static brand');
+    assert.equal(brands.size, 4, 'each sample retains a distinct brand');
   } finally {
     theme.dispose();
   }
