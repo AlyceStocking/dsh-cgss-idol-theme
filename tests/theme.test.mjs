@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import vm from 'node:vm';
 import { loadTheme } from './helpers/theme-harness.mjs';
 
 const rgb = hex => hex.slice(1).match(/../g).map(v => parseInt(v, 16));
@@ -33,6 +35,86 @@ test('Windows conversation pills reset native hit-target margins without restyli
   assert.match(rule, /padding: 6px 12px;/);
   assert.equal(css.split('\n').some(line => /^\[role=tab\]/.test(line)), false, 'no global tab geometry override');
   theme.dispose();
+});
+
+test('conversation selection paints a separate indicator behind the tab labels', t => {
+  const theme = loadTheme();
+  t.after(theme.dispose);
+  const css = [...theme.styles][0].textContent;
+  assert.match(css, /\[data-conversation-tabs\] \{ isolation: isolate;/);
+  assert.match(css, /\[data-conversation-tabs\] > \[role=tab\]::after \{[^}]*pointer-events: none;/);
+  assert.match(css, /\[role=tab\]\[aria-selected=true\]::after \{[^}]*background: var\(--dsw-specific-bubble\);[^}]*z-index: -1;/);
+  assert.doesNotMatch(css, /\[role=tab\]\[aria-selected=true\] \{[^}]*background:/, 'no second stationary pill');
+});
+
+test('indicator starts at the old bounds, reverses in place and avoids crossing wrapped rows', () => {
+  const client = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8');
+  const source = client.match(/function indicatorOrigin\([^]*?\n\t\t\}/)[0];
+  const origin = vm.runInNewContext(`(${source})`);
+  const a = { left: 12, top: 8, width: 50 }, b = { left: 68, top: 8, width: 80 };
+  const forward = origin(a, b, null, 0);
+  assert.equal(forward.offset, -71);
+  assert.equal(forward.scale * b.width, a.width);
+  const back = origin(b, a, forward, .75);
+  assert.equal(back.offset, 71 * .25);
+  assert.ok(Math.abs(back.scale * a.width - 57.5) < 1e-6);
+  const wrapped = origin(b, { ...a, top: 42 }, null, 0);
+  assert.equal(wrapped.offset, 0);
+  assert.equal(wrapped.opacity, 0);
+});
+
+test('assistant toolbar keeps both rounded ends inside the masked conversation column', t => {
+  const theme = loadTheme();
+  t.after(theme.dispose);
+  const row = '[data-turn-tail][data-actions-reveal] > [data-clock=end]';
+  const rules = [...theme.styles][0].textContent.split('\n').filter(line => line.startsWith(row));
+  assert.match(rules.find(line => line.includes('background:')), /border-radius: 10px;/);
+  const layout = rules.find(line => line.startsWith(row + ' {'));
+  assert.match(layout, /margin-left: 0;/);
+  assert.doesNotMatch(layout, /margin:|margin-top:|overflow: hidden/, 'keep the host gap and button focus rings');
+});
+
+test('assistant end actions drop on hover, with accessible and motion-free fallbacks', t => {
+  const theme = loadTheme();
+  t.after(theme.dispose);
+  const css = [...theme.styles][0].textContent;
+  const row = '[data-turn-tail][data-actions-reveal] > [data-clock=end]';
+  const start = css.indexOf('@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {');
+  assert.ok(start > 0);
+  const baseline = css.slice(0, start).split('\n').find(line => line.startsWith(row) && line.includes('opacity: 1;'));
+  assert.match(baseline, /opacity: 1; transition: none;/);
+  const hover = css.slice(start).split('\n}\n}')[0];
+  const hidden = hover.split('\n').find(line => line.includes('opacity: 0;'));
+  assert.ok(hidden.includes(row) && hidden.includes('pointer-events: none;'));
+  assert.match(hidden, /^\[data-chat-flow-kind=assistant-step\][^+]* \+ \[data-chat-flow-kind=turn-tail\]/, 'a displaced toolbar must stay discoverable');
+  assert.ok(hidden.includes(':not(:hover, [data-chat-flow-kind=assistant-step]:hover + *)'));
+  for (const state of [':focus-visible', '[aria-expanded=true]', '[data-action-ongoing]']) assert.ok(hidden.includes(state));
+  assert.match(hover, /::before \{[^}]*var\(--yukimi-tail-gap\)/, 'pointer bridge across the host margin');
+  assert.match(hover, /@media \(prefers-reduced-motion: no-preference\)[\s\S]*transition: opacity [^;]*transform [\s\S]*translateY\(-/);
+  assert.doesNotMatch(hover, /data-composer-stat|display: none|visibility: hidden/);
+});
+
+test('user clocks and buttons drop together on bubble hover, including echoes and follow-ups', t => {
+  const theme = loadTheme();
+  t.after(theme.dispose);
+  const css = [...theme.styles][0].textContent;
+  const [base, hover] = css.split('@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {');
+  const user = '[data-chat-flow] :is([data-chat-flow-kind=user], [data-chat-flow-kind=steering], [data-submission-echo], [data-pending-steering])';
+  const row = user + ' div[data-clock=start]';
+  const resting = user + ':not(:hover) div[data-clock=start]:not(:has(:focus-visible, [aria-expanded=true], [data-action-ongoing]))';
+  assert.ok(base.includes(row + ' { opacity: 1; transition: none; }'), 'touch and mixed-input devices retain actions');
+  const [mouse, motion] = hover.split('@media (prefers-reduced-motion: no-preference) {');
+  assert.ok(mouse.includes(resting + ' { opacity: 0; pointer-events: none; }'));
+  assert.ok(motion.includes(row + ' { transition: opacity'));
+  assert.ok(motion.includes(resting + ' { transform: translateY(-6px); }'), 'stay within the user bubble gap');
+});
+
+test('composer focus restores the idol glow without tinting the idle card', t => {
+  const theme = loadTheme();
+  t.after(theme.dispose);
+  const css = [...theme.styles][0].textContent;
+  assert.match(css, /\[data-composer-card\]:focus-within \{[^}]*0 0 28px 6px rgba\(var\(--yukimi-accent-rgb\), \.28\)/);
+  assert.doesNotMatch(css, /\[data-composer-card\] \{[^}]*--yukimi-accent-rgb/);
 });
 
 test('disposing plugin removes its styles and token overrides', () => {
