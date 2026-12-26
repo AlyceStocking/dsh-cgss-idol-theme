@@ -462,6 +462,29 @@ test('apply leaves the ordinary web profile unchanged', () => {
 });
 }
 
+nodeTest('the Session state map takes precedence and released questions are not revived', t => {
+  const root = agent('root');
+  const states = new Map([
+    ['title', { meta: { registered: true }, value: 'Current title' }],
+    ['userQuestions', { meta: { registered: false }, value: questionView([{ callId: 'released' }]) }],
+  ]);
+  root.session.readonlyView = () => ({ getState: key => states.get(key) });
+  const h = createHost({ roots: [root], initial: new Map([[root.id, {
+    title: 'Old title', userQuestions: questionView([{ callId: 'stale' }]),
+  }]]) });
+  t.after(() => h.dispose());
+  assert.deepEqual(noticeKeys(h.state), []);
+  const questions = questionView([{ callId: 'current' }]);
+  states.set('userQuestions', { meta: { registered: true }, value: questions });
+  h.project(root.session, 'userQuestions', questions);
+  assert.deepEqual(noticeKeys(h.state), ['question:current']);
+  assert.equal(h.state.snapshot().notices[0].title, 'Current title');
+  states.delete('userQuestions');
+  h.project(root.session, 'userQuestions', questions);
+  assert.deepEqual(noticeKeys(h.state), []);
+  assert.deepEqual(h.warnings, []);
+});
+
 nodeTest('unknown Agent registry fails clearly before attaching observers or starting a helper', () => {
   let touched = false;
   const ctx = {

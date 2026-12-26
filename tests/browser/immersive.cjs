@@ -50,7 +50,7 @@ app.whenReady().then(async () => {
     }));
     window.tap = (id = 'background') => { fire('pointerdown', id); fire('pointerup', id); };
     window.active = () => document.body.classList.contains('yukimi-immersive');
-    window.key = (key, extra = {}) => document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, ...extra }));
+    window.key = (key, extra = {}, target = document) => target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...extra }));
     void 0;
   `);
   let count = 0;
@@ -74,6 +74,9 @@ app.whenReady().then(async () => {
   `, false, 'a new selection prevents toggling');
   await check(`tap(); active()`, true, 'an unchanged old selection does not block clicking');
   await check(`key('Escape'); active()`, false, 'Escape restores');
+  for (const id of ['embedded','dialog']) {
+    await check(`key('i',{altKey:true},document.getElementById('${id}')) && !active()`, true, `${id} does not hand its shortcut to the main chat`);
+  }
   await check(`key('i', {altKey:true}); active()`, true, 'Alt+I enters');
   await check(`key('i', {altKey:true, repeat:true}); active()`, true, 'held hotkey does not flicker');
   await check(`document.getElementById('card').dispatchEvent(new WheelEvent('wheel', {bubbles:true, deltaY:20})); active()`, true, 'downward wheel keeps view');
@@ -123,11 +126,37 @@ app.whenReady().then(async () => {
   await evaluate(`disposers.reverse().splice(0).forEach(fn => fn()); window.PointerEvent = undefined; mount();`);
   await check(`['mousedown','mouseup'].forEach(type => document.getElementById('background').dispatchEvent(new MouseEvent(type, {bubbles:true, button:0, clientX:100, clientY:310}))); active()`, true, 'mouse-only fallback');
   await evaluate(`
-    disposers.reverse().splice(0).forEach(fn => fn()); window.PointerEvent = PointerEvent;
+    disposers.reverse().splice(0).forEach(fn => fn());
+    window.mouse = (type, id) => document.getElementById(id).dispatchEvent(new MouseEvent(type, {bubbles:true,button:0,clientX:120,clientY:100}));
+    window.tap = (id = 'background') => { mouse('mousedown',id); mouse('mouseup',id); };
     document.body.innerHTML = '<div id="frame" style="display:grid;grid-template-columns:180px 1fr 160px;height:600px"><aside id="left">Sidebar</aside><div id="center" style="display:flex;flex-direction:column;min-height:0"><div data-slot="conversation.header"><header data-window-drag><div data-conversation-tabs>Tabs</div></header></div><main id="background" data-conversation-content data-conversation-region="chat" style="display:flex;flex:1;min-height:0"><div id="scroll" data-conversation-scroll style="overflow:auto;flex:1"><div data-slot="conversation.session"><div data-chat-flow id="flow" style="height:900px"><article data-chat-flow-kind="assistant-step" id="card"><span id="text">History record</span><button id="button">Copy</button></article><div role="status" id="notice">Session notice</div></div></div><div data-composer-seat><div data-composer-card id="composer">Input</div></div></div></main></div><aside data-rightbar-col id="right">Files</aside><div data-shell-overlay style="position:absolute;pointer-events:none"></div></div>';
     const slotStyle = document.createElement('style'); slotStyle.textContent = '[data-slot] { display: contents !important; }'; document.head.append(slotStyle);
+    window.chat = document.getElementById('background');
+    Object.assign(chat.dataset, { conversationVariant: 'main', contentPhase: 'active', conversationSession: 'first' });
+    window.historyFlow = document.getElementById('flow');
+    window.views = historyFlow.parentElement;
+    window.normal = () => !active() && !document.body.classList.contains('yukimi-reading') &&
+      !document.querySelector('[data-yukimi-focus-hidden], [data-yukimi-focus-center], [data-yukimi-focus-frame]');
+    window.shortcutsIgnored = () => key('i', {altKey:true}) && key('I', {altKey:true,shiftKey:true}) && normal();
     mount(); void 0;
   `);
+  // DSH labels every Conversation view 'chat', even the home, trajectory and statistics views.
+  await check(`historyFlow.remove(); chat.dataset.contentPhase='hero'; tap(); shortcutsIgnored()`, true, 'home leaves blank clicks and shortcuts to the host');
+  await check(`views.append(historyFlow); chat.dataset.contentPhase='settling'; shortcutsIgnored()`, true, 'a loading conversation cannot enter either mode even with stale history');
+  await check(`chat.dataset.contentPhase='active'; views.innerHTML='<div id="timeline" data-conversation-composer-overlay>Timeline</div>'; tap('timeline'); shortcutsIgnored()`, true, 'trajectory and stats do not disappear on click or hotkey');
+  await check(`views.replaceChildren(historyFlow); chat.dataset.conversationVariant='embedded'; tap(); shortcutsIgnored()`, true, 'embedded chat is never the main conversation');
+  await check(`chat.dataset.conversationVariant='main'; chat.inert=true; shortcutsIgnored()`, true, 'an open drawer keeps the inactive center column untouched');
+  await check(`chat.inert=false; key('I',{altKey:true,shiftKey:true},document.getElementById('composer'))`, false, 'chat shortcuts still work with composer focus');
+  await evaluate(`chat.dataset.conversationSession='second'; void 0;`);
+  await check(`normal()`, true, 'switching sessions in the same container exits reading');
+  await check(`tap(); active()`, true, 'the current chat accepts a background click');
+  await evaluate(`historyFlow.remove(); void 0;`);
+  await check(`normal() && shortcutsIgnored()`, true, 'leaving the chat tab restores chrome and does not capture shortcuts');
+  await evaluate(`views.append(historyFlow); key('i',{altKey:true}); chat.remove(); void 0;`);
+  await check(`normal() && shortcutsIgnored()`, true, 'opening a global page restores the layout');
+  await evaluate(`document.getElementById('center').append(chat); mouse('mousedown','card'); chat.dataset.conversationSession='third'; void 0;`);
+  await new Promise(resolve => setTimeout(resolve,700));
+  await check(`normal()`, true, 'a long press cannot follow the user to a different session');
   await check(`key('i', {altKey:true}); active()`, true, 'background mode enters');
   await check(`['left','right'].map(id=>getComputedStyle(document.getElementById(id)).display)`, ['none','none'], 'both sidebars collapse');
   await check(`getComputedStyle(document.getElementById('notice')).visibility`, 'hidden', 'session notices hide');
@@ -136,12 +165,13 @@ app.whenReady().then(async () => {
   await check(`key('I',{altKey:true,shiftKey:true}); document.body.classList.contains('yukimi-reading') && !active()`, true, 'reading hotkey keeps history');
   await check(`getComputedStyle(document.getElementById('composer').parentElement).display`, 'none', 'reading removes input seat from layout');
   await waitFor(`getComputedStyle(document.getElementById('card')).opacity === '1'`);
-  await waitFor(`document.getElementById('flow').hasAttribute('data-yukimi-history-fade')`);
+  // A previous view may already have a mask. Wait for ResizeObserver and the new frame's measurement.
+  await waitFor(`Math.abs(historyFlow.getBoundingClientRect().top + parseFloat(historyFlow.style.getPropertyValue('--yukimi-fade-bottom')) - document.getElementById('scroll').getBoundingClientRect().bottom) < 1`);
   await check(`(()=>{const center=document.getElementById('center').getBoundingClientRect(),scroll=document.getElementById('scroll').getBoundingClientRect();return Math.abs(center.top-scroll.top)<1 && Math.abs(center.bottom-scroll.bottom)<1;})()`, true, 'reading history reaches both content-window edges');
   await check(`(()=>{const flow=document.getElementById('flow'),r=flow.getBoundingClientRect(),s=document.getElementById('scroll').getBoundingClientRect();return Math.abs(r.top+parseFloat(flow.style.getPropertyValue('--yukimi-fade-bottom'))-s.bottom)<1;})()`, true, 'reading fade ends at window bottom instead of input');
   await check(`document.getElementById('scroll').dispatchEvent(new WheelEvent('wheel',{bubbles:true,deltaY:-30})); document.body.classList.contains('yukimi-reading')`, true, 'reading scroll does not exit');
   // Mouse fallback is still selected after the earlier fallback test.
-  const down = id => evaluate(`document.getElementById('${id}').dispatchEvent(new MouseEvent('mousedown',{bubbles:true,button:0,clientX:120,clientY:100}));void 0;`);
+  const down = id => evaluate(`mouse('mousedown','${id}');void 0;`);
   await down('card');
   await waitFor(`!document.body.classList.contains('yukimi-reading')`);
   await check(`active()`, false, 'second long press restores normal view');
@@ -174,9 +204,14 @@ app.whenReady().then(async () => {
   await evaluate(`transitions.at(-1).ready.then(()=>true)`);
   await check(`getComputedStyle(document.documentElement,'::view-transition-new(yukimi-header)').animationName`, 'yukimi-chrome-in', 'exit animates chrome back into view');
   await evaluate(`transitions.at(-1).finished.then(()=>true)`);
+  await evaluate(`window.unhandled=[]; window.addEventListener('unhandledrejection', event=>unhandled.push(event.reason.name));`);
   await evaluate(`key('i',{altKey:true});key('Escape');void 0;`);
   await evaluate(`transitions.at(-1).finished.then(()=>true)`);
   await check(`!active()&&!document.body.classList.contains('yukimi-reading')&&!document.body.hasAttribute('data-yukimi-transition')`, true, 'rapid toggle finishes in the latest requested mode');
+  await evaluate(`key('I',{altKey:true,shiftKey:true}); chat.dataset.contentPhase='hero'; transitions.at(-1).finished.then(()=>true)`);
+  await check(`normal() && !document.body.hasAttribute('data-yukimi-transition') && shortcutsIgnored()`, true, 'navigation during entry cancels the pending transition');
+  await check(`unhandled`, [], 'interrupted transitions leave no unhandled rejections');
+  await evaluate(`chat.dataset.contentPhase='active'; void 0;`);
   await win.webContents.debugger.sendCommand('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await check(`window.previousTransitions=transitions.length;key('i',{altKey:true});active()&&transitions.length===previousTransitions`, true, 'reduced motion skips snapshot animation');
   await evaluate(`disposers.reverse().splice(0).forEach(fn=>fn());void 0;`);
