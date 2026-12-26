@@ -1,5 +1,1935 @@
 {
   "page": "向井拓海",
   "group": "Passion",
-  "error": "HTTP 567"
+  "id": "takumi",
+  "stem": "Takumi",
+  "roman": "Takumi Mukai",
+  "revision": 198491,
+  "checkedAt": "2026-12-26T03:01:49.435Z",
+  "files": [
+    {
+      "title": "CG-Takumi-R-1.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100424,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/9/9f/os71u2y97m9a3i8vmttd4f9jo8llb6x.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-R-1.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10887",
+        "sha1": "d42a3208962bad427bc3a39793dcadd5f84bc0e9",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-R-1+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101237,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b8/4z8r7stltwx56ur3pm38rnx8zc71ham.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-R-1%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10888",
+        "sha1": "2a9fc98a3c1e27e5d9b2d14e6ab3cb83975254ce",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-R-2.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 99707,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/e9/84sfs1h8vfxz3810srndds6z7s70e9d.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-R-2.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10889",
+        "sha1": "45a02b8727163164aa8da7126d65746d1fbfcf31",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-R-2+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101981,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/56/nh5hrkl9xot9msr60ihoiq4eonvmp8a.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-R-2%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10890",
+        "sha1": "c8fa57e34ef02bee5ac143762231d2d2e4ec643a",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-R-3.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101366,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/9/96/2ax6i9oiscd65hcoimon9a0vjyldpse.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-R-3.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10891",
+        "sha1": "13b805c12fba8ae3e588fbea395574cacf7db0ce",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-R-3+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100559,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/84/ksp2fxjnr4khsitv99hl7j367qia730.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-R-3%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10892",
+        "sha1": "b20a605a6608b9c89ef168bc738a4e93a4172c5c",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-R-4.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 99984,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f6/cqejabgkxdbmdsc3ucy2pl7pfuq43g2.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-R-4.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10893",
+        "sha1": "6d023d7cdd00f526099ee6ab3209bb450c6dac72",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-R-4+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 102303,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/12/jy8zhzzzvnemua39fz3a1t14u6u3j3v.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-R-4%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10894",
+        "sha1": "aaccdf4376797d4b1191cd3759b6028c2b65197b",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-1.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 99403,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/5f/fekz2zf6fjlvfr435zk30z6j6eisrqf.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-1.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10895",
+        "sha1": "83e151aded99d463753811b78be77a8f8b81e567",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-1+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 99743,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/2d/qfw2xhcj3xe9cjnqbumrac63ulf1guy.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-1%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10896",
+        "sha1": "e25c43c663d82f6fdefe59038847af7228c58e9a",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-2.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 97860,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/18/fei9cipko2yrczpitwn6zz7jzutibz8.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-2.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10897",
+        "sha1": "83dcba680c8aab3dd146fa9be7fadb15a7147224",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-2+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 99046,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/72/adg991vihor714oem8fgmtlaizemz7f.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-2%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10898",
+        "sha1": "58ce9b645c7a7f7b880cba04814d118b0b8235bb",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-3.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 102196,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/ed/kqfk3b7nyu2q1tludq2z4154is7zezv.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-3.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10899",
+        "sha1": "b1808a8ab0d1da758d726979e4547c6b7307adab",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-3+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100953,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/5b/iylitr48opovvbekhfr5nd0xa2oastk.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-3%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10900",
+        "sha1": "a2528031a6c6a9d0f88e4245785ac3cbdf44f068",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-4.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 102328,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/76/q7mxth83bjpj1fzjyhw2z2ida51nxag.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-4.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10901",
+        "sha1": "e065ca1ddb233a3df5cfc588a9d69bb23f79bd48",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-4+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101485,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/7c/b7tz1x1117q7u7bh4m8m5tk5ierr64f.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-4%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10902",
+        "sha1": "60081ca83b45562838be7d12d54782c4fbfaaabf",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-5.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100714,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/0/0d/ii5ol48n9vof03i7h8kgy5o09b5z1kx.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-5.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10903",
+        "sha1": "9e69aedfea1c02e031e519022415601fbbe1b3c1",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-5+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100369,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/0/02/twb9chb6j92wnwe3xi63j6r3fz6nwwe.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-5%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10904",
+        "sha1": "fff2ad8af0a2cf2a02c4ca42fe6dae82953ee84e",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-6.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101808,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/8e/m54gzdbbxp39kqujb3eck3789fte0ja.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-6.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10905",
+        "sha1": "bd8e85274a85b0773932532552f6d3f3dc1d6336",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-6+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100944,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/6f/nsiv5nyra35pjwjufxo24uvjvc9h216.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-6%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10906",
+        "sha1": "cbae9a41519df4eedd7dfac06b594cf954ab2d8a",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-7.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100525,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/2a/90sw4o583l82ckfeo9918zlazdnqobx.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-7.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10907",
+        "sha1": "4d3d006c0815d91da5b311ea16660a45fb0978ad",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-7+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100358,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/74/i81myti55x9okmb29jygeplgvguhzlo.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-7%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10908",
+        "sha1": "9c0212b41f2a7a22717c22012e70e314ea77dc7c",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-8.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100330,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f3/re94il90euqkjdtdlmq19l6yhdbtge2.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-8.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10909",
+        "sha1": "ea8823e19a71cc6a396d82a1ff141fcce887c73a",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-8+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 102270,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c5/j8tf1cglvbrhkgzxgv3mn7n1irw49gg.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-8%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10910",
+        "sha1": "a4c09ef08b951731cd1b8e6db2c69998e696d4e0",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-9.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100095,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/ac/2qyr73y8i2mwyxjj22q75qanvvuvi5r.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-9.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10911",
+        "sha1": "1788b7980c0a71cc35643e854a3c7c5c082dd7af",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-9+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101090,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b4/el5rnty7pcz47tlcw158n4mspwzwuao.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-9%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10912",
+        "sha1": "7ce22c2625bb70fdc97768271fa13711727a7460",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-10.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 102336,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/7d/9oe0zroongdvfszbg71hw52v5s9725o.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-10.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10913",
+        "sha1": "52d8e99206ef129fd25142560c5776ae3cf0afac",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-10+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101032,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/55/o6nfehn2v9tsjb0zo7jit9fj3ezn1gj.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-10%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10914",
+        "sha1": "cf0a986fb63e18b4941bff5b85a1148647255223",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-11.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100562,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/aa/t5zkbfl6mi2yvduqb7dxp56n5ttpops.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-11.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10915",
+        "sha1": "f9b01968e858fccb3caff2a130470d33f93b2a60",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-11+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101540,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/67/mhntspghebtz4xtr2rcp1aeyzqcp8r3.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-11%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10916",
+        "sha1": "c089c6839bc41109973819c4cf6c8b11fbe3dc8f",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-12.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 102012,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/2f/s10w1dpahv9r5cucqvap55t1kad0her.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-12.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10917",
+        "sha1": "eff26267a721d10a9da4bd8bbc894f99c2c46d23",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-12+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100855,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/ea/lpc9tf33in7o6elkzcobicxvl2lbo2y.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-12%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10918",
+        "sha1": "b9cdae13c6b4b304710cfe72756c4cb687dedbaa",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-13.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101935,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/7a/pz3avasrf86amuk645wgo7bfmz80hyl.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-13.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10919",
+        "sha1": "de5d90ec1d92328b0c5f77cf752d3a1c49a9eeed",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-13+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101356,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/9/9d/dbrkji269wfpw88yj6w220u5xpa91aj.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-13%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10920",
+        "sha1": "7216b2ffd7c249f2983841247663e115af570ccb",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-14.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100940,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c7/3wf4oczv6pfhztukd35f399at8smpn7.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-14.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10921",
+        "sha1": "21645cfb5991b6e8aa05832baa64c5c6f0833753",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-14+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 102285,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/a1/25d1u8j27lovpa1suutwmfjenwxbfpm.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-14%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10922",
+        "sha1": "1265990614fde7cb308aff2c8f0ea762da4b554a",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-15.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 99419,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/9/97/760hyr8c37zx1cz4btydwcsai8ae6u4.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-15.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10923",
+        "sha1": "3d5b1b3ee117d8f480de1c6dd635e3b11409241c",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Takumi-SR-15+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100663,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/54/ghx40hrb8vrodkaj69cuj5fyziaac8f.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Takumi-SR-15%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10924",
+        "sha1": "8d3c0ba49f9ad94d8539a3352b24826a36bdde6f",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SSR-1.png",
+      "kind": "background",
+      "info": {
+        "size": 1215324,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/e9/s6flseb8f72hz0eagc7fs7kd94nld57.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SSR-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=9001",
+        "sha1": "f13ba73dd2a7b2a90eb13dde34934f3079580ccb",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SSR-1+.png",
+      "kind": "background",
+      "info": {
+        "size": 1451867,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f6/05myw3lmybcm2oknatwwtjc4hi38aoc.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SSR-1%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=9000",
+        "sha1": "015739fc00e526cc69b1b4db7fe7a219e5e3630c",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SSR-2.png",
+      "kind": "background",
+      "info": {
+        "size": 1061714,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/d0/9y2agjci94n91i8jdrcx5x3sqm9991a.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SSR-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10937",
+        "sha1": "5525d5a59297f387450468200032cb74a0e4f6fe",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SSR-2+.png",
+      "kind": "background",
+      "info": {
+        "size": 1253595,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/ee/66zhkhg52e3n2man8n3dj3d621lhkbe.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SSR-2%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10938",
+        "sha1": "3506b3c6926b185aa436b12db485d5cfec9dfa1a",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SSR-3.png",
+      "kind": "background",
+      "info": {
+        "size": 1207790,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/66/bmmqlial99uicjovslln4cuqe8zr2iu.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SSR-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10939",
+        "sha1": "638d08485af1067959bc1d2621b5e835efbcc886",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SSR-3+.png",
+      "kind": "background",
+      "info": {
+        "size": 1162372,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/2a/1487iaj53gt0tnpz5vego7apcmphdha.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SSR-3%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10940",
+        "sha1": "0990f5da3f8888201bc14aa6db05afdcce862f7e",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SSR-4.png",
+      "kind": "background",
+      "info": {
+        "size": 1133569,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/d2/9sp15v83cwx3tvoaex5ogdf045kuyru.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SSR-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10941",
+        "sha1": "53df07932a5f659d58f95130f81a14e24abb138a",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SSR-4+.png",
+      "kind": "background",
+      "info": {
+        "size": 1140824,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/dd/n5xg8a0cj5i38bp2u64bxr0xy9k6l2r.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SSR-4%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10942",
+        "sha1": "c64f189989c51dacf44b74a8302f2c9e9f176833",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SSR-5.png",
+      "kind": "background",
+      "info": {
+        "size": 1233640,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/10/c0sgn6zv4ip1wtnf6677uj0vh032eym.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SSR-5.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10943",
+        "sha1": "66eafd220da1434691c6f8e79537ce0257346b3e",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SSR-5+.png",
+      "kind": "background",
+      "info": {
+        "size": 1307842,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/75/5boact30qwctw0rkd6812ly35kqn4yu.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SSR-5%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10944",
+        "sha1": "2d9493564f86e496fec242981f74f287fb0bb2e6",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SSR-6.png",
+      "kind": "background",
+      "info": {
+        "size": 1251348,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/4/43/7f1agwk015xtma804upuzyhyzed297h.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SSR-6.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10945",
+        "sha1": "3f80569644a400b8e4b36f2cad799cc23e30701d",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SSR-6+.png",
+      "kind": "background",
+      "info": {
+        "size": 1368799,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c8/74gx8i77cp94j87cvhl34093ebuorhg.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SSR-6%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10946",
+        "sha1": "3cfd204f3b9b1c15173d1f8f028b0eabd10e2b24",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "Takumi-sign.png",
+      "kind": "signature",
+      "info": {
+        "size": 52901,
+        "width": 630,
+        "height": 504,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c9/t015et4mmek6ed6liymqed5mm1oqus1.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:Takumi-sign.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=610",
+        "sha1": "f84584ea79179600143c7097117ac9128a12ba51",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-4.png",
+      "kind": "background",
+      "info": {
+        "size": 974566,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/21/ju5nax3gdx5wpc9jqha6h6xu1hgid0b.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10931",
+        "sha1": "a9d3b7daa3e3f043b02c38ab7d30caf0fa7f965b",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-1.png",
+      "kind": "icon",
+      "info": {
+        "size": 16651,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/4/47/fx3lhs03krj2cqsjjkkrrs3ria8yvg8.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10947",
+        "sha1": "88489894cfee97aa406fa99fcb98d0587cf323b8",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-2.png",
+      "kind": "icon",
+      "info": {
+        "size": 17282,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/af/69xu1oet4x597vauwuqbblj4z84vlr6.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10948",
+        "sha1": "35ba898a19d0504a3a2c7339bedb3ef3462153e2",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-3.png",
+      "kind": "icon",
+      "info": {
+        "size": 18077,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/3d/eqsnajpsn4yyka4kx66x7qgqckx7kwq.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10949",
+        "sha1": "7e393eec6b38bc2cba490bc59793a3bd4857369a",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-4.png",
+      "kind": "icon",
+      "info": {
+        "size": 17829,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/7d/4t4luqx7ymyn3aakj6rn6cjksvg1t6x.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10950",
+        "sha1": "292b82641ef8cbfcf0f612b67df9a44a6c3af609",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-5.png",
+      "kind": "icon",
+      "info": {
+        "size": 17255,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/79/mf8dvop7nhri7tpew4xlzucv1wxve24.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-5.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10951",
+        "sha1": "bff5e88ba2de24c064a3baf66fa49679a81569ec",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-6.png",
+      "kind": "icon",
+      "info": {
+        "size": 17457,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/29/6bakmid4241b8sc8ze1bq0acdr740ms.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-6.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10952",
+        "sha1": "360cf47eb2647b9ed5a1206cecfe5d7e6d0e5f34",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-7.png",
+      "kind": "icon",
+      "info": {
+        "size": 15582,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/4/48/psxodm4m3pbtmpzk7p687uoyo1yq2lx.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-7.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10953",
+        "sha1": "dce6cae587804d85f987770740e7502ace4295b5",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-8.png",
+      "kind": "icon",
+      "info": {
+        "size": 17331,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/53/1yffivjgdw6ekf701qidt6m0xfem1a7.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-8.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10954",
+        "sha1": "10bf7bd37f6263cbd5403cd34d8d609de1a529ff",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-9.png",
+      "kind": "icon",
+      "info": {
+        "size": 17139,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/a4/i7ze249p2vjvj067eqnqkspt2yf5fmh.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-9.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10955",
+        "sha1": "9bfe45c617516456271772cb3f8e690dcac27559",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-10.png",
+      "kind": "icon",
+      "info": {
+        "size": 17127,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f1/8mk4q6v8o9nt3el4we8ypzk812r10o4.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-10.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10956",
+        "sha1": "49d9e890614b0b19675d4c2b1dfcd148aeab0ca4",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-11.png",
+      "kind": "icon",
+      "info": {
+        "size": 17619,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/66/mjcxn1llsln0e4cf20jmb5fhaijzvf6.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-11.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10957",
+        "sha1": "c0f11bce8ef9f295fa171b66d565098787cbe4d2",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-12.png",
+      "kind": "icon",
+      "info": {
+        "size": 16331,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/51/oqn1ivkyaxw1qzqrdglfhc0zom2p5en.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-12.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10958",
+        "sha1": "d3cb7bb8d1f9fa2d04cda280b8b61a393c5b819f",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-icon-13.png",
+      "kind": "icon",
+      "info": {
+        "size": 17553,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/65/miupzxnu96woym11xcxtc2u6fldxruf.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-icon-13.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=117566",
+        "sha1": "c0d24fa8639ce99fedb5241ebfd91d5387621c37",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-1.png",
+      "kind": "background",
+      "info": {
+        "size": 917567,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/9/93/kcd6ppsfkl3a2w8nx0un391e0q0qe6y.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10925",
+        "sha1": "ae2840bfa2b14da38205f74234319d87fc63f25a",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-1+.png",
+      "kind": "background",
+      "info": {
+        "size": 1174337,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/30/6d8fpvpjyiz7qux4v4gqiuaauojnt04.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-1%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10926",
+        "sha1": "368318b4dd991f286c405ff290cad053b9eba594",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-1-1.png",
+      "kind": "petit",
+      "outfit": 1,
+      "pose": 1,
+      "info": {
+        "size": 25830,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/dd/7px17ud44dc2wgi6tcfxcdoyg1o0dz9.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-1-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29119",
+        "sha1": "4216c95117c3976c9f4345b8ade22d26d66382c5",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-1-2.png",
+      "kind": "petit",
+      "outfit": 1,
+      "pose": 2,
+      "info": {
+        "size": 25153,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f0/lxkyvicpo6iczh074daxwiq5uh8x46x.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-1-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29120",
+        "sha1": "bbc366b202dfa60978d34995a51f8dcf74469f79",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-1-3.png",
+      "kind": "petit",
+      "outfit": 1,
+      "pose": 3,
+      "info": {
+        "size": 25172,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/4/40/gw1nnjfkwadki6q70n4fg8alw8vyxqf.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-1-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29121",
+        "sha1": "9098028cc20de445cdc10bac5d644819008fbe47",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-1-4.png",
+      "kind": "petit",
+      "outfit": 1,
+      "pose": 4,
+      "info": {
+        "size": 24845,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/0/0c/ij8pogc52stw8qri9dxwcpku7ur4e36.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-1-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29122",
+        "sha1": "9eabaf3b505e3ff4fb6c650bcff91ae1c4734352",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-2-1.png",
+      "kind": "petit",
+      "outfit": 2,
+      "pose": 1,
+      "info": {
+        "size": 26441,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b1/k8rjtr4veo6ocj3qmq2ipy3brhe4el0.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-2-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29123",
+        "sha1": "ad4d0907fef2f475d602521d3d6e08c322fd44d4",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-2-2.png",
+      "kind": "petit",
+      "outfit": 2,
+      "pose": 2,
+      "info": {
+        "size": 27739,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/ad/3y7s6chy7ly6anlsy0q7cyc826jyjh5.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-2-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29124",
+        "sha1": "21d1b15c1493cf4be487a8e541b3edb82a638219",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-2-3.png",
+      "kind": "petit",
+      "outfit": 2,
+      "pose": 3,
+      "info": {
+        "size": 26387,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/32/mld8nquyfbh4v8iwbkbauezziq00rnn.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-2-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29125",
+        "sha1": "c16b6155944a1dc3c185dee10ce16de364c21403",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-2-4.png",
+      "kind": "petit",
+      "outfit": 2,
+      "pose": 4,
+      "info": {
+        "size": 27768,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/3f/d7bi0o1zzog0yhs4dxfbs9wiive4k4m.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-2-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29126",
+        "sha1": "7108042cff0a88a102dc763e9a0fdf11f81788e6",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-2.png",
+      "kind": "background",
+      "info": {
+        "size": 1037317,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c4/kgbvye2b7630bahm6kdidvkhfwhgkg5.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10927",
+        "sha1": "af19908059b228e1ae33a99cf892ba5d5fc82c85",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-2+.png",
+      "kind": "background",
+      "info": {
+        "size": 1315349,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b8/hcgva3bd28l5pg03srxkqj3zlbw9ad4.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-2%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10928",
+        "sha1": "947fc3f0da215c92703edeebb8f90ebc24fdd8b8",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-3-1.png",
+      "kind": "petit",
+      "outfit": 3,
+      "pose": 1,
+      "info": {
+        "size": 24143,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b5/gk8i5fkuxsgzsk2hn3xxmjhz5c2vf3a.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-3-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29127",
+        "sha1": "8dc910982ec27b7c487fc02ebd0c4bd20c446026",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-3-2.png",
+      "kind": "petit",
+      "outfit": 3,
+      "pose": 2,
+      "info": {
+        "size": 24193,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/0/03/4hmrr10meqocb3ure6wcjvsj3s5ddvm.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-3-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29128",
+        "sha1": "266fb3735e411eb58115db7ac4ce60e71ed78c82",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-3-3.png",
+      "kind": "petit",
+      "outfit": 3,
+      "pose": 3,
+      "info": {
+        "size": 23048,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/32/sp3659unh4kksjkhdupx5abhvjvit2f.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-3-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29129",
+        "sha1": "f5ab49f7ba418a172d728ca5501a3462ca4a3ea7",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-3-4.png",
+      "kind": "petit",
+      "outfit": 3,
+      "pose": 4,
+      "info": {
+        "size": 23564,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/2c/l3ygwfei0fcn50luzq5ny7fg6riwp92.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-3-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29130",
+        "sha1": "b4b7ebef90d5459d9648d82869fe6e63bd3d45d6",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-3.png",
+      "kind": "background",
+      "info": {
+        "size": 1041498,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/a0/phcj67bq4zznikohdkp1xbhlvzqioiu.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10929",
+        "sha1": "da2563bcf37fc533f338d3d57d73872a5d5742a6",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-3+.png",
+      "kind": "background",
+      "info": {
+        "size": 1186033,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/d4/biw2309avm87ii0ir7dnyf0wexygmwy.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-3%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10930",
+        "sha1": "62a9487f23bc104318d7d5f42989cdceb8993e02",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-4-1.png",
+      "kind": "petit",
+      "outfit": 4,
+      "pose": 1,
+      "info": {
+        "size": 22486,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/86/oi0c0w08x7udr7jo4ver6vnriyxer2j.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-4-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29131",
+        "sha1": "d1be1126c26342d1e379fdb7472ca42b5e14e98b",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-4-2.png",
+      "kind": "petit",
+      "outfit": 4,
+      "pose": 2,
+      "info": {
+        "size": 23247,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/5d/4sg911z2szgfm1r2owe1p79zfd4yzbn.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-4-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29132",
+        "sha1": "2902527fd5d4f06fd235684203b750f0be036f53",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-4-3.png",
+      "kind": "petit",
+      "outfit": 4,
+      "pose": 3,
+      "info": {
+        "size": 23398,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b2/awinla2knvtfpj99b5eoy3lojbeuxmf.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-4-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29133",
+        "sha1": "5d57534bde9b759f043472cc1f0368f8c3070fb7",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-4-4.png",
+      "kind": "petit",
+      "outfit": 4,
+      "pose": 4,
+      "info": {
+        "size": 24393,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/15/nenj4f72ywfi30p0ccnrc6n52uoum45.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-4-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29134",
+        "sha1": "c86236ef1681982de1824564f13d477a9ea07b75",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-5-1.png",
+      "kind": "petit",
+      "outfit": 5,
+      "pose": 1,
+      "info": {
+        "size": 24296,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/8b/pohp5ri6i3lxumyfv23cxvprau8aqv3.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-5-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29135",
+        "sha1": "dbd843d11b7114b93467911ef8a48e8b45a0467f",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-5-2.png",
+      "kind": "petit",
+      "outfit": 5,
+      "pose": 2,
+      "info": {
+        "size": 24697,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b3/bhpejwt7zdb0l09g1m7hig8dwspmn46.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-5-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29136",
+        "sha1": "6261279d500099117dc8b7de4142dedc994e0786",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-5-3.png",
+      "kind": "petit",
+      "outfit": 5,
+      "pose": 3,
+      "info": {
+        "size": 24148,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/9/96/re3sszatfprzz2u7xnvt45wbk9ysbol.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-5-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29137",
+        "sha1": "ea7f22892d3cb0916a3f53eb113b4a1ca0b95025",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-5-4.png",
+      "kind": "petit",
+      "outfit": 5,
+      "pose": 4,
+      "info": {
+        "size": 23688,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/ff/3006kfb5hcw837vxxfm41ipggzrd01a.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-5-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29138",
+        "sha1": "19af05e5e7b37f1c898f9060455b3c2080a7a86e",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-4+.png",
+      "kind": "background",
+      "info": {
+        "size": 1196446,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/69/gletoibuacv67y7162ndbch21u7m3fy.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-4%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10932",
+        "sha1": "8e10a12b4bde9efefa08923d216072e3594ee9ee",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-6-1.png",
+      "kind": "petit",
+      "outfit": 6,
+      "pose": 1,
+      "info": {
+        "size": 25081,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/1e/jxns0ca77t8sux6v9ktlb4fgskr2gqj.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-6-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29139",
+        "sha1": "aaa90239dded2f64361999016b70c1ab2ee34c3b",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-6-2.png",
+      "kind": "petit",
+      "outfit": 6,
+      "pose": 2,
+      "info": {
+        "size": 25959,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/bb/jkp3e8coxisgs6ocqpsravot29laho5.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-6-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29140",
+        "sha1": "a793d56f003de5ef932510390ff91ee6f610d0f5",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-6-3.png",
+      "kind": "petit",
+      "outfit": 6,
+      "pose": 3,
+      "info": {
+        "size": 24999,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/62/fxgdl16r8sb1tkkfoqtre8rc9td63xc.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-6-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29141",
+        "sha1": "885e35350774b28e37e1152a70fcd996f593aa60",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-6-4.png",
+      "kind": "petit",
+      "outfit": 6,
+      "pose": 4,
+      "info": {
+        "size": 24876,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/11/1bp94tijjpa47kf1102jo3dqo46hwv2.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-6-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29142",
+        "sha1": "0b57ec504a273593145d977de33fe8823b86169e",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-7-1.png",
+      "kind": "petit",
+      "outfit": 7,
+      "pose": 1,
+      "info": {
+        "size": 27935,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/fd/51dt94wilk9kyh5vssebycufjsb52q4.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-7-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29143",
+        "sha1": "2b22179187b85f90304f8e7e95c5de2fc469680c",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-7-2.png",
+      "kind": "petit",
+      "outfit": 7,
+      "pose": 2,
+      "info": {
+        "size": 26953,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/d2/ix59o8dl2jeoq8ls62kggr58vw1z7gq.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-7-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29144",
+        "sha1": "a1fa232ad73abf04085d1a9a791c77ead0ad218a",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-7-3.png",
+      "kind": "petit",
+      "outfit": 7,
+      "pose": 3,
+      "info": {
+        "size": 27154,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/68/hj7ipxdtn56s2s3ykga13jp8balr9b5.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-7-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29145",
+        "sha1": "961a185645003542f1855a3158fc5ba6d2d4b4e1",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-7-4.png",
+      "kind": "petit",
+      "outfit": 7,
+      "pose": 4,
+      "info": {
+        "size": 26825,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/82/5suhwlgy99rb1yteurx8qvxtwv86c44.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-7-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29146",
+        "sha1": "31a9fc2fb6c386b8981ca756d2de1dd890f7a6d4",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-5.png",
+      "kind": "background",
+      "info": {
+        "size": 1149700,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c8/0s52syvqzn1mcgtcfefl8ha1bv5k0lj.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-5.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10933",
+        "sha1": "06b1247b45efcac35a5e50ce3e1a927da50a3107",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-5+.png",
+      "kind": "background",
+      "info": {
+        "size": 1467001,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/7e/shtjdoe6m2uudp0dal1ua5ymwcozd0o.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-5%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10934",
+        "sha1": "f3f0dc82c6cb27f61c8386f7108ce7e8e83174a8",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-8-1.png",
+      "kind": "petit",
+      "outfit": 8,
+      "pose": 1,
+      "info": {
+        "size": 24018,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/52/fqynd45b49kukj4q1h4m2pjrdxou3yh.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-8-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29147",
+        "sha1": "86d2f781ee0ef14bffb6163b48043eb35f873b89",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-8-2.png",
+      "kind": "petit",
+      "outfit": 8,
+      "pose": 2,
+      "info": {
+        "size": 24416,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/6f/cp2qk25jp022l62mu3wsppgrn2c73n6.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-8-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29148",
+        "sha1": "6cb1699291683e6e9f57327c6d2004a8b42d1232",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-8-3.png",
+      "kind": "petit",
+      "outfit": 8,
+      "pose": 3,
+      "info": {
+        "size": 24572,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c6/cvt0lhfg0wx19b7qkeivkhwilt90n78.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-8-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29149",
+        "sha1": "6e4b1cd43421d39d4174cc9a0dfc5be3ba3c8274",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-8-4.png",
+      "kind": "petit",
+      "outfit": 8,
+      "pose": 4,
+      "info": {
+        "size": 24894,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b1/ombt1qt773v7xttskg033ora027331p.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-8-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29150",
+        "sha1": "d2c4f9d4c16c0426739f19d7999e4ada69c4612d",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-9-1.png",
+      "kind": "petit",
+      "outfit": 9,
+      "pose": 1,
+      "info": {
+        "size": 29666,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/e8/6x4vkpni2dnxq0ntx8h3us2e3odwlop.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-9-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29151",
+        "sha1": "3b3e9df0d2814d4eab356de7f66eea2daf5a72c9",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-9-2.png",
+      "kind": "petit",
+      "outfit": 9,
+      "pose": 2,
+      "info": {
+        "size": 29254,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/1f/kxaav4bdp4w91b3rnd63v6orxl3ppjk.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-9-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29152",
+        "sha1": "b321ca9fe89015360ae478b6495580ddb9c07490",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-9-3.png",
+      "kind": "petit",
+      "outfit": 9,
+      "pose": 3,
+      "info": {
+        "size": 28470,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/1c/26jrb1t6cll5uus4lgxyv7k46je9ixi.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-9-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29153",
+        "sha1": "12add13194e9d92b0bee6616dece014fcf5b2216",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-9-4.png",
+      "kind": "petit",
+      "outfit": 9,
+      "pose": 4,
+      "info": {
+        "size": 30238,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/d2/fza11ly51ype46rkn1mqfp54xywi2jb.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-9-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29154",
+        "sha1": "88cd3a04675598bcf623f820a35427130c1dd557",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-10-1.png",
+      "kind": "petit",
+      "outfit": 10,
+      "pose": 1,
+      "info": {
+        "size": 32141,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/37/6adeis1x7k8s4ba2cqobyjcbxu6pw1r.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-10-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29155",
+        "sha1": "35d4dd4c75bcc71b2835ce395d16fbeaeb913c7f",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-10-2.png",
+      "kind": "petit",
+      "outfit": 10,
+      "pose": 2,
+      "info": {
+        "size": 30761,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/0/02/2rq4o5ipaiyp71rc7vrcmwg1tp2xrfo.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-10-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29156",
+        "sha1": "17b701fe98473dae0becfab4c12cea399dd85f24",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-10-3.png",
+      "kind": "petit",
+      "outfit": 10,
+      "pose": 3,
+      "info": {
+        "size": 31069,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/2e/23arsc96djm1ks3layuhghgux1w1bve.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-10-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29157",
+        "sha1": "11e7fd50f6e8b5e2227ebd8d794f52992b30465a",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-10-4.png",
+      "kind": "petit",
+      "outfit": 10,
+      "pose": 4,
+      "info": {
+        "size": 31657,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/d4/g7im43zpwmnyunqx8kv2b9m4fovhz4n.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-10-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29158",
+        "sha1": "8ac2c2ac0d737229d6287d3c84668803ac5b9b17",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-6.png",
+      "kind": "background",
+      "info": {
+        "size": 1263417,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/2d/m0w5zu2z2b6jxxpv3esq7wauhr65cos.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-6.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10935",
+        "sha1": "bc8cf7c656b5c7455edaba40e9e7ed69a0a2717c",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-6+.png",
+      "kind": "background",
+      "info": {
+        "size": 1263694,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/4/45/0ebfbxspq2n7v4vhvj8v2z7oii5cwce.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-6%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10936",
+        "sha1": "0367996ad0f0ab0b472b7451f5cddebf3440fbbe",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-11-1.png",
+      "kind": "petit",
+      "outfit": 11,
+      "pose": 1,
+      "info": {
+        "size": 29773,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c7/lif78wt27phmvetb74rv4f1k2swxthz.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-11-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29159",
+        "sha1": "b8287e537355081f989d6d6a484d26345a6e4397",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-11-2.png",
+      "kind": "petit",
+      "outfit": 11,
+      "pose": 2,
+      "info": {
+        "size": 30199,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/27/n4hi7xy794fewpgk9x2xl100yjlv2qm.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-11-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29160",
+        "sha1": "c5f74194ca7d1c65c9952eb0bcccbc7539bea09e",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-11-3.png",
+      "kind": "petit",
+      "outfit": 11,
+      "pose": 3,
+      "info": {
+        "size": 28186,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f0/nzztkbehpbsonzdyjv96e8ekdrac651.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-11-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29161",
+        "sha1": "cd756a0294cd298e2aa1f74db440acea8a771015",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-11-4.png",
+      "kind": "petit",
+      "outfit": 11,
+      "pose": 4,
+      "info": {
+        "size": 29988,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/84/fxn2fhxd0jcdgudovhziodiz8bohhe9.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-11-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29162",
+        "sha1": "8869856749a5895de2bae2f58805b70bd6d9d651",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-12-1.png",
+      "kind": "petit",
+      "outfit": 12,
+      "pose": 1,
+      "info": {
+        "size": 26540,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/6f/rr4dz8b97hn19ab5le5qnmehzftxh4n.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-12-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29163",
+        "sha1": "ed9787c30147d7ec4e4fa29d6fe8d3b409861df7",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-12-2.png",
+      "kind": "petit",
+      "outfit": 12,
+      "pose": 2,
+      "info": {
+        "size": 26554,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/0/0b/0v0vg81xid9lz68vzeb3epdo9q72bsl.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-12-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29164",
+        "sha1": "0760a9f658824c07b18beb283bd389ae46684735",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-12-3.png",
+      "kind": "petit",
+      "outfit": 12,
+      "pose": 3,
+      "info": {
+        "size": 27427,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/33/lc1noxejatpn8s1zkg94mom5hs4rxt8.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-12-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29165",
+        "sha1": "b6a454623c4763b0d72639e2ecc22bc661c1a7ec",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-12-4.png",
+      "kind": "petit",
+      "outfit": 12,
+      "pose": 4,
+      "info": {
+        "size": 26320,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/2a/2s2l2uu1loxssgyn54yw9y9bmds3dxv.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-12-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29166",
+        "sha1": "17cc1224b28caaca16df1a14348e9f1697437953",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-7.png",
+      "kind": "background",
+      "info": {
+        "size": 1441497,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c1/kxezubxpafcf7xuunjsoc1jjwq29vf0.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-7.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=117572",
+        "sha1": "b329ba99b89426b8da5b6accfcc360d47a06b14c",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-SR-7+.png",
+      "kind": "background",
+      "info": {
+        "size": 1252021,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/0/0f/d4aidcunr84thqftb7ip4orx5kvahdi.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-SR-7%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=117574",
+        "sha1": "704fb5fc4953db902479d9a9c1c136c2dc535576",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-13-1.png",
+      "kind": "petit",
+      "outfit": 13,
+      "pose": 1,
+      "info": {
+        "size": 24534,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/11/amfm3yjgyfc43qsz7pa1uvkoi1aac27.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-13-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=117568",
+        "sha1": "5af169b0eb989782746eca8734088687ed77698f",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-13-2.png",
+      "kind": "petit",
+      "outfit": 13,
+      "pose": 2,
+      "info": {
+        "size": 24437,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/75/4kc2g0op864w52qpvog209u2n5bqs7t.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-13-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=117569",
+        "sha1": "27143ba446112672525d0da700c87e208d7b2059",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-13-3.png",
+      "kind": "petit",
+      "outfit": 13,
+      "pose": 3,
+      "info": {
+        "size": 24810,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f2/n7bhhsk2z6y5e4edl68tupzcoqhclf0.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-13-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=117570",
+        "sha1": "c6a3b4f4393493c253c336f113cdb2707f4cd06c",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Takumi-Petit-13-4.png",
+      "kind": "petit",
+      "outfit": 13,
+      "pose": 4,
+      "info": {
+        "size": 26119,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/83/0t2tm3u3bvpsx45rovq0clxgaxwgqgr.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Takumi-Petit-13-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=117571",
+        "sha1": "06ea34aa838d50dc6ba3c4044067bb30879ecdfb",
+        "mime": "image/png"
+      }
+    }
+  ]
 }

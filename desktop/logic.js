@@ -96,9 +96,14 @@ export function clampWindowBounds(bounds, displays) {
 }
 
 // Settings have their own screen coordinates; moving them never changes the pet.
-export const SETTINGS_SIZE = Object.freeze({ width: 320, height: 420 });
+export const SETTINGS_SIZE = Object.freeze({ width: 520, height: 600 });
+export const SETTINGS_MIN = Object.freeze({ width: 360, height: 420 });
 export function settingsBounds(position, displays, saved, size = PET_SIZE) {
-  if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) return clampWindowBounds({ ...saved, ...SETTINGS_SIZE }, displays);
+  if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+    const dimension = axis => Number.isFinite(saved[axis]) && saved[axis] > 0
+      ? Math.max(SETTINGS_MIN[axis], saved[axis]) : SETTINGS_SIZE[axis];
+    return clampWindowBounds({ x: saved.x, y: saved.y, width: dimension('width'), height: dimension('height') }, displays);
+  }
   const pet = clampWindowBounds({ ...position, width: size, height: size }, displays);
   const areas = displays.map(display => display.workArea ?? display);
   const area = areas.find(area => pet.x >= area.x && pet.y >= area.y && pet.x < area.x + area.width && pet.y < area.y + area.height);

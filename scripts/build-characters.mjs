@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { identityOf, paletteOf } from './palette.mjs';
 const directory = new URL('../research/roster/', import.meta.url);
 const { roster } = JSON.parse(await readFile(new URL('index.json', directory), 'utf8'));
+const { characters: outfitIcons } = JSON.parse(await readFile(new URL('outfit-icons.json', directory), 'utf8'));
 const root = 'https://patchwiki.biligame.com/images/imascg/';
 const characters = {}, characterLines = {}, characterSerifu = {}, characterVisual = {}, characterScenes = {}, issues = [], unavailable = [];
 // Optional metadata collected by the audit scripts; the build stays offline.
@@ -25,21 +26,32 @@ const defer = (person, issue) => { issues.push({ name: person.page, issue, unava
 const aliases = { arisu: 'tachibana arisu 橘ありす' };
 const trusted = file => file?.info?.url?.startsWith(root) && /^image\//.test(file.info.mime);
 for (const person of roster) {
-  const visualEntry = visualOf(person); // Validate even the two deferred entries.
+  const visualEntry = visualOf(person); // Validate even if the artwork is incomplete.
   const sample = JSON.parse(await readFile(new URL(encodeURIComponent(person.page) + '.json', directory), 'utf8'));
   if (sample.error) { defer(person, sample.error); continue; }
   const { files, stem, id } = sample;
+  const mapping = outfitIcons[person.page];
+  if (mapping && mapping.revision !== sample.revision) throw Error(`Recheck outfit icons for ${person.page} at revision ${sample.revision}`);
   const excluded = files.filter(file => !trusted(file)).map(file => file.title);
   if (excluded.length) issues.push({ name: person.page, issue: 'Missing image metadata', files: excluded });
   const available = files.filter(trusted);
   const sprites = available.filter(file => file.kind === 'petit');
   const candidates = [...new Set(files.filter(file => file.kind === 'petit').map(file => file.outfit))].sort((a,b) => a-b);
+  // Kyoko shipped with 1–9, 11–14. Keep every legacy cardIndex, then insert 10 before any future outfits.
+  if (id === 'kyoko' && candidates.includes(10)) {
+    candidates.splice(candidates.indexOf(10), 1);
+    candidates.splice(13, 0, 10);
+  }
   const outfits = [];
   for (const outfit of candidates) {
     const poses = sprites.filter(file => file.outfit === outfit).sort((a,b) => a.pose-b.pose);
-    const icon = available.find(file => file.title.toLowerCase() === `CGSS-${stem}-icon-${outfit}.png`.toLowerCase());
-    if (!icon || poses.length !== 4 || poses.some((file,index) => file.pose !== index + 1 || file.info.width !== 256 || file.info.height !== 256)) {
-      issues.push({ name: person.page, issue: !icon ? 'Outfit icon not listed on character page; excluded' : 'Incomplete or nonstandard poses; excluded', outfit }); continue;
+    // BWiki's 卡牌头像N can use a different file number; poses and dialogue still use N.
+    const number = mapping?.iconNumbers?.[outfit - 1] ?? outfit;
+    const title = `CGSS-${stem}-icon-${number}.png`.toLowerCase();
+    const icon = mapping?.extraIcons?.[outfit] ?? available.find(file => file.title.toLowerCase() === title);
+    const validIcon = trusted(icon) && icon.kind === 'icon' && icon.info.mime === 'image/png' && icon.info.width === 124 && icon.info.height === 124;
+    if (!validIcon || poses.length !== 4 || poses.some((file,index) => file.pose !== index + 1 || file.info.width !== 256 || file.info.height !== 256)) {
+      issues.push({ name: person.page, issue: !validIcon ? 'Missing or nonstandard outfit icon; excluded' : 'Incomplete or nonstandard poses; excluded', outfit }); continue;
     }
     outfits.push({ id: String(outfit), icon: icon.info.url.slice(root.length), poses: poses.map(file => file.info.url.slice(root.length)) });
   }
@@ -70,7 +82,36 @@ for (const person of roster) {
 if (roster.length !== 190) throw Error('Expected the approved 190-idol scope');
 const modulePath = new URL('../lib/characters.js', import.meta.url);
 const source = (await readFile(modulePath, 'utf8')).replaceAll('\r\n', '\n');
-const result = source.replace(/\/\/ BEGIN CHARACTER_DATA[\s\S]*?\/\/ END CHARACTER_DATA/, `// BEGIN CHARACTER_DATA\nconst ADDITIONAL_CHARACTERS = {\n${Object.entries(characters).map(([id, data]) => JSON.stringify(id) + ': ' + JSON.stringify(data)).join(',\n')}\n};\nconst UNAVAILABLE_CHARACTERS = ${JSON.stringify(unavailable)};\nconst CHARACTER_LINES = ${JSON.stringify(characterLines)};\nconst CHARACTER_SERIFU = ${JSON.stringify(characterSerifu)};\nconst CHARACTER_VISUAL = ${JSON.stringify(characterVisual)};\nconst CHARACTER_SCENES = ${JSON.stringify(characterScenes)};\n// END CHARACTER_DATA`);
+// Only the searchable index is eager. Keep independent factories for artwork,
+// palette, scenes and dialogue: e.g. the desktop image allowlist needs no speech.
+const json = JSON.stringify;
+const deferred = (values, format = json) => '{\n' + Object.entries(values)
+  .map(([id, value]) => `${json(id)}: () => (${format(value)})`).join(',\n') + '\n}';
+// Put only the avatar path in the search index. Opening the picker must not
+// execute all 190 artwork factories (or create all the card URLs).
+const index = Object.values(characters).map(({ id, name, search, ICONS }) => ({ id, name, search, avatar: ICONS[0] }));
+const artwork = ({ group, SIGN_URL, ICONS, PETITS, outfitIds, CARDS, MOBAMAS }) => json({
+  group, SIGN_URL, ICONS, PETITS, outfitIds,
+  CARDS: CARDS.map(({ id, label, url }) => [id, label, url.slice(root.length)]),
+  MOBAMAS: MOBAMAS.map(({ label, url }) => [label, url.slice(root.length)]),
+});
+// Keep the original common-line order even if a future scene is missing/repeated.
+const commonOverrides = Object.fromEntries(Object.entries(characterLines)
+  .filter(([id, lines]) => json(lines) !== json(Object.values(characterScenes[id] ?? {}))));
+const speech = outfits => 'lazyCatalog(' + deferred(outfits, lines =>
+  lines.some(line => line.includes('\n')) ? json(lines) : `${json(lines.join('\n'))}.split("\\n")`) + ')';
+const generated = [
+  '// BEGIN CHARACTER_DATA',
+  `const CHARACTER_INDEX = ${json(index)};`,
+  `const UNAVAILABLE_CHARACTERS = ${json(unavailable)};`,
+  `const ARTWORK = ${deferred(characters, artwork)};`,
+  `const CHARACTER_VISUAL = lazyCatalog(${deferred(characterVisual)});`,
+  `const CHARACTER_SCENES = lazyCatalog(${deferred(characterScenes)});`,
+  `const COMMON_OVERRIDES = ${json(commonOverrides)};`,
+  `const CHARACTER_SERIFU = lazyCatalog(${deferred(characterSerifu, speech)});`,
+  '// END CHARACTER_DATA',
+].join('\n');
+const result = source.replace(/\/\/ BEGIN CHARACTER_DATA[\s\S]*?\/\/ END CHARACTER_DATA/, () => generated);
 const reportPath = new URL('coverage.json', directory);
 const report = JSON.stringify({ scope: 190, available: Object.keys(characters).length + 1, issues }, null, 2) + '\n';
 if (process.argv.includes('--check')) {

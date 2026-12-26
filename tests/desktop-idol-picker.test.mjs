@@ -38,7 +38,7 @@ class Element {
   select() { this.selectedText = true; }
   scrollIntoView() { this.scrolled = true; }
 }
-function fixture(storage = memory()) {
+function fixture(storage = memory(), roster = characters) {
   const document = new Element();
   document.createElement = () => new Element(document);
   const root = document.createElement();
@@ -46,14 +46,14 @@ function fixture(storage = memory()) {
     const walk = node => node.id === id ? node : node.children.map(walk).find(Boolean);
     return walk(root);
   };
-  const input = document.createElement(), list = document.createElement(), favorite = document.createElement(), empty = document.createElement();
-  list.id = 'options'; root.append(input, list, favorite, empty);
+  const input = document.createElement(), list = document.createElement(), favorite = document.createElement(), empty = document.createElement(), avatar = document.createElement();
+  list.id = 'options'; root.append(input, list, favorite, empty, avatar);
   const eventTarget = new Element(), selections = [];
-  const picker = createIdolPicker({ root, input, list, favorite, empty, characters, matches: matchesCharacter, selectedId: 'a', storage, eventTarget, onSelect: id => selections.push(id) });
+  const picker = createIdolPicker({ root, input, list, favorite, empty, avatar, characters: roster, matches: matchesCharacter, selectedId: roster[0].id, storage, eventTarget, onSelect: id => selections.push(id) });
   const search = query => { input.value = query; input.dispatch('input'); };
   const key = (key, data = {}) => input.dispatch('keydown', { key, ...data });
   const names = () => list.children.map(option => option.children[1].textContent);
-  return { root, input, list, favorite, empty, document, eventTarget, selections, picker, search, key, names, storage };
+  return { root, input, list, favorite, empty, avatar, document, eventTarget, selections, picker, search, key, names, storage };
 }
 
 test('favorite-first stable partition preserves catalog order, including filtered results', () => {
@@ -67,6 +67,8 @@ test('favorite-first stable partition preserves catalog order, including filtere
 
 test('storage validates JSON, deduplicates IDs, rejects stale data and tolerates blocked storage', () => {
   assert.deepEqual([...readFavorites(memory('["d","a","d","missing",1,null]'), characters)], ['d', 'a']);
+  const legacy = memory('["unavailable:向井拓海","takumi","unavailable:村上巴","tomoe","missing"]');
+  assert.deepEqual([...readFavorites(legacy, CHARACTER_LIST)], ['takumi', 'tomoe']);
   for (const raw of ['bad json', '{}', 'null', '123']) assert.equal(readFavorites(memory(raw), characters).size, 0);
   const blocked = { getItem() { throw Error('denied'); }, setItem() { throw Error('full'); } };
   assert.equal(readFavorites(blocked, characters).size, 0);
@@ -81,6 +83,7 @@ test('favorite star toggles and persists without changing the selected character
   assert.equal(f.favorite.textContent, '★');
   assert.equal(f.favorite.getAttribute('aria-pressed'), 'true');
   assert.equal(f.favorite.classList.contains('is-favorite'), true);
+  f.input.dispatch('focus');
   assert.equal(f.list.children[0].children[0].textContent, '★');
   assert.deepEqual(f.selections, []);
   const restored = fixture(f.storage);
@@ -88,6 +91,28 @@ test('favorite star toggles and persists without changing the selected character
   restored.favorite.dispatch('click');
   assert.equal(restored.favorite.textContent, '☆');
   assert.deepEqual([...readFavorites(f.storage, characters)], []);
+});
+
+test('portrait search builds the list on demand, reuses rows on arrow keys and closes on Tab', () => {
+  const f = fixture(memory(), CHARACTER_LIST);
+  assert.equal(f.list.children.length, 0);
+  assert.match(f.avatar.src, /^https:\/\/patchwiki\.biligame\.com\//);
+  f.input.dispatch('focus');
+  assert.equal(f.list.children.length, CHARACTER_LIST.length);
+  const first = f.list.children[0], portrait = first.children[2];
+  assert.equal(portrait.src, CHARACTER_LIST[0].avatar);
+  assert.equal(portrait.loading, 'lazy');
+  assert.equal(portrait.alt, '');
+  f.key('ArrowDown');
+  assert.equal(f.list.children[0], first);
+  assert.equal(first.classList.contains('is-active'), false);
+  assert.equal(f.list.children[1].scrolled, true);
+  assert.equal(f.key('Tab').prevented, false);
+  assert.equal(f.list.children.length, 0);
+  const longest = CHARACTER_LIST.reduce((a, b) => a.name.length >= b.name.length ? a : b);
+  f.search(longest.name); f.key('Enter');
+  assert.equal(f.avatar.src, longest.avatar);
+  assert.equal(f.input.value, longest.name);
 });
 
 test('keyboard arrows skip unavailable idols, Enter selects, Escape restores without selecting', () => {
@@ -183,6 +208,7 @@ test('external character sync and load rollback clear stale queries and refresh 
 
 test('storage events refresh desktop favorites and destroy removes global listeners', () => {
   const f = fixture();
+  f.input.dispatch('focus');
   f.storage.setItem(FAVORITES_KEY, '["d","a"]');
   f.eventTarget.dispatch('storage', { key: FAVORITES_KEY, storageArea: f.storage });
   assert.equal(f.favorite.textContent, '★');

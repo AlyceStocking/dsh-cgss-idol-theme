@@ -92,10 +92,12 @@ test('desktop activation hides only the page pet and a stopped helper restores i
   assert.equal(theme.render().children[2].props.show, true);
   assert.ok(theme.render().children[3].children[0].includes(state.preferences.bg));
   assert.equal(rpc.calls.filter(call => call.endpoint === 'preferences').length, 0);
+  assert.deepEqual([...theme.timeouts].map(t => t.delay), [5000], 'legacy active bridge');
   state.active = false;
-  await theme.tick();
+  await theme.fireTimeouts();
   assert.ok(theme.render().children[1]);
   assert.equal(theme.preferences.getSnapshot().showMobamas, true);
+  assert.deepEqual([...theme.timeouts].map(t => t.delay), [15_000], 'legacy inactive bridge');
   theme.dispose();
   assert.equal(theme.intervals.size, 0);
   assert.equal(theme.timeouts.size, 0);
@@ -108,7 +110,7 @@ test('Host preference changes update the page without being pushed back to the H
   await theme.tick();
   state.preferences.bg = sharedAssets.CARDS[5].url;
   state.preferences.showSign = false;
-  await theme.tick();
+  await theme.fireTimeouts();
   assert.equal(theme.preferences.getSnapshot().bg, state.preferences.bg);
   assert.equal(theme.render().children[0].props.show, false);
   assert.equal(rpc.calls.filter(call => call.endpoint === 'preferences').length, 0);
@@ -154,9 +156,30 @@ test('a bubble click opens its session through uiWorkspace and acknowledgement r
   await theme.tick();
   assert.deepEqual(opened, ['session-1']);
   assert.ok(state.navigation);
-  await theme.tick();
+  assert.equal(theme.render().children[1], null, 'an ack failure does not restore a duplicate browser pet');
+  await theme.fireTimeouts();
   assert.deepEqual(opened, ['session-1']);
   assert.equal(state.navigation, null);
+  theme.dispose();
+});
+
+test('workspace errors keep the confirmed active helper and retry an unacknowledged request', async () => {
+  const state = bridgeState({ navigation: { requestId: 'click-open', sessionId: 'session-open' } });
+  const rpc = bridgeRpc(state);
+  let ready = false;
+  const theme = loadTheme({ rpc, workspace: { async openSession() { if (!ready) throw new Error('not ready'); } } });
+  await theme.tick();
+  for (const delay of [1000, 2000, 4000, 5000, 5000]) {
+    assert.equal(theme.render().children[1], null);
+    assert.deepEqual([...theme.timeouts].map(timer => timer.delay), [delay]);
+    await theme.fireTimeouts();
+  }
+  assert.ok(state.navigation);
+  assert.equal(rpc.calls.filter(c => c.endpoint === 'ack-navigation').length, 0);
+  ready = true;
+  await theme.fireTimeouts();
+  assert.equal(state.navigation, null);
+  assert.equal(theme.render().children[1], null);
   theme.dispose();
 });
 
@@ -166,9 +189,17 @@ test('navigation waits for the official workspace service without dropping the r
   const theme = loadTheme({ rpc });
   await theme.tick();
   assert.equal(rpc.calls.filter(call => call.endpoint === 'ack-navigation').length, 0);
+  const checkWorkspace = async () => {
+    const timer = [...theme.timeouts].find(t => t.delay === 1000);
+    theme.timeouts.delete(timer);
+    timer.fn();
+    await theme.tick();
+  };
+  await checkWorkspace();
+  assert.equal(rpc.calls.length, 1, 'waiting for a local service does not trigger network polls');
   const opened = [];
   theme.services.uiWorkspace = { openSession: sessionId => opened.push(sessionId) };
-  await theme.tick();
+  await checkWorkspace();
   assert.deepEqual(opened, ['session-2']);
   assert.equal(state.navigation, null);
   theme.dispose();
@@ -185,8 +216,15 @@ test('missing or failed Host RPC keeps the original browser pet available', asyn
   await theme.tick();
   assert.equal(theme.render().children[1], null);
   unavailable = true;
-  await theme.tick();
+  await theme.fireTimeouts();
   assert.ok(theme.render().children[1]);
+  for (const delay of [1000, 2000, 4000, 8000, 16_000, 30_000, 30_000]) {
+    assert.deepEqual([...theme.timeouts].map(t => t.delay), [delay]);
+    await theme.fireTimeouts();
+  }
+  unavailable = false;
+  await theme.fireTimeouts();
+  assert.equal(theme.render().children[1], null);
   theme.dispose();
 });
 
@@ -197,11 +235,12 @@ test('a stalled bridge request times out and unloading aborts outstanding reques
   await theme.tick();
   assert.equal(theme.render().children[1], null);
   hanging = true;
-  const stalled = theme.tick();
+  const stalled = theme.fireTimeouts();
+  assert.deepEqual([...theme.timeouts].map(t => t.delay), [4000]);
   await theme.fireTimeouts();
   await stalled;
   assert.ok(theme.render().children[1]);
-  const pending = theme.tick();
+  const pending = theme.fireTimeouts();
   const signal = rpc.calls.at(-1).signal;
   theme.dispose();
   await pending;
@@ -209,4 +248,66 @@ test('a stalled bridge request times out and unloading aborts outstanding reques
   assert.equal(theme.intervals.size, 0);
   assert.equal(theme.timeouts.size, 0);
   assert.equal(theme.styles.size, 0);
+});
+
+test('legacy navigation refreshes on focus, and unplugging removes the listener', async () => {
+  const events = new Map(), opened = [];
+  const state = bridgeState();
+  const theme = loadTheme({ rpc: bridgeRpc(state), workspace: { openSession: id => opened.push(id) }, browserWindow: {
+    addEventListener: (name, fn) => events.set(name, fn),
+    removeEventListener: (name, fn) => { if (fn === events.get(name)) events.delete(name); },
+  } });
+  await theme.tick();
+  state.navigation = { requestId: 'click-focus', sessionId: 'session-focus' };
+  events.get('focus')();
+  await theme.tick();
+  assert.deepEqual(opened, ['session-focus']);
+  assert.equal(state.navigation, null);
+  theme.dispose();
+  assert.equal(events.size, 0);
+});
+
+test('an immediate heartbeat or unchanged cursor cannot spin on a partially upgraded Host', async () => {
+  for (const heartbeat of [null, { instance: 'same', revision: 5 }]) {
+    const state = bridgeState({ instance: 'same', revision: 5 });
+    const rpc = bridgeRpc(state, (_, payload) => {
+      if (rpc.calls.length > 2) throw new Error('unexpected repeated read');
+      if (payload.instance) return { ok: true, value: heartbeat };
+    });
+    const theme = loadTheme({ rpc });
+    await theme.tick();
+    assert.equal(rpc.calls.length, 2);
+    assert.deepEqual([...theme.timeouts].map(timer => timer.delay), [5000]);
+    theme.dispose();
+  }
+});
+
+test('reconnect flushes a failed save with newer edits, without stale snapshots or duplicate writes', async () => {
+  const state = bridgeState();
+  const listeners = new Set();
+  let fail;
+  const rpc = bridgeRpc(state, endpoint => {
+    if (endpoint === 'preferences' && !fail) return new Promise((_, reject) => { fail = reject; });
+  });
+  const theme = loadTheme({ rpc, connection: { generation: {
+    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+  } } });
+  await theme.tick();
+  theme.update({ cardIndex: 3, showSign: false });
+  theme.update({ cardIndex: 5 });
+  fail(new Error('disconnect'));
+  await theme.tick();
+  assert.deepEqual(rpc.calls.filter(c => c.endpoint === 'preferences').map(c => c.payload), [
+    { cardIndex: 3, showSign: false }, { cardIndex: 5, showSign: false },
+  ]);
+  assert.equal(state.preferences.cardIndex, 5);
+  assert.equal(theme.preferences.getSnapshot().showSign, false);
+  state.preferences.showMobamas = true;
+  for (const fn of listeners) fn();
+  await theme.tick();
+  assert.equal(theme.preferences.getSnapshot().showMobamas, true);
+  assert.equal(rpc.calls.filter(c => c.endpoint === 'preferences').length, 2);
+  theme.dispose();
+  assert.equal(listeners.size, 0);
+  assert.equal(theme.timeouts.size, 0);
 });

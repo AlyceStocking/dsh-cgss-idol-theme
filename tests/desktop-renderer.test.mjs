@@ -7,6 +7,7 @@ import * as characters from '../lib/characters.js';
 import { createIdolPicker } from '../desktop/idol-picker.js';
 
 const renderer = await readFile(new URL('../desktop/renderer.js', import.meta.url), 'utf8');
+const markup = await readFile(new URL('../desktop/index.html', import.meta.url), 'utf8');
 const imports = renderer.match(/^import .+;\r?$/gm) || [];
 assert.equal(imports.length, 3, 'the harness supplies assets, sprite-cache and the real idol picker');
 const source = renderer.replace(/^import .+;\r?\n/gm, '');
@@ -70,6 +71,9 @@ class Element {
   getAttribute(name) { return this.attributes?.[name] ?? null; }
   removeAttribute(name) { delete this.attributes?.[name]; }
   select() {}
+  focus() { this.ownerDocument.activeElement = this; }
+  showModal() { this.open = true; }
+  close() { this.open = false; }
   contains(node) { return node === this || this.children.some(child => child.contains?.(node)); }
   setPointerCapture() {}
   getBoundingClientRect() {
@@ -112,15 +116,18 @@ function controlledCache(initialUrl) {
   };
 }
 
-async function harness(mode = 'pet', { initial = {}, sceneText = characters.sceneText, random = Math.random, createLinePicker = characters.createLinePicker } = {}) {
+async function harness(mode = 'pet', { initial = {}, storage, sceneText = characters.sceneText, random = Math.random, createLinePicker = characters.createLinePicker } = {}) {
   const clock = new Clock(), cache = controlledCache(sprite(7));
-  const ids = ['settings-header', 'pet', 'pet-wrap', 'desktop', 'notices', 'notice-list', 'notice-heading', 'settings', 'dialogue', 'fallback', 'running', 'close-settings', 'toggle-sign', 'toggle-mobamas', 'outfits', 'backgrounds', 'character-search', 'idol-picker', 'character-options', 'character-favorite', 'character-empty', 'character-status'];
-  const nodes = Object.fromEntries(ids.map(id => [id, new Element(id)]));
-  for (const id of ['notices', 'settings', 'dialogue', 'fallback', 'running']) nodes[id].hidden = true;
+  const nodes = {};
+  for (const [tag, id] of markup.matchAll(/<[^>]*\bid="([^"]+)"[^>]*>/g)) {
+    const node = nodes[id] = new Element(id);
+    node.hidden = /\shidden\b/.test(tag);
+    for (const [, key, value] of tag.matchAll(/\b(aria-[\w-]+)="([^"]+)"/g)) node.setAttribute(key, value);
+  }
   let preferences = { cardIndex: 7, petitIndex: 0, bg: assets.CARDS[23].url, showSign: true, showMobamas: false };
   let stateListener, roomListener, keyListener, petRequest;
   const updates = [], panels = [], panelDrags = [], idleLines = [], clickLines = [];
-  const packet = () => ({ preferences: { ...preferences }, notices: { persistent: [], transient: null, queuedCount: 0 }, runningCount: 0, flipSequence: 0, newlyShown: [] });
+  const packet = () => ({ preferences: { ...preferences }, looks: initial.looks, notices: { persistent: [], transient: null, queuedCount: 0 }, runningCount: 0, flipSequence: 0, newlyShown: [] });
   const api = {
     mode, panelDrag(...args) { panelDrags.push(args); }, panel(open) { panels.push(open); },
     onState(listener) { stateListener = listener; }, onRoom(listener) { roomListener = listener; },
@@ -134,8 +141,8 @@ async function harness(mode = 'pet', { initial = {}, sceneText = characters.scen
   const sandbox = {
     Math: Object.assign(Object.create(Math), { random }),
     __assets: { ...characters, sceneText, createLinePicker }, __cache: cache, createIdolPicker: options => createIdolPicker({ ...options, eventTarget: undefined }),
-    window: { yukimiDesktop: api, addEventListener() {} },
-    document: { documentElement: new Element('html'), getElementById: id => nodes[id], createElement: () => new Element(),
+    window: { yukimiDesktop: api, localStorage: storage, addEventListener() {} },
+    document: { documentElement: new Element('html'), getElementById: id => nodes[id], createElement() { const node = new Element(); node.ownerDocument = this; return node; },
       addEventListener(type, listener) { if (type === 'keydown') keyListener = listener; } },
     innerWidth: 360, innerHeight: 600, getComputedStyle: () => ({ transform: 'none' }),
     DOMMatrixReadOnly: class { m11 = 1; },
@@ -145,7 +152,7 @@ async function harness(mode = 'pet', { initial = {}, sceneText = characters.scen
   };
   for (const node of Object.values(nodes)) node.ownerDocument = sandbox.document;
   nodes['idol-picker'].append(nodes['character-search'], nodes['character-options'], nodes['character-favorite'], nodes['character-empty']);
-  await vm.runInNewContext(`(async () => { const { CHARACTER_LIST, DEFAULT_APPEARANCE, getCharacter, normalizeAppearance, spriteUrl, PLACEHOLDER, createLinePicker, visualOf, sceneText, matchesCharacter } = __assets; const createSpriteCache = () => __cache;\n${source}\n})()`, sandbox, { filename: 'desktop/renderer.js' });
+  await vm.runInNewContext(`(async () => { const { CHARACTER_LIST, DEFAULT_APPEARANCE, getCharacter, normalizeAppearance, recallAppearance, createWardrobe, spriteUrl, PLACEHOLDER, createLinePicker, visualOf, sceneText, matchesCharacter } = __assets; const createSpriteCache = () => __cache;\n${source}\n})()`, sandbox, { filename: 'desktop/renderer.js' });
   await flush();
   assert.equal(nodes.pet.src, sprite(7), 'the initial decoded sprite must be visible');
   return {
@@ -169,7 +176,7 @@ async function harness(mode = 'pet', { initial = {}, sceneText = characters.scen
       assert.ok(option, `choice exists for ${id}`);
       option.dispatch('click');
     },
-    select(cardIndex) { nodes.outfits.children[cardIndex].dispatch('click'); },
+    select(cardIndex) { nodes.outfits.children[cardIndex].children[0].dispatch('click'); },
     state(patch) { preferences = { ...preferences, ...patch }; stateListener(packet()); },
   };
 }
@@ -189,7 +196,7 @@ test('U149 pet and settings use both system schemes from the committed identity'
 
 test('room actions use only the six room scenes of the currently selected idol', async () => {
   const h = await harness('pet', { initial: { talkMinutes: 0 } });
-  for (const characterId of ['yukimi', 'arisu']) {
+  for (const characterId of ['yukimi', 'arisu', 'takumi', 'tomoe']) {
     h.state({ characterId, cardIndex: 0, petitIndex: 0 });
     for (const key of ['bed', 'aroma', 'doll', 'dresser', 'treadmill', 'stand']) {
       h.room(key);
@@ -381,6 +388,33 @@ test('switching character waits for decode and rebuilds only the selected wardro
   assert.equal(h.nodes.outfits.children.length, 13);
 });
 
+test('switching to Takumi then Tomoe commits the right artwork, greeting and tap dialogue after decode', async () => {
+  const h = await harness();
+  for (const characterId of ['takumi', 'tomoe']) {
+    const character = characters.CHARACTERS[characterId];
+    assert.ok(character, characterId);
+    const next = characters.normalizeAppearance({ characterId });
+    const target = characters.spriteUrl(next);
+    const previous = h.nodes.pet.src;
+    h.chooseCharacter(characterId);
+    await flush();
+    assert.equal(h.nodes.pet.src, previous);
+    assert.notEqual(h.preferences.characterId, characterId);
+    h.cache.decoded(target); await flush();
+    assert.deepEqual(h.preferences, next);
+    assert.equal(h.nodes.pet.src, target);
+    assert.equal(h.nodes['character-search'].value, character.name);
+    assert.deepEqual(h.nodes.outfits.children.map(tile => tile.children[0].children[0].src), character.ICONS.map(file => character.IMG + file));
+    assert.deepEqual(h.nodes.backgrounds.children.map(button => button.children[0].src), character.CARDS.map(card => card.url));
+    assert.equal(h.nodes.dialogue.textContent, characters.sceneText(characterId, 'stamina'));
+    h.request('interact');
+    const outfit = character.outfitIds[next.cardIndex], text = h.nodes.dialogue.textContent;
+    assert.ok(characters.clickLines(characterId, outfit).includes(text));
+    assert.deepEqual(h.clickLines.at(-1), { characterId, outfit, scene: 'random', text });
+  }
+  assert.deepEqual(h.updates.map(update => update.preferences.characterId), ['takumi', 'tomoe']);
+});
+
 test('failed and superseded character loads never replace the current pet', async () => {
   const h = await harness(), target = characters.spriteUrl(characters.normalizeAppearance({ characterId: 'arisu' }));
   h.chooseCharacter('arisu');
@@ -546,6 +580,268 @@ test('the settings window stays open while idle and accepts character choices', 
   h.nodes['close-settings'].dispatch('click'); assert.deepEqual(h.panels, [false]);
 });
 
+test('office recalls the last look only for a local switch, including the exact sprite it decodes', async () => {
+  const a = characters.normalizeAppearance({ characterId: 'yukimi', cardIndex: 3, petitIndex: 1, bg: assets.CARDS[5].url });
+  const b = characters.normalizeAppearance({ characterId: 'arisu', cardIndex: 2, petitIndex: 3, bg: characters.getCharacter('arisu').CARDS[4].url });
+  const looks = { yukimi: characters.savedLook(a), arisu: characters.savedLook(b) };
+  const h = await harness('settings', { initial: { looks } });
+  const flags = { showSign: false, showMobamas: true };
+  h.state({ ...a, ...flags });
+  h.chooseCharacter('arisu');
+  h.cache.downloaded(characters.spriteUrl(b)); await flush();
+  assert.deepEqual(h.updates, []);
+  h.cache.decoded(characters.spriteUrl(b)); await flush();
+  assert.deepEqual(h.preferences, { ...b, ...flags });
+  assert.equal(h.nodes['current-image'].src, b.bg);
+  assert.equal(h.nodes.poses.children[b.petitIndex].getAttribute('aria-pressed'), 'true');
+  h.chooseCharacter('yukimi');
+  h.cache.decoded(characters.spriteUrl(a)); await flush();
+  assert.deepEqual(h.preferences, { ...a, ...flags });
+  const explicit = characters.normalizeAppearance({ characterId: 'arisu' });
+  h.state(explicit);
+  assert.equal(h.nodes['current-image'].src, explicit.bg, 'host packets override local history');
+  assert.equal(h.nodes.poses.children[0].getAttribute('aria-pressed'), 'true');
+  assert.equal(h.updates.length, 2);
+});
+
+test('a destination look changed during loading must decode again before commit', async () => {
+  const target = characters.normalizeAppearance({ characterId: 'arisu' });
+  const newer = { ...target, cardIndex: 2, petitIndex: 3 };
+  const h = await harness('settings');
+  h.chooseCharacter('arisu');
+  h.packet({ looks: { arisu: characters.savedLook(newer) } });
+  h.cache.decoded(characters.spriteUrl(target)); await flush();
+  assert.deepEqual(h.updates, []);
+  h.cache.decoded(characters.spriteUrl(newer)); await flush();
+  assert.deepEqual(h.preferences, newer);
+  assert.equal(h.nodes['character-status'].textContent, '');
+});
+
+test('reselecting the current outfit preserves pose and cancels pending outfit or character loads', async () => {
+  const h = await harness('settings');
+  h.state({ petitIndex: 2 });
+  h.cache.decoded(sprite(7, 2)); await flush();
+  h.select(7); await flush();
+  assert.deepEqual(h.updates, []);
+  h.select(1); h.select(7);
+  h.cache.decoded(sprite(1)); await flush();
+  h.chooseCharacter('tomoe'); h.select(7);
+  h.cache.decoded(characters.spriteUrl(characters.normalizeAppearance({ characterId: 'tomoe' }))); await flush();
+  assert.deepEqual(h.updates, []);
+  assert.equal(h.nodes['character-search'].value, characters.getCharacter('yukimi').name);
+  assert.equal(h.nodes['character-status'].textContent, '');
+  assert.equal(h.nodes.pet.src, sprite(7, 2));
+  assert.equal(h.nodes.poses.children[2].getAttribute('aria-pressed'), 'true');
+});
+
+test('a pending idol switch names both idols and locks edits to the old wardrobe until rollback', async () => {
+  const h = await harness('settings'), n = h.nodes;
+  const [, save, clear] = n.presets.children[0].children[2].children;
+  save.dispatch('click');
+  const star = n.outfits.children[1].children[1];
+  h.chooseCharacter('tomoe');
+  assert.equal(n['character-status'].textContent, '正在切到村上巴，当前仍为佐城雪美');
+  assert.ok(star.disabled && save.disabled && clear.disabled);
+  star.dispatch('click'); clear.dispatch('click');
+  assert.equal(star.getAttribute('aria-pressed'), 'false');
+  assert.ok(!n['confirm-preset'].open);
+  h.cache.fail(characters.spriteUrl(characters.normalizeAppearance({ characterId: 'tomoe' }))); await flush();
+  assert.ok(!star.disabled && !save.disabled && !clear.disabled);
+  assert.equal(n['character-search'].value, '佐城雪美');
+  star.dispatch('click');
+  assert.equal(star.getAttribute('aria-pressed'), 'true');
+});
+
+test('office tabs, gallery preview and apply respect keyboard, IME and the committed background', async () => {
+  const h = await harness('settings'), n = h.nodes;
+  assert.equal(n['gallery-panel'].hidden, true);
+  const tab = n['tab-outfits'];
+  tab.dispatch('keydown', { key: 'ArrowRight', isComposing: true });
+  assert.equal(n['gallery-panel'].hidden, true);
+  tab.dispatch('keydown', { key: 'ArrowRight' });
+  assert.equal(n['outfit-panel'].hidden, true);
+  assert.equal(n['gallery-panel'].hidden, false);
+  assert.equal(n['tab-gallery'].getAttribute('aria-selected'), 'true');
+  assert.equal(tab.ownerDocument.activeElement, n['tab-gallery']);
+  n.backgrounds.children[0].dispatch('click');
+  assert.equal(n['card-preview'].open, true);
+  assert.equal(n['preview-image'].src, assets.CARDS[0].url);
+  n['card-preview'].dispatch('keydown', { key: 'ArrowLeft', keyCode: 229 });
+  assert.equal(n['preview-image'].src, assets.CARDS[0].url);
+  n['card-preview'].dispatch('keydown', { key: 'ArrowLeft' });
+  assert.equal(n['preview-image'].src, assets.CARDS.at(-1).url);
+  n['next-card'].dispatch('click');
+  h.key('Escape', { target: n['card-preview'] });
+  assert.deepEqual(h.panels, [], 'native dialog Escape must not hide the settings window');
+  n['close-preview'].dispatch('click');
+  assert.deepEqual(h.updates, []);
+  n.backgrounds.children[1].dispatch('click'); n['apply-background'].dispatch('click');
+  assert.equal(n['card-preview'].open, false);
+  assert.equal(h.updates.length, 1);
+  assert.equal(h.preferences.bg, assets.CARDS[1].url);
+  assert.equal(n.backgrounds.children[1].getAttribute('aria-current'), 'true');
+  assert.equal(n['current-image'].src, h.preferences.bg);
+  n['tab-gallery'].dispatch('keydown', { key: 'Home' });
+  n['current-card'].dispatch('click');
+  assert.equal(n['apply-background'].disabled, true);
+  h.state(characters.normalizeAppearance({ characterId: 'arisu' }));
+  assert.equal(n['card-preview'].open, false, 'cannot apply the previous idol’s preview');
+  h.key('Escape', { target: n.settings });
+  assert.deepEqual(h.panels, [false]);
+});
+
+test('outfit favorites use stable IDs, survive relaunch, filter without reindexing and recover from empty', async () => {
+  const data = new Map();
+  const storage = { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) };
+  const h = await harness('settings', { storage }), n = h.nodes;
+  const kyoko = characters.getCharacter('kyoko');
+  const index = kyoko.outfitIds.indexOf('11');
+  assert.notEqual(index, 10, 'the recovered outfit 10 was appended after the original outfits');
+  h.state(characters.normalizeAppearance({ characterId: kyoko.id }));
+  const [choice, star] = n.outfits.children[index].children;
+  assert.equal(choice.getAttribute('aria-label'), '衣装 11');
+  n['favorite-filter'].dispatch('click');
+  assert.equal(n['outfit-empty'].hidden, false);
+  assert.ok(n.outfits.children.every(node => node.hidden));
+  n['show-outfits'].dispatch('click');
+  assert.equal(n['favorite-filter'].getAttribute('aria-pressed'), 'false');
+  star.dispatch('click');
+  assert.deepEqual(h.updates, [], 'starring must not select or send host preferences');
+  assert.deepEqual(characters.createWardrobe(storage).get(kyoko.id).favorites, ['11']);
+  n['favorite-filter'].dispatch('click');
+  assert.deepEqual(n.outfits.children.filter(node => !node.hidden), [n.outfits.children[index]]);
+  choice.dispatch('click');
+  h.cache.decoded(kyoko.IMG + kyoko.PETITS[index][0]); await flush();
+  assert.equal(h.preferences.cardIndex, index);
+  assert.equal(n['pose-heading'].textContent, '衣装 11 · 姿态 1');
+  const restarted = await harness('settings', { storage });
+  assert.ok(restarted.nodes.outfits.children.every(tile => tile.children[1].getAttribute('aria-pressed') === 'false'));
+  restarted.state(h.preferences);
+  assert.equal(restarted.nodes.outfits.children[index].children[1].getAttribute('aria-pressed'), 'true');
+  star.dispatch('click');
+  assert.equal(n['outfit-empty'].hidden, false);
+  assert.equal(star.ownerDocument.activeElement, n['favorite-filter']);
+  assert.equal(h.updates.length, 1);
+});
+
+test('three private presets per idol: save, cancel, overwrite, apply after decode and clear', async () => {
+  const data = new Map();
+  const storage = { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) };
+  const h = await harness('settings', { storage }), n = h.nodes;
+  const slots = n.presets.children.map(row => row.children[2].children);
+  assert.equal(slots.length, 3);
+  n['tab-presets'].dispatch('click');
+  for (const [apply, save, clear] of slots) {
+    assert.ok(apply.hidden && clear.hidden);
+    save.dispatch('click');
+    assert.equal(save.textContent, '覆盖');
+    assert.equal(apply.disabled, true);
+  }
+  assert.deepEqual(h.updates, []);
+  n['tab-outfits'].dispatch('click');
+  n.poses.children[2].dispatch('click');
+  assert.ok(slots.every(([, save]) => save.disabled), 'cannot save an outfit that has not finished loading');
+  h.cache.decoded(sprite(7, 2)); await flush();
+  assert.equal(h.preferences.petitIndex, 2);
+  const [apply, overwrite, clear] = slots[1];
+  const saved = () => characters.createWardrobe(storage).get('yukimi').presets;
+  n['tab-presets'].dispatch('click');
+  overwrite.dispatch('click'); n['cancel-action'].dispatch('click');
+  assert.equal(saved()[1].petitIndex, 0);
+  overwrite.dispatch('click'); n['confirm-action'].dispatch('click');
+  assert.deepEqual(saved().map(preset => preset.petitIndex), [0, 2, 0]);
+  h.state({ cardIndex: 1, petitIndex: 0, bg: assets.CARDS[2].url, showSign: false, showMobamas: true });
+  apply.dispatch('click'); await flush();
+  assert.deepEqual(h.preferences, { ...characters.DEFAULT_APPEARANCE, petitIndex: 2, showSign: false, showMobamas: true });
+  clear.dispatch('click'); n['cancel-action'].dispatch('click');
+  assert.ok(saved()[1]);
+  clear.dispatch('click'); n['confirm-action'].dispatch('click');
+  assert.equal(saved()[1], null);
+  assert.ok(apply.hidden && clear.hidden);
+  assert.equal(h.updates.length, 2);
+  slots[0][1].dispatch('click');
+  assert.equal(n['confirm-preset'].open, true);
+  h.state(characters.normalizeAppearance({ characterId: 'tomoe' }));
+  assert.equal(n['confirm-preset'].open, false);
+  assert.ok(slots.every(([button]) => button.hidden));
+  slots[1][1].dispatch('click');
+  assert.ok(characters.createWardrobe(storage).get('tomoe').presets[1]);
+  assert.equal(saved()[1], null);
+  const restarted = await harness('settings', { storage });
+  assert.deepEqual(restarted.nodes.presets.children.map(row => row.children[2].children[0].hidden), [false, true, false]);
+});
+
+test('a newer host background cancels an entire preset that is still decoding', async () => {
+  const h = await harness('settings'), n = h.nodes;
+  const [apply, save] = n.presets.children[0].children[2].children;
+  h.state({ cardIndex: 2, petitIndex: 1, bg: assets.CARDS[4].url });
+  save.dispatch('click');
+  h.state(characters.DEFAULT_APPEARANCE);
+  apply.dispatch('click');
+  h.cache.downloaded(sprite(2, 1));
+  h.state({ bg: assets.CARDS[5].url });
+  h.cache.decoded(sprite(2, 1)); await flush();
+  assert.deepEqual(h.updates, []);
+  assert.deepEqual(h.preferences, { ...characters.DEFAULT_APPEARANCE, bg: assets.CARDS[5].url });
+  assert.equal(n['character-status'].textContent, '已被新搭配取消');
+  assert.equal(save.disabled, false);
+});
+
+test('an outfit-only selection still commits with the newest host background', async () => {
+  const h = await harness('settings');
+  h.select(2);
+  h.state({ bg: assets.CARDS[5].url });
+  h.cache.decoded(sprite(2)); await flush();
+  assert.equal(h.updates.length, 1);
+  assert.deepEqual(h.preferences, { ...characters.DEFAULT_APPEARANCE, cardIndex: 2, bg: assets.CARDS[5].url });
+  assert.equal(h.nodes['character-status'].textContent, '');
+});
+
+test('blocked storage keeps wardrobe changes in memory; a failed preset decode cannot replace the look', async () => {
+  const storage = { getItem() { throw Error('blocked'); }, setItem() { throw Error('full'); } };
+  const h = await harness('settings', { storage }), n = h.nodes;
+  const [apply, save] = n.presets.children[0].children[2].children;
+  n.outfits.children[1].children[1].dispatch('click');
+  assert.match(n['favorite-note'].textContent, /仅本次可用/);
+  h.state({ cardIndex: 2, petitIndex: 1 });
+  save.dispatch('click');
+  h.state(characters.normalizeAppearance({ characterId: 'arisu' }));
+  assert.equal(n['favorite-note'].classList.contains('temporary'), false);
+  h.state(characters.DEFAULT_APPEARANCE);
+  assert.match(n['favorite-note'].textContent, /仅本次可用/);
+  assert.equal(n.outfits.children[1].children[1].getAttribute('aria-pressed'), 'true');
+  assert.equal(apply.hidden, false);
+  apply.dispatch('click');
+  h.cache.fail(sprite(2, 1)); await flush();
+  assert.deepEqual(h.updates, []);
+  assert.equal(n['character-status'].textContent, '加载失败，已保留当前搭配');
+  assert.equal(h.preferences.cardIndex, 7);
+  assert.equal(save.disabled, false);
+  assert.equal(apply.disabled, false);
+});
+
+test('save, overwrite and clear report temporary storage until the next successful write', async () => {
+  let blocked = true;
+  const data = new Map();
+  const storage = { getItem: key => data.get(key), setItem(key, value) { if (blocked) throw Error('quota'); data.set(key, value); } };
+  const h = await harness('settings', { storage }), n = h.nodes;
+  const [, save, clear] = n.presets.children[0].children[2].children;
+  const stored = () => n['favorite-note'].classList.contains('temporary') === false;
+  save.dispatch('click');
+  assert.match(n['favorite-note'].textContent, /仅本次可用/);
+  blocked = false;
+  save.dispatch('click'); n['confirm-action'].dispatch('click');
+  assert.ok(stored());
+  blocked = true;
+  save.dispatch('click'); n['confirm-action'].dispatch('click');
+  assert.equal(stored(), false);
+  blocked = false;
+  n.outfits.children[1].children[1].dispatch('click');
+  assert.ok(stored());
+  blocked = true;
+  clear.dispatch('click'); n['confirm-action'].dispatch('click');
+  assert.equal(stored(), false);
+});
 
 test('only the panel header starts independent dragging and pointer cancellation stops it', async () => {
   const h = await harness('settings');

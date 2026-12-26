@@ -20,6 +20,7 @@ protocol.registerSchemesAsPrivileged([{ scheme: 'yukimi', privileges: { standard
 
 // The owning plugin supplies a private Windows pipe; no TCP listener is exposed.
 let settingsWindow, settingsPosition = null, settingsReady = false, settingsDrag = null, options;
+let looks, hasSavedAppearance = false;
 let window, logic, assets, preferences, queue, layout, noticeLayer, state = { notices: [], runningCount: 0 };
 let initialized = false, protocolReady = false, quitting = false, flipSequence = 0, rectangles = [], alphaMask = null;
 let drag = null, ignores = true, lastSnapshot = '', pendingLines = [], saveTimer, mouseTimer, stateTimer, parentTimer;
@@ -64,7 +65,8 @@ function saveNow() {
   try {
     fs.mkdirSync(dataRoot, { recursive: true });
     const temporary = preferencesPath + '.tmp';
-    fs.writeFileSync(temporary, JSON.stringify({ version: 3, options, preferences: assets.savedAppearance(preferences), bounds: window.getBounds(), petPosition: layout.position, settingsPosition, shownIds: [...acknowledged].slice(-5000) }), { encoding: 'utf8', mode: 0o600 });
+    const current = hasSavedAppearance ? assets.savedAppearance(preferences) : undefined;
+    fs.writeFileSync(temporary, JSON.stringify({ version: 4, options, preferences: current, looks, bounds: window.getBounds(), petPosition: layout.position, settingsPosition, shownIds: [...acknowledged].slice(-5000) }), { encoding: 'utf8', mode: 0o600 });
     fs.renameSync(temporary, preferencesPath);
   } catch (error) { process.stderr.write(`Yukimi preferences: ${error.message}\n`); }
 }
@@ -83,7 +85,7 @@ function trustedSettings(event) {
   return settingsWindow && !settingsWindow.isDestroyed() && event.sender === settingsWindow.webContents && event.senderFrame === settingsWindow.webContents.mainFrame && event.senderFrame.url === SETTINGS_URL;
 }
 function settingsPacket() {
-  return { preferences, notices: { persistent: [], transient: null, queuedCount: 0 }, runningCount: 0, flipSequence: 0, newlyShown: [] };
+  return { preferences, looks, notices: { persistent: [], transient: null, queuedCount: 0 }, runningCount: 0, flipSequence: 0, newlyShown: [] };
 }
 function showSettings(open) {
   if (open === false || (open === undefined && settingsWindow?.isVisible())) { settingsDrag = null; settingsWindow?.hide(); return; }
@@ -94,12 +96,18 @@ function showSettings(open) {
     return;
   }
   settingsReady = false;
-  settingsWindow = new BrowserWindow({ ...bounds, title: '偶像 · 选择面板', transparent: true, frame: false, resizable: false, maximizable: false, minimizable: false, alwaysOnTop: true, skipTaskbar: true, show: false, hasShadow: false, backgroundColor: '#00000000', webPreferences: { preload: path.join(__dirname, 'preload.cjs'), additionalArguments: ['--idol-settings'], contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: false, devTools: false } });
+  // Only the opaque settings window is resizable; the transparent pet and
+  // its hit mask keep their own geometry. Windows supplies native resize edges.
+  settingsWindow = new BrowserWindow({ ...bounds, title: '偶像事务所', frame: false, resizable: true,
+    minWidth: Math.min(bounds.width, logic.SETTINGS_MIN.width), minHeight: Math.min(bounds.height, logic.SETTINGS_MIN.height),
+    maximizable: false, minimizable: false, alwaysOnTop: true, skipTaskbar: true, show: false,
+    webPreferences: { preload: path.join(__dirname, 'preload.cjs'), additionalArguments: ['--idol-settings'], contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: false, devTools: false } });
   settingsWindow.setAlwaysOnTop(true, 'floating');
   settingsWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   settingsWindow.webContents.on('will-navigate', (event, url) => { if ((event.url ?? url) !== SETTINGS_URL) event.preventDefault(); });
   settingsWindow.webContents.on('will-attach-webview', event => event.preventDefault());
-  settingsWindow.on('will-move', (_event, bounds) => { settingsPosition = { x: bounds.x, y: bounds.y }; scheduleSave(); });
+  settingsWindow.on('will-move', (_event, bounds) => { settingsPosition = bounds; scheduleSave(); });
+  settingsWindow.on('resized', () => { settingsPosition = settingsWindow.getBounds(); scheduleSave(); });
   settingsWindow.on('close', event => { if (!quitting) { event.preventDefault(); settingsWindow.hide(); } });
   settingsWindow.on('closed', () => { settingsWindow = null; settingsReady = false; });
   settingsWindow.loadURL(SETTINGS_URL).catch(error => process.stderr.write(`Settings load failed: ${error.message}\n`));
@@ -109,7 +117,17 @@ function moveSettingsWithCursor() {
   const cursor = screen.getCursorScreenPoint();
   const bounds = logic.clampWindowBounds({ ...settingsDrag.bounds, x: settingsDrag.bounds.x + cursor.x - settingsDrag.cursor.x, y: settingsDrag.bounds.y + cursor.y - settingsDrag.cursor.y }, [screen.getDisplayNearestPoint(cursor)]);
   settingsWindow.setBounds(bounds);
-  settingsPosition = { x: bounds.x, y: bounds.y }; scheduleSave();
+  settingsPosition = bounds; scheduleSave();
+}
+function applyAppearance(patch, explicit = true) {
+  const next = assets.recallAppearance(patch, preferences, looks);
+  // A periodic Host state carries defaults even if nobody has selected
+  // anything yet. Saving window bounds must not turn those into a selection.
+  if ((!explicit || hasSavedAppearance) && Object.keys(next).every(key => next[key] === preferences[key])) return;
+  hasSavedAppearance = true;
+  preferences = next;
+  looks[preferences.characterId] = assets.savedLook(preferences);
+  scheduleSave(); refreshMask();
 }
 function receive(message) {
   const validated = logic.validateHostMessage(message);
@@ -121,11 +139,10 @@ function receive(message) {
     return;
   }
   if (validated.type === 'preferences') {
-    preferences = logic.normalizePreferences(validated.preferences, preferences);
-    scheduleSave(); refreshMask();
+    applyAppearance(validated.preferences);
     if (initialized) publish(true);
   } else {
-    if (message.preferences) { preferences = logic.normalizePreferences(message.preferences, preferences); scheduleSave(); refreshMask(); }
+    if (message.preferences) applyAppearance(message.preferences, message.hasAppearance === true);
     state = validated;
     if (initialized) publish(true, queue.update(state.notices));
   }
@@ -211,7 +228,7 @@ function showPetMenu() {
     { label: heading, submenu: details.map(label => ({ label: label.replaceAll('&', '&&'), enabled: false })) },
     { label: busy ? '小屋互动（提醒显示中）' : '小屋互动', enabled: !busy,
       submenu: Object.entries(logic.rooms).map(([key, label]) => ({ label, click: () => window.webContents.send('yukimi:room', key) })) },
-    { label: '偶像与衣装…', click: () => showSettings(true) },
+    { label: '偶像事务所…', click: () => showSettings(true) },
     { type: 'separator' },
     { label: '桌宠大小', submenu: radios(logic.sizes, 'size', n => n === logic.PET_SIZE ? `${n} · 默认` : String(n)) },
     { label: '自动台词', submenu: radios(logic.intervals, 'talkMinutes', n => n ? `每 ${n} 分钟` : '关闭') },
@@ -288,7 +305,17 @@ app.whenReady().then(async () => {
   const saved = readSaved();
   options = logic.desktopOptions(saved.options);
   if (Number.isFinite(saved.settingsPosition?.x) && Number.isFinite(saved.settingsPosition?.y)) settingsPosition = saved.settingsPosition;
-  preferences = assets.restoreAppearance(saved.preferences);
+  const record = saved.preferences;
+  hasSavedAppearance = !!record && typeof record === 'object' && !Array.isArray(record) && (
+    Object.hasOwn(record, 'characterId')
+      ? typeof record.characterId === 'string' && Object.hasOwn(assets.CHARACTERS, record.characterId)
+      : (Number.isInteger(record.cardIndex) && !!assets.CHARACTERS.yukimi.PETITS[record.cardIndex])
+        || (Number.isInteger(record.petitIndex) && record.petitIndex >= 0 && record.petitIndex < 4)
+        || assets.CHARACTERS.yukimi.outfitIds.includes(record.outfitId)
+  );
+  preferences = assets.restoreAppearance(hasSavedAppearance ? record : undefined);
+  looks = assets.loadLooks(saved.looks);
+  if (hasSavedAppearance) looks[preferences.characterId] = assets.savedLook(preferences);
   for (const id of Array.isArray(saved.shownIds) ? saved.shownIds : []) if (typeof id === 'string' && id.length <= 240) acknowledged.add(id);
   queue = new logic.NoticeQueue({ shownIds: [...acknowledged] });
   const displays = screen.getAllDisplays();
@@ -353,7 +380,7 @@ app.whenReady().then(async () => {
     initialized = true;
     const packet = publish(true, queue.update(state.notices));
     window.showInactive();
-    output({ type: 'preferences', preferences });
+    output({ type: 'preferences', preferences, initial: true, hasSavedAppearance });
     output({ type: 'ready' });
     return packet;
   });
@@ -387,8 +414,8 @@ app.whenReady().then(async () => {
   }
   ipcMain.on('yukimi:preferences', (event, value) => {
     if ((!trusted(event) && !trustedSettings(event)) || !value || typeof value !== 'object' || Array.isArray(value)) return;
-    preferences = logic.normalizePreferences(value, preferences);
-    output({ type: 'preferences', preferences }); scheduleSave(); refreshMask(); publish(true);
+    applyAppearance(value);
+    output({ type: 'preferences', preferences }); publish(true);
   });
   ipcMain.on('yukimi:drag', (event, action, origin) => {
     if (!trusted(event) || !['start', 'end'].includes(action)) return;

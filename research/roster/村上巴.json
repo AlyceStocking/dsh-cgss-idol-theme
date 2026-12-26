@@ -1,5 +1,1871 @@
 {
   "page": "村上巴",
   "group": "Passion",
-  "error": "HTTP 567"
+  "id": "tomoe",
+  "stem": "Tomoe",
+  "roman": "Tomoe Murakami",
+  "revision": 220886,
+  "checkedAt": "2026-12-26T03:13:53.719Z",
+  "files": [
+    {
+      "title": "CG-Tomoe-R-1.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101607,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/fb/cmkmerzdbnjw7dql7zsgrs80lm3he2x.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-1.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10533",
+        "sha1": "6c19066fae92ea98167fcb4b59bd8baadef7ac89",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-R-1+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101716,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/7b/ki5gj1eeuabjt9s90m421u12pb1h7a7.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-1%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10534",
+        "sha1": "af887298a000de92351e301b1b5ed1f7e438fc1f",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-R-2.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 102323,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/3a/mr60bkm864ucn8kayhqgpi9g25vtjk0.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-2.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10535",
+        "sha1": "c2cc69cc30816c2f42f4d5ca2cf48fa448f7db40",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-R-2+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101863,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/fa/7g45l998vexaex6zb2xmhdfcfbgmgi1.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-2%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10536",
+        "sha1": "3fc20f2215f549b030bf1f67fa48107d621f0909",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-R-3.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 102196,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/4/44/t4ci178lwms09fdivejnbrarfsef3di.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-3.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10537",
+        "sha1": "f94c38a9f778ab8f8433f704e5670d8ff3c42cd6",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-R-3+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 102330,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/9/95/21hj318cbm8yhsiatgfy4gg726z5xpg.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-3%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10538",
+        "sha1": "1179a9f76f98a5393bd25bbbf3270d6f12c6f4e4",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-R-4.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100295,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/76/gg62iegg6s0r53thxjwrggw44a4a3hn.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-4.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10539",
+        "sha1": "8cd170af4fd9fa23ead85d1b0c2ebb86370d5c2b",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-R-4+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101671,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/da/ijlidtvth68p1xzidkapvutejhbhjoy.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-4%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10540",
+        "sha1": "9ec1533f2616353e748986d5832d15e2bb85fcf2",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-R-5.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100506,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/fe/k3odth7lt63fuozfjcfgr8hpz1u1g63.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-5.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10541",
+        "sha1": "ac174b896a9a71671151ffb10f855c6d1390fa1b",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-R-6.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100324,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/81/7vk3v3punswa5fwoaz4riyi9jzxk887.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-6.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10542",
+        "sha1": "436e3072d7685878ea23551a54c6b443e5b903a7",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-R-6+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100198,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/11/0v5jdr52w6435xrs2q29x1vlmahuu42.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-6%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10543",
+        "sha1": "07688d59f3cb6311c869db0c4cd9dac667cdacf2",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-R-7.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101682,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/11/fbioykyj4yeq4s3zm5fzv3u4w2veyha.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-7.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10544",
+        "sha1": "8326d4a0648beaa9e8ee89b9eeb6e11a0d6f6d0e",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-R-7+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100888,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/4/4a/dqsrzdnozoqmuc2n0q8a5nhk9w3fvo4.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-R-7%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10545",
+        "sha1": "75a9e50294c6c0d7ee3663d932fac234ba1e4114",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-1.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 98924,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/6b/2j037gwt8hzwy1rwyfigvupu9vwohim.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-1.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10546",
+        "sha1": "15a3f4d985cbfd2744af828949b99018db437aae",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-1+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 99734,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/3c/qygfns9cblsx3hzcrurpu751dxltc18.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-1%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10547",
+        "sha1": "e6c6781392a92e6e0c31d32628c04dfd56114b2c",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-2.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 98631,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/e6/it0zkmsny8ejh51p8sno2j2qivdcalx.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-2.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10548",
+        "sha1": "a0ff64115f18d0cbb1a8abd1ebc19d0cb25f69b5",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-2+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 99367,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/0/01/qng686h0mqjwkgakw95qzlef0zxo1ad.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-2%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10549",
+        "sha1": "e428610b3cc8093891b04cae573a7024babb0985",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-3.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100745,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/d3/8oh9tl23q818mukleopnlo3b87vbgbe.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-3.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10550",
+        "sha1": "4a4ed421993577307d0cf6bdff3344141615625a",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-3+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101803,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/0/0f/6muibnhtc01z8db212npa3ct1gejjtv.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-3%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10551",
+        "sha1": "38cc5078f7e8cb15a433674056770a20a8634923",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-4.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100635,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/ea/pfwkzyyjquvdcdkljuwb8703t7mk1wj.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-4.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10552",
+        "sha1": "d9cd8abfe83e40895b89eff77d0be16043f828a3",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-4+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101413,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/fe/5uwqy7t2s2oj65olzi1go44vo1ezx1b.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-4%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10553",
+        "sha1": "32278bc6cdfb95bad6116efc723574acd40243ff",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-5.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100635,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/67/0q455c59xo035d2hcxc044kno7htnxj.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-5.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10554",
+        "sha1": "0635cebe35240e90d4d373ae638a337c64c88b67",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-5+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 102096,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f5/ifyuzyl9u3i3ih5z56ua7gsxoh62xux.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-5%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10555",
+        "sha1": "9de464a51c71ca0ad6173490ef4313ddf3bc81e9",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-6.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101838,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/a5/41kscowo70d8qh16v1px85jqfa6a2mt.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-6.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10556",
+        "sha1": "229e50be706bdd53ae0bc0a0c857e09d18b6c9d5",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-6+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101665,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/61/sdvep0ode75y955a7pvrc92of306you.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-6%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10557",
+        "sha1": "f30083f20c7ae9f657495cc6b7b4eae62f22d11e",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-7.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101561,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b8/5q0vuii8yfff64r2pdzipnnxmo18jo7.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-7.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10558",
+        "sha1": "30fe27bc015a4f0d1abe89e995bd2d4eced3b697",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-7+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101415,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/a5/jr1erqwa0rd433cs9s1h8fbv4b4e45r.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-7%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10559",
+        "sha1": "a915ec1c8e38d2fe10850f4793e17214aca29c8f",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-8.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101861,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b0/6pec2lvek8u37vddqlrlli2gnxqcw9i.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-8.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10560",
+        "sha1": "39679860ce2acfa854e24d28176705075b3b1c56",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-8+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101270,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b3/n9glavan0uus0do4tm8k5x539q9tqe1.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-8%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10561",
+        "sha1": "c726184613330289c5f71c3916fc9644d33bcbd9",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-9.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 99939,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/a3/l7lpnjjeibncqevzi1v6bxb3fqiy8vl.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-9.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10562",
+        "sha1": "b595db7d1c8e7d3e915bdcc806566ae9bc060b71",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-9+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100698,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b8/7mcm98brt0zh4veuvalaeqsh9reu5xq.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-9%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10563",
+        "sha1": "413da1d16e78ad8b5af67b35c6adee955a69638e",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-10.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101292,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/7f/q48e9uq00oyed83pas90p5ixi27uhrj.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-10.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10564",
+        "sha1": "df9690eab0a2f7be4779dac2c7f9664089e9c46f",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-10+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101305,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/12/ch3v71z8kl2uhymclg1rvp2fx8vcoef.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-10%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10565",
+        "sha1": "6acc4e303d613c6bb3416726386881357a557587",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-11.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100393,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/2c/nky8j0aafgqquf5xpeaierocyoov6sd.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-11.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10566",
+        "sha1": "c9e19483c177a3a7e39c6e7e076ebf4e210bcc1d",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-11+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101000,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/ad/g7tjbjpbhvqhx1m38dxeyii06jc39o8.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-11%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10567",
+        "sha1": "8ad53b0394cce0e1ebc7755d6e8e316fcfe46bb8",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-12.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100187,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b3/i421q02htnxa65gasjkw4iqlcs4jew9.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-12.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10568",
+        "sha1": "9b0f4219a9cfe078f2632e351312bd1707f04629",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-12+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101599,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f6/iqchhznbonrfs4ek5qchtzraztu5cnw.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-12%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10569",
+        "sha1": "a05c340b43a1a718c0cdf0dd807cce9eaa2df15c",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-13.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100251,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/fd/7urnz4hbxy0vl1557dhnavdlypn3afb.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-13.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10570",
+        "sha1": "433e181b245ba4abda595675d1a4af01cd0e3287",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-13+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 100361,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/50/c3lkdev8t7y9epzopa50s7cuj26oe9s.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-13%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10571",
+        "sha1": "6795f52bb15a6a66a511d997c81c3fad9ce21c40",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-14.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101924,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/fb/qkgr7c7plc1ujyswypqnbi2xiviyt7s.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-14.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10572",
+        "sha1": "e372bbc3a306af9d9731f656a2e144edb82f5668",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CG-Tomoe-SR-14+.jpg",
+      "kind": "mobamas",
+      "info": {
+        "size": 101640,
+        "width": 640,
+        "height": 800,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/52/p8ofmsjpyrbqzcvma3lrz31p6d9mvk0.jpg",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CG-Tomoe-SR-14%2B.jpg",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10573",
+        "sha1": "d8159f7031deb9ac89fe562fc0743d9e7b9ce640",
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SSR-1.png",
+      "kind": "background",
+      "info": {
+        "size": 1176972,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/84/2mawffdb0gh2s3nr6yx3htoap3q8nwj.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SSR-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=9007",
+        "sha1": "166cdeca791a4a09d4731a200fcf4bbb76c38103",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SSR-1+.png",
+      "kind": "background",
+      "info": {
+        "size": 1357900,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/ea/ivdfkgj8nfc58v8seuxl70gw76gz6i1.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SSR-1%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=9006",
+        "sha1": "a18e3043b08c3844a50afce6ea1bf8839f1463a9",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SSR-2.png",
+      "kind": "background",
+      "info": {
+        "size": 1157134,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/fd/dcqlqnn085yo0ap6l7kgmmijl5zvf7y.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SSR-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10586",
+        "sha1": "7251f1051e226e542c3643774cfea3aaa3d1a5ce",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SSR-2+.png",
+      "kind": "background",
+      "info": {
+        "size": 1196365,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/7e/blou0fhcdt7pcti8p56cjwo177tx2q5.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SSR-2%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10587",
+        "sha1": "6353b2a3c4361cc13ddb770d04ee09e3cb18f50d",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SSR-3.png",
+      "kind": "background",
+      "info": {
+        "size": 1356700,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/9/95/paucf3jr0eudx6qkxnl9ef1yxhw0sn8.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SSR-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10588",
+        "sha1": "d8995f3a6255f1fe20ed0c032d2ceeb0d01c2504",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SSR-3+.png",
+      "kind": "background",
+      "info": {
+        "size": 1273078,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/3d/nj09mvfwkftxekyrnzo6mi47nk0g9ym.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SSR-3%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10589",
+        "sha1": "c96b429ead585326d9fa5b8616d6d79ba2ca966e",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SSR-4.png",
+      "kind": "background",
+      "info": {
+        "size": 1417090,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/e1/g3t0sqqkkbgfinrf1imnarwe8eou43l.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SSR-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10590",
+        "sha1": "89e0da3f3693b938b21315e304f8c4705e5d8041",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SSR-4+.png",
+      "kind": "background",
+      "info": {
+        "size": 1336463,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/58/6t57py3khbm0guxtqb0qoujsiko01mt.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SSR-4%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10591",
+        "sha1": "3a4badf4bb3bdb7ee1e720b03da0260c46451045",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SSR-5.png",
+      "kind": "background",
+      "info": {
+        "size": 1491300,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f0/ez7b5tzdk2f942hzjlvj9z77shlmcvo.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SSR-5.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10592",
+        "sha1": "80390ea94ebaf7d64aa5c0ff6c1b18631a6b83b4",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SSR-5+.png",
+      "kind": "background",
+      "info": {
+        "size": 1419722,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b2/pxrswkv9how8o8ikhrn2iwttjcoi9n8.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SSR-5%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10593",
+        "sha1": "de0d3e74e003871b52a0c35c4645386c978c3954",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "Tomoe-sign.png",
+      "kind": "signature",
+      "info": {
+        "size": 47537,
+        "width": 630,
+        "height": 504,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/75/dotspyb9mcwk135j4y4gu1ot9j9ghed.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:Tomoe-sign.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=614",
+        "sha1": "7531ddc5bc13c9f7eee5c2e01b3c72afc76d6115",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-icon-1.png",
+      "kind": "icon",
+      "info": {
+        "size": 16887,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/a7/ts0xfy2aus62rpqd99bjk5tjvtzq5q8.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-icon-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10594",
+        "sha1": "feedb355b907e22baac6a62f5c202e08b3cae680",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-icon-2.png",
+      "kind": "icon",
+      "info": {
+        "size": 19777,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/9/9d/ok08ou7c1rd1h25qwaq3a6m3u2yc1va.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-icon-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10595",
+        "sha1": "d237aa1174ca363a848fbbfd08b2e72e2971de76",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-icon-3.png",
+      "kind": "icon",
+      "info": {
+        "size": 18042,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/ad/j4uip4ygou4p48axr5hl5nnbzodo8ap.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-icon-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10596",
+        "sha1": "a3cef9d4ab2a69adc205b4bad052f43d8b2cbd01",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-icon-4.png",
+      "kind": "icon",
+      "info": {
+        "size": 18059,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c0/6r8alu6gdjte4waowyjkizzdrsfp0ou.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-icon-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10597",
+        "sha1": "39d72259c4f0204cf8371a5b518e35d223db1ebe",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-icon-5.png",
+      "kind": "icon",
+      "info": {
+        "size": 18514,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/60/sfcalbrj936j7kcan73iqjhffgtqp2j.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-icon-5.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10598",
+        "sha1": "f359f278c51bc201baec0f64fd080c993df92e6b",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-icon-6.png",
+      "kind": "icon",
+      "info": {
+        "size": 18897,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/cc/ltwtz6w6nvb3xrwm6geh6s37eh59gax.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-icon-6.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10599",
+        "sha1": "bae3f49a06bde72205e8d41ba2d427b052a563c9",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-icon-7.png",
+      "kind": "icon",
+      "info": {
+        "size": 17960,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/a9/8buzc7mqn24ccdagxyqpg6ckco5qotm.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-icon-7.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10600",
+        "sha1": "474e9c1bb307e46610e832afd06b9a2eea88452a",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-icon-8.png",
+      "kind": "icon",
+      "info": {
+        "size": 17053,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c5/hp1mcmrqwict737m2y3wi4awd6kwywf.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-icon-8.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10601",
+        "sha1": "977d61a137280777ff65eccb08217e70dd6db4af",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-icon-9.png",
+      "kind": "icon",
+      "info": {
+        "size": 18087,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/0/04/d0i5blditzdyi1l4iva4xsedapeck31.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-icon-9.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10602",
+        "sha1": "6f691e42a356d382e4af182b8702e9f5add7a2ad",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-icon-10.png",
+      "kind": "icon",
+      "info": {
+        "size": 17062,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/3f/mwgmy20xn8hdjprr1s9651q1by0l0xa.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-icon-10.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10603",
+        "sha1": "c40ec56ec07283504c73510b1d7b41c1da3aafee",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-icon-11.png",
+      "kind": "icon",
+      "info": {
+        "size": 17462,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c0/11e44xpwujflex2vpju4e8mi64rwzp4.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-icon-11.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10604",
+        "sha1": "08e451355aa7442291558beb7c21660041e6e7b8",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-icon-12.png",
+      "kind": "icon",
+      "info": {
+        "size": 18777,
+        "width": 124,
+        "height": 124,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/65/ku1nw1bfo366ijmclsikn750jonmled.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-icon-12.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=119310",
+        "sha1": "b25c8d9aa6bf12ff57452e33759aada541bc1cd5",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-1.png",
+      "kind": "background",
+      "info": {
+        "size": 1107384,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/dc/be8ufnfes4c9v4x0jjfh92f6l3o808v.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10574",
+        "sha1": "618e85b737e1db7c90d87e8741a32c58c905873f",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-1+.png",
+      "kind": "background",
+      "info": {
+        "size": 1442732,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/4/4d/mgek6glw7s5oynsx8no0pcuw8xhtauf.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-1%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10575",
+        "sha1": "c03d3a38cbec7e7b280fbc483ad3306f80563127",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-1-1.png",
+      "kind": "petit",
+      "outfit": 1,
+      "pose": 1,
+      "info": {
+        "size": 23914,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f5/5rtjmtfbb3tm0apng6ssovbcnj8y7mw.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-1-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29259",
+        "sha1": "316b7f8ef84c61ca413d88764892d58cbb9bff28",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-1-2.png",
+      "kind": "petit",
+      "outfit": 1,
+      "pose": 2,
+      "info": {
+        "size": 22873,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/24/225cxxocv3b3ef65545d749hmucvbwm.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-1-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29260",
+        "sha1": "11a1f5c90848dac6d541e8dbadb0d8c84c1fb206",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-1-3.png",
+      "kind": "petit",
+      "outfit": 1,
+      "pose": 3,
+      "info": {
+        "size": 24076,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/39/l2g0aw4n6amjvvf9hrf7g7caugyfdxv.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-1-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29261",
+        "sha1": "b45bd39401b75d0e4379e593751a181c68f6f653",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-1-4.png",
+      "kind": "petit",
+      "outfit": 1,
+      "pose": 4,
+      "info": {
+        "size": 24255,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/e2/t9gh4jfpl6vg6xy7xyeja3mt1f2yrcg.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-1-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29262",
+        "sha1": "fa8353e8b3eab2307cc8217227693499bda9ecf0",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-2.png",
+      "kind": "background",
+      "info": {
+        "size": 1150672,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/e9/698cjbym6wssoafj6urlxsvp2fu2gcj.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10576",
+        "sha1": "358f7068da5b9ecc46a24083d49e8b3f72639943",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-2+.png",
+      "kind": "background",
+      "info": {
+        "size": 1293143,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/68/7y4ebtivyti1hsq277zmkqm55tfd6qf.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-2%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10577",
+        "sha1": "440a415c5dfc56081f2a884e6fedfd7ae01ef657",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-2-1.png",
+      "kind": "petit",
+      "outfit": 2,
+      "pose": 1,
+      "info": {
+        "size": 24015,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/19/ny071hwf7nrl39vpanxw99s64rwpvll.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-2-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29263",
+        "sha1": "ccfc4b0ecf3192b80c56a24849afa0cac4b79839",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-2-2.png",
+      "kind": "petit",
+      "outfit": 2,
+      "pose": 2,
+      "info": {
+        "size": 24630,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/33/8kkegs9pb7ptle4uxn5uc9ebgq4x607.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-2-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29264",
+        "sha1": "49609ca7edc1dca27d70003d07047a477ac288a7",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-2-3.png",
+      "kind": "petit",
+      "outfit": 2,
+      "pose": 3,
+      "info": {
+        "size": 22742,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/ec/kmebhz3hbljsqemzc6e0u2kpf979qtu.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-2-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29265",
+        "sha1": "b08af046da0e5d31658b30e64e28b010904c4b12",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-2-4.png",
+      "kind": "petit",
+      "outfit": 2,
+      "pose": 4,
+      "info": {
+        "size": 23158,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/db/myhuoss79r4kvspbt3qzplzx3vzdjvi.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-2-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29266",
+        "sha1": "c48a94761edef059450c7c1546a70e8f704ef4de",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-3-1.png",
+      "kind": "petit",
+      "outfit": 3,
+      "pose": 1,
+      "info": {
+        "size": 23929,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/8b/6k7ozmv5n0rngzmflx2kaqplwv1wv9b.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-3-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29267",
+        "sha1": "382bfad8f12860709a69280c4c72dd7f88a9233f",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-3-2.png",
+      "kind": "petit",
+      "outfit": 3,
+      "pose": 2,
+      "info": {
+        "size": 23302,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/2d/cs116hbkdlg5vwd3m2w225odhxudz8g.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-3-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29268",
+        "sha1": "6d6529084cd4788fec9184faf7f15f27d75f45a0",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-3-3.png",
+      "kind": "petit",
+      "outfit": 3,
+      "pose": 3,
+      "info": {
+        "size": 23036,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/52/o6ay26pvd80ua1at24mf6hyrd5f3b5l.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-3-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29269",
+        "sha1": "cef57d1065f956102dc3e18b28ab45f273d28e39",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-3-4.png",
+      "kind": "petit",
+      "outfit": 3,
+      "pose": 4,
+      "info": {
+        "size": 22561,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/eb/j2k9a4p5bcyxi8c1k47wemel4x5pi14.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-3-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29270",
+        "sha1": "a343de8b7b00941509666d7218d44fa47b3ef088",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-3.png",
+      "kind": "background",
+      "info": {
+        "size": 1066927,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/21/20l965wgpndmom2f7mp6a4mfnfzgto3.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10578",
+        "sha1": "114315dd585c515f48210aac852e7d89c612c933",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-3+.png",
+      "kind": "background",
+      "info": {
+        "size": 1036754,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/1b/o0b556deq3urp3vsqo97ekffzrokckb.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-3%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10579",
+        "sha1": "cd888f2fe833b7e32e619fe86e5eecd90728d09b",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-4-1.png",
+      "kind": "petit",
+      "outfit": 4,
+      "pose": 1,
+      "info": {
+        "size": 19326,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/0/0b/7ywbr2djwoq4872flmh1zgptxmeiqtl.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-4-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29271",
+        "sha1": "44397ba99ee0447030a8645a607d14c8ed958e49",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-4-2.png",
+      "kind": "petit",
+      "outfit": 4,
+      "pose": 2,
+      "info": {
+        "size": 19874,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/63/2sb8l10hat9fm5wn32syfeowbqunz0h.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-4-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29272",
+        "sha1": "17dab403a77351950c8115ebbb36794d46444701",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-4-3.png",
+      "kind": "petit",
+      "outfit": 4,
+      "pose": 3,
+      "info": {
+        "size": 19995,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/8c/902fhnlb9kc3dkguve4ismf4vb0rck3.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-4-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29273",
+        "sha1": "4d1040dabbad9825e7dee8e3f43ee2a5017b7453",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-4-4.png",
+      "kind": "petit",
+      "outfit": 4,
+      "pose": 4,
+      "info": {
+        "size": 19691,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/a0/39f9coozev5tl09vdwx1498ziywlzuu.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-4-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29274",
+        "sha1": "1bec6982ad86e113539fc21aa19d5678596b70c6",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-5-1.png",
+      "kind": "petit",
+      "outfit": 5,
+      "pose": 1,
+      "info": {
+        "size": 24490,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/81/c1tlh28q61dxi8qztogftwoe13bobl9.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-5-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29275",
+        "sha1": "6729c89f29a8a29844ff4d92903f786c2509b7ad",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-5-2.png",
+      "kind": "petit",
+      "outfit": 5,
+      "pose": 2,
+      "info": {
+        "size": 24357,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/9/99/qzcvkv6i32kikg5i2ivxgobjsfmfo06.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-5-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29276",
+        "sha1": "e6fd5466394c182a255b1199a8dff99b951e1946",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-5-3.png",
+      "kind": "petit",
+      "outfit": 5,
+      "pose": 3,
+      "info": {
+        "size": 26332,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/d1/bhqktg6wqhmrb6lgixlw9xnqo4xwejm.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-5-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29277",
+        "sha1": "626323daa72153bdf2432d5a7faf8b17e15662a2",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-5-4.png",
+      "kind": "petit",
+      "outfit": 5,
+      "pose": 4,
+      "info": {
+        "size": 26179,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b0/lnlftk7tjbts8syj830i5fmx2rm2957.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-5-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29278",
+        "sha1": "b9636d62a80cc52b5fb46455cebd3991482b1ccb",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-4.png",
+      "kind": "background",
+      "info": {
+        "size": 1145841,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/81/ed8b6t5oo215m2nfe1h3a39zy749j5x.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10580",
+        "sha1": "7aff74b3ccc7b092b261cb862c69fad3d07fa945",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-4+.png",
+      "kind": "background",
+      "info": {
+        "size": 1251824,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/df/ij668ft0xcy5k715wulm7lg5df6cozg.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-4%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10581",
+        "sha1": "9ea76399838f5f48e0b3bfc693f8e5b1adb17b7c",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-6-1.png",
+      "kind": "petit",
+      "outfit": 6,
+      "pose": 1,
+      "info": {
+        "size": 21312,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/a/a0/eli9t3a65f4049vzz1gqa43qhp2y16o.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-6-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29279",
+        "sha1": "7cf7513185dd65c2601d8e67f943552b761b1080",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-6-2.png",
+      "kind": "petit",
+      "outfit": 6,
+      "pose": 2,
+      "info": {
+        "size": 22644,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/de/24o5pt3hrezgvll2ymjh16pilbtz9os.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-6-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29280",
+        "sha1": "123b8111c37c289076d6219ad11a9bdc6d7334cc",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-6-3.png",
+      "kind": "petit",
+      "outfit": 6,
+      "pose": 3,
+      "info": {
+        "size": 20589,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/c/c1/lrjt1be045k8zmy003a8r4zhn77lbvq.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-6-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29281",
+        "sha1": "ba542c87af3388a3347bdd546a49f908de0cc266",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-6-4.png",
+      "kind": "petit",
+      "outfit": 6,
+      "pose": 4,
+      "info": {
+        "size": 23077,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/b/b2/mzaoswagyumumutxyc9em9xfcabekwk.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-6-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29282",
+        "sha1": "c4bb57ddf55dc0c980c4a41b266c0c8d4eae3454",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-7-1.png",
+      "kind": "petit",
+      "outfit": 7,
+      "pose": 1,
+      "info": {
+        "size": 25126,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/30/bo579z8qj5lsb79nrbis922f2n4mnc6.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-7-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29283",
+        "sha1": "63e9219eed15e551bde3451a8941ea04bd393fa6",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-7-2.png",
+      "kind": "petit",
+      "outfit": 7,
+      "pose": 2,
+      "info": {
+        "size": 24849,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f3/al8e9cvk8i5njzyx7jnsey1qfkkzf1q.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-7-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29284",
+        "sha1": "5aa85476c35eb5d5a9e34f3e665a58882ddc0aee",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-7-3.png",
+      "kind": "petit",
+      "outfit": 7,
+      "pose": 3,
+      "info": {
+        "size": 24292,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/1/13/80c3yhlxra709mnbbt36zo3mwtlb8mq.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-7-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29285",
+        "sha1": "44910ce5f56a56e01bdfd4d89f42ce6924754972",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-7-4.png",
+      "kind": "petit",
+      "outfit": 7,
+      "pose": 4,
+      "info": {
+        "size": 25329,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/2f/jsp6rqswtpc2gj3z4t2bib3gfps3e5u.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-7-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29286",
+        "sha1": "a97b0217485176768ae45f8fd125c66a012efa72",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-5.png",
+      "kind": "background",
+      "info": {
+        "size": 1016571,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/7b/9xnikzpfco8dio44pm2eq8mpb4apjns.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-5.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10582",
+        "sha1": "550cd9ca44bc7b926069b7e6120505e6fc3cf9c8",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-5+.png",
+      "kind": "background",
+      "info": {
+        "size": 1118353,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/2b/eaoqrnrsgj7j7wd3e0klvgzt2jbme2j.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-5%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10583",
+        "sha1": "7a649cf73fc272f0904fe08ce99f615448a267bb",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-8-1.png",
+      "kind": "petit",
+      "outfit": 8,
+      "pose": 1,
+      "info": {
+        "size": 22436,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/64/9x25r2446wuabxfnkze51axsbizqrn8.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-8-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29287",
+        "sha1": "54e8bc86f7b850875985437cf717cb6ebd114974",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-8-2.png",
+      "kind": "petit",
+      "outfit": 8,
+      "pose": 2,
+      "info": {
+        "size": 21704,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/2/28/6fjbumro16wprtpb2ygw6n6e3obxct2.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-8-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29288",
+        "sha1": "370f4524c6d884f26dd2baddacfea52b6537ba16",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-8-3.png",
+      "kind": "petit",
+      "outfit": 8,
+      "pose": 3,
+      "info": {
+        "size": 20971,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/9/9a/apt357ontxrmh7lzye963fedim6igjf.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-8-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29289",
+        "sha1": "5bbed3cd2158c5daec568015108bb0d88503623b",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-8-4.png",
+      "kind": "petit",
+      "outfit": 8,
+      "pose": 4,
+      "info": {
+        "size": 20691,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/63/8b2lvdaxnudh60jtrfx7uazofir3nju.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-8-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29290",
+        "sha1": "471ea0df2da4c93d12ba373be5489e824c890cfa",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-6.png",
+      "kind": "background",
+      "info": {
+        "size": 1136723,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/3b/fpnha7zfgwmxjpr8rbm00kva0wxl5u8.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-6.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10584",
+        "sha1": "868333f2e5205236996fc7baea6cf721750ed1d0",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-6+.png",
+      "kind": "background",
+      "info": {
+        "size": 1172406,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/e/e4/6kvn16q5219tshs4daxwd2ne6urexqe.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-6%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=10585",
+        "sha1": "385478fcea247a7a417799499d62733c316eb546",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-9-1.png",
+      "kind": "petit",
+      "outfit": 9,
+      "pose": 1,
+      "info": {
+        "size": 20395,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/d3/tb3npz3q0cogr0lknmzdztff7oduixy.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-9-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29291",
+        "sha1": "fae7687f571286485736d0d2ffc40359ee747866",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-9-2.png",
+      "kind": "petit",
+      "outfit": 9,
+      "pose": 2,
+      "info": {
+        "size": 20258,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/d4/amr7lwr5bn2m6p3wdg4telnd4xalwbw.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-9-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29292",
+        "sha1": "5b050625a11d3c62f1ab3bd4b3caf8321b2f84ec",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-9-3.png",
+      "kind": "petit",
+      "outfit": 9,
+      "pose": 3,
+      "info": {
+        "size": 19508,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/56/80mcubsdmdu5x26dxgpqriwf3lusfum.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-9-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29293",
+        "sha1": "44a260c39912f64cfe8cbeef3f83f85ef7df813e",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-9-4.png",
+      "kind": "petit",
+      "outfit": 9,
+      "pose": 4,
+      "info": {
+        "size": 20183,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/3f/rqpkkjlxezo663o3bkbw397oomxoeu5.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-9-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29294",
+        "sha1": "ed7e797c8838c462e19be42a640bbad990a3ba1d",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-10-1.png",
+      "kind": "petit",
+      "outfit": 10,
+      "pose": 1,
+      "info": {
+        "size": 24450,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/72/3t3x1l690mkat38rcds0xfsavk151db.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-10-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29295",
+        "sha1": "209ac5bd95c99e1dea774d0a9a1a83da564b772f",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-10-2.png",
+      "kind": "petit",
+      "outfit": 10,
+      "pose": 2,
+      "info": {
+        "size": 23265,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/7/7f/6uyza0y01mwzjpzvfp4d1mgq3dv3cv5.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-10-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29296",
+        "sha1": "3abae40948a8528e7c5e4e310dde3434c13ee6e1",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-10-3.png",
+      "kind": "petit",
+      "outfit": 10,
+      "pose": 3,
+      "info": {
+        "size": 24125,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/5a/cm03375ik97vxoujpbyiuum3sccs9ke.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-10-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29297",
+        "sha1": "6bf64c08211065db19cb9d1a09c81cd71235db6e",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-10-4.png",
+      "kind": "petit",
+      "outfit": 10,
+      "pose": 4,
+      "info": {
+        "size": 23915,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/64/sq651ounq99pzgdlkao608pet20yd07.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-10-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29298",
+        "sha1": "f5ed2ff6991928b3f6bdcdc471df72f07e130e57",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-11-1.png",
+      "kind": "petit",
+      "outfit": 11,
+      "pose": 1,
+      "info": {
+        "size": 21383,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/37/g4j99as9xpj6wfd2tsyk0nyhn12ntfm.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-11-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29299",
+        "sha1": "8a0d3774dd02505e53411d58d8a24c6144a98ac2",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-11-2.png",
+      "kind": "petit",
+      "outfit": 11,
+      "pose": 2,
+      "info": {
+        "size": 22591,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/5/53/m9wwdd2i16qaiaac5l7nek1lz27jb8s.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-11-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29300",
+        "sha1": "beb21985c7a16047fed450d74e6e64acc501deac",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-11-3.png",
+      "kind": "petit",
+      "outfit": 11,
+      "pose": 3,
+      "info": {
+        "size": 23715,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/8/86/kxxhplgxgzokze55pagzujppv9byhx2.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-11-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29301",
+        "sha1": "b34901b97dc1b35d5921cabb076e6805f51e6e36",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-11-4.png",
+      "kind": "petit",
+      "outfit": 11,
+      "pose": 4,
+      "info": {
+        "size": 22937,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/0/04/j0wkawkta0wiqfin7f38whe6vwspl5t.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-11-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=29302",
+        "sha1": "a2deece604d428978a0d6f1759733413c57ec361",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-7.png",
+      "kind": "background",
+      "info": {
+        "size": 1152255,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/9/90/9lp51qjifiooe67ie7fvwa85ws0v1el.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-7.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=119316",
+        "sha1": "523512bc55aa8e5b81c8c235621cb5f8336948dd",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-SR-7+.png",
+      "kind": "background",
+      "info": {
+        "size": 1409663,
+        "width": 1280,
+        "height": 824,
+        "url": "https://patchwiki.biligame.com/images/imascg/3/35/l63gsjtp07vcnhjrs3a1rml4x0kq8kv.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-SR-7%2B.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=119318",
+        "sha1": "b53a202c447f67444612a6083ffd6697118a51ef",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-12-1.png",
+      "kind": "petit",
+      "outfit": 12,
+      "pose": 1,
+      "info": {
+        "size": 27699,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/f/f9/48h3bsmmqlxpggicr6xwd0062qu7bm4.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-12-1.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=119312",
+        "sha1": "244234ab0f8c915f3421320a7c17eeb8943e5c8c",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-12-2.png",
+      "kind": "petit",
+      "outfit": 12,
+      "pose": 2,
+      "info": {
+        "size": 27483,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/6f/1j0a7xhz7k7o2dlkrb3fm0uoabaf04m.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-12-2.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=119313",
+        "sha1": "0d14b6def2f164cd2729a86909969aebfcbaa466",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-12-3.png",
+      "kind": "petit",
+      "outfit": 12,
+      "pose": 3,
+      "info": {
+        "size": 27973,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/d/d2/jll6ys9ki16brtld42x2j7yvqvyfoip.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-12-3.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=119314",
+        "sha1": "a7ca1d454ddf4eb9f92387822b2b1c8349cbc7e1",
+        "mime": "image/png"
+      }
+    },
+    {
+      "title": "CGSS-Tomoe-Petit-12-4.png",
+      "kind": "petit",
+      "outfit": 12,
+      "pose": 4,
+      "info": {
+        "size": 28646,
+        "width": 256,
+        "height": 256,
+        "url": "https://patchwiki.biligame.com/images/imascg/6/65/sxsmnptyj1v7akxtla6kd8barxwhwwl.png",
+        "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CGSS-Tomoe-Petit-12-4.png",
+        "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=119315",
+        "sha1": "f7bd5b2c7aeae1f0863e0a48d68c726f27c034d5",
+        "mime": "image/png"
+      }
+    }
+  ]
 }

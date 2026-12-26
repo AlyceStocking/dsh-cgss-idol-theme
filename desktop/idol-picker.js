@@ -19,9 +19,17 @@ export function filterIdols(characters, query, favorites, matches) {
   return [...filtered.filter(character => favorites.has(character.id)), ...filtered.filter(character => !favorites.has(character.id))];
 }
 
-export function createIdolPicker({ root, input, list, favorite, empty, characters, matches, selectedId, onSelect, storage, eventTarget = globalThis.window }) {
+export function createIdolPicker({ root, input, list, favorite, empty, avatar, characters, matches, selectedId, onSelect, storage, eventTarget = globalThis.window }) {
   const document = input.ownerDocument;
   const favorites = readFavorites(storage, characters);
+  // Only fetch portraits near the list viewport, not the entire roster on focus.
+  const portraits = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !list.contains(target)) continue;
+      target.src = target.getAttribute('data-src');
+      portraits.unobserve(target);
+    }
+  }, { root: list, rootMargin: '80px 0px' }) : null;
   let selected = selectedId, query = '', open = false, composing = false, active = null, visible = [];
   const find = id => characters.find(character => character.id === id);
   const label = character => character ? character.name + (character.available === false ? '（待收录）' : '') : '';
@@ -32,6 +40,10 @@ export function createIdolPicker({ root, input, list, favorite, empty, character
   }
   function updateFavorite() {
     const character = find(selected), saved = favorites.has(selected);
+    if (avatar) {
+      avatar.hidden = !character?.avatar;
+      if (character?.avatar && avatar.src !== character.avatar) avatar.src = character.avatar;
+    }
     favorite.textContent = saved ? '★' : '☆';
     favorite.classList.toggle('is-favorite', saved);
     favorite.disabled = !character;
@@ -39,14 +51,26 @@ export function createIdolPicker({ root, input, list, favorite, empty, character
     favorite.title = favorite.ariaLabel = (saved ? '取消收藏' : '收藏') + (character?.name ?? '当前偶像');
     favorite.setAttribute('aria-label', favorite.title);
   }
+  function activate(id) {
+    const previous = list.children[visible.findIndex(character => character.id === active)];
+    previous?.classList.toggle('is-active', false);
+    active = id;
+    const option = list.children[visible.findIndex(character => character.id === active)];
+    if (!option) return;
+    option.classList.toggle('is-active', true);
+    input.setAttribute('aria-activedescendant', option.id);
+    option.scrollIntoView?.({ block: 'nearest' });
+  }
   function render() {
-    visible = filterIdols(characters, query, favorites, matches);
-    if (!visible.some(character => character.id === active && character.available !== false)) active = visible.find(character => character.available !== false)?.id ?? null;
+    updateFavorite();
+    portraits?.disconnect();
+    visible = open ? filterIdols(characters, query, favorites, matches) : [];
     input.setAttribute('aria-expanded', String(open));
-    list.hidden = !open;
+    list.hidden = visible.length === 0;
     empty.hidden = !open || visible.length > 0;
     list.replaceChildren();
     input.removeAttribute('aria-activedescendant');
+    if (!visible.length) return;
     for (const character of visible) {
       const option = document.createElement('div');
       option.id = list.id + '-option-' + characters.indexOf(character);
@@ -54,7 +78,6 @@ export function createIdolPicker({ root, input, list, favorite, empty, character
       option.setAttribute('role', 'option');
       option.setAttribute('aria-selected', String(character.id === selected));
       option.setAttribute('aria-disabled', String(character.available === false));
-      option.classList.toggle('is-active', character.id === active);
       const star = document.createElement('span');
       star.className = 'idol-option-star';
       star.textContent = favorites.has(character.id) ? '★' : '';
@@ -63,12 +86,19 @@ export function createIdolPicker({ root, input, list, favorite, empty, character
       name.textContent = label(character);
       option.setAttribute('aria-label', label(character) + (favorites.has(character.id) ? '，已收藏' : ''));
       option.append(star, name);
+      if (character.avatar) {
+        const image = document.createElement('img');
+        image.alt = ''; image.loading = 'lazy'; image.fetchPriority = 'low'; image.draggable = false;
+        if (portraits) { image.setAttribute('data-src', character.avatar); portraits.observe(image); }
+        else image.src = character.avatar;
+        option.append(image);
+      }
       option.addEventListener('pointerdown', event => event.preventDefault());
       option.addEventListener('click', () => choose(character.id));
       list.append(option);
-      if (open && character.id === active) input.setAttribute('aria-activedescendant', option.id);
     }
-    updateFavorite();
+    activate(visible.some(character => character.id === active && character.available !== false)
+      ? active : visible.find(character => character.available !== false)?.id ?? null);
   }
   function close() {
     open = false; composing = false; query = ''; active = selected;
@@ -107,6 +137,7 @@ export function createIdolPicker({ root, input, list, favorite, empty, character
       if (open) { event.preventDefault(); event.stopPropagation(); close(); }
       return;
     }
+    if (event.key === 'Tab' && open) { close(); return; }
     if (event.key === 'Enter') {
       if (open) { event.preventDefault(); event.stopPropagation(); if (active) choose(active); }
       return;
@@ -118,13 +149,10 @@ export function createIdolPicker({ root, input, list, favorite, empty, character
     if (!enabled.length) return;
     const index = enabled.findIndex(character => character.id === active);
     const direction = event.key === 'ArrowDown' ? 1 : -1;
-    active = enabled[(index + direction + enabled.length) % enabled.length].id;
-    render();
-    const option = document.getElementById(input.getAttribute('aria-activedescendant'));
-    option?.scrollIntoView?.({ block: 'nearest' });
+    activate(enabled[(index + direction + enabled.length) % enabled.length].id);
   });
-  listen(root, 'focusout', event => { if (!root.contains(event.relatedTarget)) close(); });
-  listen(document, 'pointerdown', event => { if (!root.contains(event.target)) close(); });
+  listen(root, 'focusout', event => { if (open && !root.contains(event.relatedTarget)) close(); });
+  listen(document, 'pointerdown', event => { if (open && !root.contains(event.target)) close(); });
   listen(eventTarget, 'blur', close);
   listen(favorite, 'click', () => {
     if (!find(selected)) return;
@@ -147,6 +175,6 @@ export function createIdolPicker({ root, input, list, favorite, empty, character
       selected = id; close();
     },
     close,
-    destroy() { for (const remove of listeners) remove(); },
+    destroy() { portraits?.disconnect(); for (const remove of listeners) remove(); },
   };
 }

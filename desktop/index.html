@@ -14,26 +14,75 @@
       <div id="notice-list"></div>
     </section>
     <div id="dialogue" role="status" hidden></div>
-    <section id="settings" aria-label="偶像设置" hidden>
-      <header id="settings-header"><span>偶像设置</span><img id="character-stamp" alt="" hidden><button id="close-settings" aria-label="关闭设置">×</button></header>
-      <div class="settings-body">
-        <p>拖动标题栏移动面板 · 右键桌宠调大小、台词与隐私，体验小屋互动</p>
-        <label for="character-search">偶像</label>
-        <div id="idol-picker" class="idol-picker">
-          <div class="idol-picker-row">
-            <input id="character-search" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="character-options" aria-expanded="false" aria-describedby="favorite-note" placeholder="搜索名字 / 罗马字" autocomplete="off" spellcheck="false">
-            <button id="character-favorite" type="button" aria-label="收藏当前偶像" aria-pressed="false">☆</button>
-          </div>
-          <div id="character-options" role="listbox" aria-label="偶像列表" hidden></div>
-          <div id="character-empty" role="status" hidden>没有匹配的偶像</div>
+    <section id="settings" aria-label="偶像事务所" hidden>
+      <header id="settings-header" title="拖动标题栏移动窗口">
+        <span>偶像事务所</span><img id="character-stamp" alt="" draggable="false" hidden>
+        <button id="close-settings" aria-label="关闭设置" title="关闭设置 (Esc)">×</button>
+      </header>
+      <div id="idol-picker" class="idol-picker">
+        <div class="idol-picker-row">
+          <label for="character-search"><img id="character-avatar" alt="" hidden>切换偶像</label>
+          <input id="character-search" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="character-options" aria-expanded="false" aria-describedby="search-help" placeholder="搜索名字 / 罗马字" autocomplete="off" spellcheck="false">
+          <button id="character-favorite" type="button" aria-label="收藏当前偶像" aria-pressed="false">☆</button>
         </div>
-        <p id="favorite-note">收藏仅保存在此桌面端，与 Web 端独立。</p>
-        <p id="character-status" role="status"></p>
-        <img id="character-anim" alt="" hidden>
-        <div class="toggles"><button id="toggle-sign"></button><button id="toggle-mobamas"></button></div>
-        <h2>小人</h2><div id="outfits" class="outfits"></div>
-        <h2>Harness 背景</h2><div id="backgrounds" class="backgrounds"></div>
+        <div class="search-note">
+          <img id="character-anim" alt="" hidden><span id="character-status" role="status"></span>
+          <span id="search-help">输入名字或罗马字搜索 · ↑↓ 选择，回车确认</span>
+        </div>
+        <div id="character-options" role="listbox" aria-label="偶像列表" hidden></div>
+        <div id="character-empty" role="status" hidden>没有匹配的偶像，试试其他名字或罗马字。</div>
       </div>
+      <div class="agency-tabs" role="tablist" aria-label="搭配管理">
+        <button role="tab" id="tab-outfits" aria-selected="true" aria-controls="outfit-panel">衣装与姿态</button>
+        <button role="tab" id="tab-gallery" aria-selected="false" aria-controls="gallery-panel" tabindex="-1">卡面画廊</button>
+        <button role="tab" id="tab-presets" aria-selected="false" aria-controls="preset-panel" tabindex="-1">搭配预设</button>
+      </div>
+      <section class="settings-body" role="tabpanel" id="outfit-panel" aria-labelledby="tab-outfits">
+        <div class="current-look">
+          <button id="current-card" aria-haspopup="dialog"><img id="current-image" alt=""><span>预览卡面</span></button>
+          <div><h2 id="pose-heading"></h2><div id="poses" role="group" aria-labelledby="pose-heading"></div></div>
+        </div>
+        <div class="section-heading">
+          <h2 id="outfit-heading">衣装</h2>
+          <button id="favorite-filter" aria-pressed="false" aria-controls="outfits">只看收藏</button>
+        </div>
+        <div id="outfits" class="outfits" role="group" aria-labelledby="outfit-heading"></div>
+        <div id="outfit-empty" hidden>
+          <p role="status">还没有收藏衣装。点击衣装下方的 ☆ 加入收藏。</p>
+          <button id="show-outfits">查看全部衣装</button>
+        </div>
+      </section>
+      <section class="settings-body" role="tabpanel" id="gallery-panel" aria-labelledby="tab-gallery" hidden>
+        <div class="section-heading">
+          <h2 id="gallery-heading">Harness 背景</h2>
+          <div class="toggles"><button id="toggle-sign"></button><button id="toggle-mobamas"></button></div>
+        </div>
+        <p>点卡面查看大图，应用后才会更换背景。</p>
+        <div id="backgrounds" class="backgrounds" role="group" aria-labelledby="gallery-heading"></div>
+      </section>
+      <section class="settings-body" role="tabpanel" id="preset-panel" aria-labelledby="tab-presets" hidden>
+        <h2 id="current-summary"></h2>
+        <p>每位偶像可保存 3 套衣装、姿态和卡面搭配。</p>
+        <div id="presets"></div>
+        <p id="preset-status" role="status"></p>
+      </section>
+      <footer><span id="favorite-note" role="status">收藏与预设仅保存在桌面端，与 Web 端独立。</span><span>右键桌宠调整大小、台词与隐私</span></footer>
+      <dialog id="card-preview" aria-labelledby="card-caption">
+        <div class="section-heading">
+          <h2 id="card-caption" aria-live="polite"></h2>
+          <button id="close-preview" aria-label="关闭预览" title="关闭预览 (Esc)" autofocus>×</button>
+        </div>
+        <img id="preview-image" alt="">
+        <div class="dialog-actions">
+          <button id="previous-card" title="上一张 (←)">上一张</button>
+          <button id="next-card" title="下一张 (→)">下一张</button>
+          <button id="apply-background" class="primary">应用为背景</button>
+        </div>
+      </dialog>
+      <dialog id="confirm-preset" aria-labelledby="confirm-title" aria-describedby="confirm-detail">
+        <h2 id="confirm-title"></h2><p id="confirm-detail"></p>
+        <div class="dialog-actions"><button id="cancel-action" autofocus>取消</button><button id="confirm-action" class="primary"></button></div>
+      </dialog>
     </section>
     <div id="pet-wrap">
       <img id="pet" alt="佐城雪美 纸片小人" role="button" tabindex="0" aria-label="与雪美互动；双击换装，长按设置" draggable="false">

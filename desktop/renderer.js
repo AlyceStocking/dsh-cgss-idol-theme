@@ -1,4 +1,4 @@
-import { CHARACTER_LIST, DEFAULT_APPEARANCE, getCharacter, normalizeAppearance, spriteUrl, PLACEHOLDER, createLinePicker, visualOf, sceneText, matchesCharacter } from '../lib/characters.js';
+import { CHARACTER_LIST, DEFAULT_APPEARANCE, getCharacter, normalizeAppearance, recallAppearance, createWardrobe, spriteUrl, PLACEHOLDER, createLinePicker, visualOf, sceneText, matchesCharacter } from '../lib/characters.js';
 import { createSpriteCache } from './sprite-cache.js';
 import { createIdolPicker } from './idol-picker.js';
 
@@ -11,6 +11,7 @@ const petWrap = element('pet-wrap');
 const sprites = createSpriteCache();
 const nextLine = createLinePicker();
 let preferences = { ...DEFAULT_APPEARANCE };
+let looks = {}, appearanceLoading = false;
 let { IMG, ICONS, PETITS, CARDS } = getCharacter(preferences.characterId);
 let renderedCharacter = null, warmedOutfit = null;
 let currentNotices = { persistent: [], transient: null, queuedCount: 0 };
@@ -57,17 +58,27 @@ function acceptLayout(value) {
   layoutPanels();
 }
 
+function appearanceStatus(loading, message = '') {
+  appearanceLoading = loading;
+  element('character-status').textContent = message;
+  if (!loading) element('character-anim').hidden = true;
+  if (!settingsOnly) return;
+  for (const slot of presetSlots) slot.save.disabled = slot.clear.disabled = loading;
+  for (const tile of element('outfits').children) tile.children[1].disabled = loading;
+  if (preview.open) refreshPreview();
+}
 function setPreferences(patch) {
   if (!Object.hasOwn(patch, 'characterId') && !Object.hasOwn(patch, 'cardIndex') && !Object.hasOwn(patch, 'petitIndex')) {
-    api.setPreferences(normalizeAppearance(patch, preferences));
+    api.setPreferences(recallAppearance(patch, preferences, looks));
     return;
   }
   const request = ++appearanceRequest;
-  const original = { characterId: preferences.characterId, cardIndex: preferences.cardIndex, petitIndex: preferences.petitIndex };
-  const next = normalizeAppearance(patch, preferences);
+  const original = { ...preferences };
+  const next = recallAppearance(patch, preferences, looks);
   // A newer outfit/pose request cancels any optimistic character choice, too.
   idolPicker.setSelected(next.characterId);
-  element('character-status').textContent = '加载中…';
+  const switching = next.characterId !== preferences.characterId;
+  appearanceStatus(true, switching ? `正在切到${getCharacter(next.characterId).name}，当前仍为${getCharacter(preferences.characterId).name}` : '加载中…');
   const anim = element('character-anim');
   if (anim) {
     const source = visualOf(next.characterId).anim;
@@ -76,13 +87,18 @@ function setPreferences(patch) {
   const load = sprites.focus?.bind(sprites) ?? sprites.load.bind(sprites);
   load(spriteUrl(next)).then(image => {
     if (request !== appearanceRequest) return;
-    if (image && preferences.characterId === original.characterId && preferences.cardIndex === original.cardIndex && preferences.petitIndex === original.petitIndex) {
-      element('character-status').textContent = '';
-      if (anim) anim.hidden = true;
-      api.setPreferences(normalizeAppearance(patch, preferences));
+    // Presets own the background; an outfit-only request inherits the latest one.
+    const superseded = preferences.characterId !== original.characterId || preferences.cardIndex !== original.cardIndex
+      || preferences.petitIndex !== original.petitIndex || (Object.hasOwn(patch, 'bg') && preferences.bg !== original.bg);
+    if (image && !superseded) {
+      const selected = recallAppearance(patch, preferences, looks);
+      // A fresh settings packet may have changed the destination's saved look mid-load.
+      if (spriteUrl(selected) !== spriteUrl(next)) { setPreferences(patch); return; }
+      // Keep the old idol's destructive controls locked until the main process commits the switch.
+      if (!settingsOnly || !switching) appearanceStatus(false);
+      api.setPreferences(selected);
     } else {
-      element('character-status').textContent = '加载失败，已保留当前角色';
-      if (anim) anim.hidden = true;
+      appearanceStatus(false, superseded ? '已被新搭配取消' : '加载失败，已保留当前搭配');
       idolPicker.setSelected(preferences.characterId, true);
     }
   });
@@ -98,7 +114,7 @@ function refreshPreferences() {
     if (source) stamp.src = source; else stamp.removeAttribute('src');
   }
   pet.setAttribute?.("aria-label", "与" + character.name + "互动；双击换装，右键打开小屋与桌宠菜单，长按设置");
-  if (renderedCharacter !== character.id) { renderedCharacter = character.id; renderChoices(); idolPicker.setSelected(character.id, true); }
+  if (renderedCharacter !== character.id) { renderedCharacter = character.id; renderChoices(character); idolPicker.setSelected(character.id, true); }
   const url = spriteUrl(preferences);
   if (requestedSpriteUrl !== url) {
     requestedSpriteUrl = url;
@@ -110,10 +126,7 @@ function refreshPreferences() {
       else { requestedSpriteUrl = ''; element('fallback').hidden = Boolean(pet.src); }
     });
   }
-  element('toggle-sign').textContent = `签名 ${preferences.showSign ? '开' : '关'}`;
-  element('toggle-mobamas').textContent = `Mobamas ${preferences.showMobamas ? '开' : '关'}`;
-  for (const [index, button] of [...element('outfits').children].entries()) button.classList.toggle('selected', index === preferences.cardIndex);
-  for (const [index, button] of [...element('backgrounds').children].entries()) button.classList.toggle('selected', CARDS[index].url === preferences.bg);
+  if (settingsOnly) refreshOffice(character);
 }
 function reportRegions() {
   if (settingsOnly) return;
@@ -156,10 +169,19 @@ function renderNotices() {
 }
 function acceptState(packet) {
   if (!packet || !packet.preferences || !packet.notices) return;
+  looks = packet.looks ?? {};
   if (packet.preferences.characterId && packet.preferences.characterId !== preferences.characterId) { appearanceRequest++; flipPending = 0; outfitSteps.length = 0; }
   const next = normalizeAppearance(packet.preferences, preferences);
   if (next.characterId !== preferences.characterId) sprites.focus?.(spriteUrl(next));
   const switched = next.characterId !== preferences.characterId;
+  if (settingsOnly && (switched || next.cardIndex !== preferences.cardIndex || next.petitIndex !== preferences.petitIndex || next.bg !== preferences.bg)) {
+    if (confirmPreset.open) confirmPreset.close();
+    element('preset-status').textContent = '';
+    if (switched) {
+      if (preview.open) preview.close();
+      appearanceStatus(false);
+    }
+  }
   preferences = next; currentNotices = packet.notices;
   if (Number.isInteger(packet.runningCount)) runningCount = packet.runningCount;
   if (!settingsOnly) scheduleTalk(packet.talkMinutes ?? 10);
@@ -251,27 +273,240 @@ window.addEventListener('blur', endPanelDrag);
 element('close-settings').addEventListener('click', () => setPanel(false));
 element('toggle-sign').addEventListener('click', () => setPreferences({ showSign: !preferences.showSign }));
 element('toggle-mobamas').addEventListener('click', () => setPreferences({ showMobamas: !preferences.showMobamas }));
-function renderChoices() {
-element("outfits").replaceChildren(); element("backgrounds").replaceChildren();
-for (const [index, icon] of ICONS.entries()) {
-  const button = document.createElement('button'); button.title = `小人 ${index + 1}`;
-  const image = document.createElement('img'); image.src = IMG + icon; image.alt = button.title; image.loading = 'lazy'; image.fetchPriority = 'low';
-  button.append(image); button.addEventListener('click', () => setPreferences({ cardIndex: index, petitIndex: 0 })); element('outfits').append(button);
-}
-for (const card of CARDS) {
-  const button = document.createElement('button'); button.title = card.label;
-  const image = document.createElement('img'); image.src = card.url; image.alt = card.label; image.loading = 'lazy'; image.fetchPriority = 'low';
-  button.append(image); button.addEventListener('click', () => setPreferences({ bg: card.url })); element('backgrounds').append(button);
-}
-}
 let favoriteStorage;
 try { favoriteStorage = window.localStorage; } catch { /* Storage can be disabled by the runtime. */ }
 const idolPicker = createIdolPicker({
   root: element('idol-picker'), input: element('character-search'), list: element('character-options'),
-  favorite: element('character-favorite'), empty: element('character-empty'),
+  favorite: element('character-favorite'), empty: element('character-empty'), avatar: settingsOnly ? element('character-avatar') : null,
   characters: CHARACTER_LIST, matches: matchesCharacter, selectedId: preferences.characterId,
   storage: favoriteStorage, onSelect: characterId => setPreferences({ characterId }),
 });
+
+const wardrobe = createWardrobe(favoriteStorage);
+const favoriteNote = element('favorite-note'), defaultNote = favoriteNote.textContent;
+const preview = element('card-preview'), confirmPreset = element('confirm-preset');
+const presetSlots = [];
+let inventory, onlyFavorites = false, poseOutfit = null, previewIndex = 0, pendingPreset;
+
+function action(text, onClick) {
+  const button = document.createElement('button');
+  button.textContent = text;
+  button.addEventListener('click', onClick);
+  return button;
+}
+function imageChoice(src, label, caption, onClick) {
+  const button = action('', onClick);
+  button.title = label;
+  button.setAttribute('aria-label', label);
+  const image = document.createElement('img');
+  image.alt = ''; image.loading = 'lazy'; image.fetchPriority = 'low'; image.src = src;
+  const text = document.createElement('span'); text.textContent = caption;
+  button.append(image, text);
+  return button;
+}
+function pressed(button, value) {
+  button.setAttribute('aria-pressed', String(value));
+  button.classList.toggle('selected', value);
+}
+function refreshStorageNote() {
+  const temporary = wardrobe.isTemporary(preferences.characterId);
+  favoriteNote.classList.toggle('temporary', temporary);
+  const message = temporary ? '本地存储不可用，衣装收藏与预设仅本次可用。' : defaultNote;
+  if (favoriteNote.textContent !== message) favoriteNote.textContent = message;
+}
+function selectPart(key, index) {
+  if (preferences[key] !== index) { setPreferences({ [key]: index }); return; }
+  // Reaffirming the displayed look cancels an in-flight switch without resetting the pose.
+  if (appearanceLoading) {
+    appearanceRequest++;
+    appearanceStatus(false);
+    idolPicker.setSelected(preferences.characterId, true);
+  }
+}
+function renderChoices(character) {
+  const outfits = element('outfits'), backgrounds = element('backgrounds');
+  outfits.replaceChildren(); backgrounds.replaceChildren();
+  for (const [index, icon] of ICONS.entries()) {
+    const id = character.outfitIds[index];
+    const choice = imageChoice(IMG + icon, `衣装 ${id}`, id, () => selectPart('cardIndex', index));
+    const tile = document.createElement('div');
+    const favorite = action('☆', () => {
+      if (appearanceLoading) return;
+      inventory = wardrobe.toggle(character.id, id);
+      refreshStorageNote();
+      refreshFavorites(character);
+      if (tile.hidden) element('favorite-filter').focus();
+    });
+    favorite.className = 'outfit-star';
+    tile.append(choice, favorite); outfits.append(tile);
+  }
+  for (const [index, card] of CARDS.entries()) {
+    const choice = imageChoice(card.url, `预览 ${card.label}`, card.label, () => openPreview(index));
+    choice.setAttribute('aria-haspopup', 'dialog');
+    backgrounds.append(choice);
+  }
+  if (!settingsOnly) return;
+  inventory = wardrobe.get(character.id);
+  refreshStorageNote();
+  onlyFavorites = false; poseOutfit = null;
+  element('outfit-panel').scrollTop = element('gallery-panel').scrollTop = element('preset-panel').scrollTop = 0;
+  refreshFavorites(character);
+}
+function refreshFavorites(character) {
+  const { favorites } = inventory;
+  const filter = element('favorite-filter');
+  filter.textContent = `只看收藏 · ${favorites.length}`;
+  pressed(filter, onlyFavorites);
+  element('outfit-heading').textContent = `衣装 · ${onlyFavorites ? favorites.length : ICONS.length}`;
+  element('outfit-empty').hidden = !onlyFavorites || favorites.length > 0;
+  for (const [index, tile] of [...element('outfits').children].entries()) {
+    const id = character.outfitIds[index], saved = favorites.includes(id);
+    tile.hidden = onlyFavorites && !saved;
+    const star = tile.children[1];
+    star.textContent = saved ? '★' : '☆';
+    star.title = `${saved ? '取消收藏' : '收藏'}衣装 ${id}`;
+    star.setAttribute('aria-label', star.title);
+    star.setAttribute('aria-pressed', String(saved));
+  }
+}
+function describeLook(look) {
+  const id = getCharacter(preferences.characterId).outfitIds[look.cardIndex];
+  return `衣装 ${id} · 姿态 ${look.petitIndex + 1} · ${CARDS.find(card => card.url === look.bg).label}`;
+}
+function refreshOffice(character) {
+  const { cardIndex, petitIndex, bg, showSign, showMobamas } = preferences;
+  element('toggle-sign').textContent = `签名 ${showSign ? '开' : '关'}`;
+  element('toggle-mobamas').textContent = `Mobamas ${showMobamas ? '开' : '关'}`;
+  pressed(element('toggle-sign'), showSign); pressed(element('toggle-mobamas'), showMobamas);
+  element('current-summary').textContent = `当前 · ${describeLook(preferences)}`;
+  if (element('current-image').src !== bg) element('current-image').src = bg;
+  element('pose-heading').textContent = `衣装 ${character.outfitIds[cardIndex]} · 姿态 ${petitIndex + 1}`;
+  const poses = element('poses');
+  if (poseOutfit !== cardIndex) {
+    poseOutfit = cardIndex;
+    poses.replaceChildren(...PETITS[cardIndex].map((file, index) =>
+      imageChoice(IMG + file, `姿态 ${index + 1}`, String(index + 1), () => selectPart('petitIndex', index))));
+  }
+  for (const [index, button] of [...poses.children].entries()) pressed(button, index === petitIndex);
+  for (const [index, tile] of [...element('outfits').children].entries()) pressed(tile.children[0], index === cardIndex);
+  for (const [index, button] of [...element('backgrounds').children].entries()) {
+    const current = CARDS[index].url === bg;
+    button.setAttribute('aria-current', String(current));
+    button.classList.toggle('selected', current);
+  }
+  if (preview.open) refreshPreview();
+  refreshPresets();
+}
+
+function refreshPreview() {
+  const card = CARDS[previewIndex];
+  const image = element('preview-image');
+  if (image.src !== card.url) image.src = card.url;
+  image.alt = card.label;
+  element('card-caption').textContent = `${card.label} · ${previewIndex + 1} / ${CARDS.length}`;
+  const apply = element('apply-background');
+  apply.textContent = card.url === preferences.bg ? '当前背景' : '应用为背景';
+  apply.disabled = card.url === preferences.bg || appearanceLoading;
+}
+function openPreview(index) {
+  previewIndex = index;
+  refreshPreview();
+  preview.showModal();
+}
+function browse(step) {
+  previewIndex = (previewIndex + step + CARDS.length) % CARDS.length;
+  refreshPreview();
+}
+
+function refreshPresets() {
+  for (const [slot, row] of presetSlots.entries()) {
+    const preset = inventory.presets[slot];
+    row.summary.textContent = preset ? describeLook(preset) : '尚未保存';
+    row.image.hidden = row.apply.hidden = row.clear.hidden = !preset;
+    row.save.textContent = preset ? '覆盖' : '保存当前';
+    row.save.setAttribute('aria-label', `${preset ? '覆盖' : '保存当前搭配到'}预设 ${slot + 1}`);
+    if (!preset) { row.image.removeAttribute('src'); continue; }
+    if (row.image.src !== preset.bg) row.image.src = preset.bg;
+    const active = preset.bg === preferences.bg && preset.cardIndex === preferences.cardIndex && preset.petitIndex === preferences.petitIndex;
+    row.apply.textContent = active ? '使用中' : '应用';
+    row.apply.disabled = active;
+  }
+}
+function changePreset(slot, clear) {
+  inventory = clear ? wardrobe.clear(preferences.characterId, slot) : wardrobe.save(preferences, slot);
+  refreshStorageNote();
+  refreshPresets();
+  element('preset-status').textContent = `预设 ${slot + 1} 已${clear ? '清空' : '保存'}`;
+  presetSlots[slot].save.focus();
+}
+function editPreset(slot, clear) {
+  if (appearanceLoading) return;
+  if (!inventory.presets[slot]) { changePreset(slot, false); return; }
+  const verb = clear ? '清空' : '覆盖';
+  element('confirm-title').textContent = `${verb}预设 ${slot + 1}？`;
+  element('confirm-detail').textContent = clear ? `将移除「${describeLook(inventory.presets[slot])}」，不影响当前搭配。` : `将用当前搭配「${describeLook(preferences)}」替换原预设。`;
+  element('confirm-action').textContent = `确认${verb}`;
+  pendingPreset = { slot, clear };
+  confirmPreset.showModal();
+}
+function createPresetSlot(slot) {
+  const row = document.createElement('div');
+  row.setAttribute('role', 'group'); row.setAttribute('aria-label', `预设 ${slot + 1}`);
+  const image = document.createElement('img'); image.alt = ''; image.loading = 'lazy';
+  const info = document.createElement('div'), title = document.createElement('strong'), summary = document.createElement('span');
+  title.textContent = `预设 ${slot + 1}`; info.append(title, summary);
+  const controls = document.createElement('div'); controls.className = 'preset-actions';
+  const apply = action('应用', () => setPreferences(inventory.presets[slot]));
+  const save = action('保存当前', () => editPreset(slot, false));
+  const clear = action('清空', () => editPreset(slot, true));
+  controls.append(apply, save, clear); row.append(image, info, controls);
+  element('presets').append(row);
+  presetSlots.push({ image, summary, apply, save, clear });
+}
+
+function initOffice() {
+  const tabs = ['tab-outfits', 'tab-gallery', 'tab-presets'].map(element);
+  function showTab(active) {
+    for (const tab of tabs) {
+      tab.tabIndex = tab === active ? 0 : -1;
+      tab.setAttribute('aria-selected', String(tab === active));
+      element(tab.getAttribute('aria-controls')).hidden = tab !== active;
+    }
+    active.focus();
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => showTab(tab));
+    tab.addEventListener('keydown', event => {
+      if (event.isComposing || event.keyCode === 229) return;
+      const target = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (!Number.isInteger(target)) return;
+      event.preventDefault(); showTab(tabs[(target + tabs.length) % tabs.length]);
+    });
+  });
+  element('favorite-filter').addEventListener('click', () => {
+    onlyFavorites = !onlyFavorites; refreshFavorites(getCharacter(preferences.characterId));
+  });
+  element('show-outfits').addEventListener('click', () => {
+    onlyFavorites = false; refreshFavorites(getCharacter(preferences.characterId)); element('favorite-filter').focus();
+  });
+  element('current-card').addEventListener('click', () => openPreview(CARDS.findIndex(card => card.url === preferences.bg)));
+  element('previous-card').addEventListener('click', () => browse(-1));
+  element('next-card').addEventListener('click', () => browse(1));
+  element('close-preview').addEventListener('click', () => preview.close());
+  element('apply-background').addEventListener('click', () => {
+    preview.close(); setPreferences({ bg: CARDS[previewIndex].url });
+  });
+  preview.addEventListener('keydown', event => {
+    if (event.isComposing || event.keyCode === 229 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault(); browse(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  for (let slot = 0; slot < 3; slot++) createPresetSlot(slot);
+  element('cancel-action').addEventListener('click', () => confirmPreset.close());
+  element('confirm-action').addEventListener('click', () => {
+    if (!confirmPreset.open || appearanceLoading) return;
+    confirmPreset.close(); changePreset(pendingPreset.slot, pendingPreset.clear);
+  });
+}
 pet.addEventListener('error', () => { element('fallback').hidden = false; });
 pet.addEventListener('dragstart', event => event.preventDefault());
 pet.addEventListener('pointerdown', event => {
@@ -302,7 +537,11 @@ function cancelPointer() { clearTimeout(longPressTimer); if (pointer?.dragging) 
 pet.addEventListener('pointercancel', cancelPointer);
 window.addEventListener('blur', cancelPointer);
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !event.isComposing && event.keyCode !== 229) setPanel(false);
+  if (event.key === 'Escape' && !event.isComposing && event.keyCode !== 229) {
+    // Native modal dialogs handle Escape and restore focus to the opener.
+    if (settingsOnly && (preview.open || confirmPreset.open)) return;
+    setPanel(false);
+  }
   if (event.target === pet && (event.key === 'Enter' || event.key === ' ') && !event.isComposing && event.keyCode !== 229) {
     event.preventDefault();
     if (!event.repeat) interact();
@@ -310,8 +549,9 @@ document.addEventListener('keydown', event => {
   // Leave ContextMenu and Shift+F10 to Chromium's native context-menu event.
 });
 if (settingsOnly) {
-  document.title = '偶像 · 选择面板';
+  document.title = '偶像事务所';
   desktop.classList.add('settings-window'); settings.hidden = false; petWrap.hidden = true;
+  initOffice();
 }
 function scheduleTalk(minutes) {
   if (minutes === talkMinutes || ![0, 5, 10, 30].includes(minutes)) return;

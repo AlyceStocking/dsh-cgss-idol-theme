@@ -1,0 +1,40 @@
+{
+  "endpoint": "https://wiki.biligame.com/imascg/api.php",
+  "checkedAt": "2026-12-26T03:36:34.632Z",
+  "source": "BWiki 角色页原修订的卡牌头像N。iconNumbers 按卡图 N=1 起依次记录实际 icon 文件编号，不改变 Petit-N 或 cardserifulistN。响子卡牌头像10直接引用 CharIcon-Kyoko+.png，补录该文件的 imageinfo。",
+  "references": {
+    "模板:CGSS卡牌": "https://wiki.biligame.com/imascg/index.php?oldid=196834",
+    "模板:CGSS头像": "https://wiki.biligame.com/imascg/index.php?oldid=177514",
+    "模板:PetitUsage": "https://wiki.biligame.com/imascg/index.php?oldid=54196",
+    "MediaWiki:PetitIdolDanceSerifu.js": "https://wiki.biligame.com/imascg/index.php?oldid=178875"
+  },
+  "characters": {
+    "岛村卯月": { "revision": 220925, "iconNumbers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] },
+    "五十岚响子": {
+      "revision": 220910,
+      "extraIcons": {
+        "10": {
+          "title": "CharIcon-Kyoko+.png",
+          "kind": "icon",
+          "info": {
+            "timestamp": "2023-10-15T06:22:58Z",
+            "size": 16478,
+            "width": 124,
+            "height": 124,
+            "url": "https://patchwiki.biligame.com/images/imascg/3/36/s87kd8aay9fpogbqb87f5gtbaaer270.png",
+            "descriptionurl": "https://wiki.biligame.com/imascg/%E6%96%87%E4%BB%B6:CharIcon-Kyoko%2B.png",
+            "descriptionshorturl": "https://wiki.biligame.com/imascg/index.php?curid=918",
+            "sha1": "f1a7cff16bd38395df3b5577e98f25c01134d9dc",
+            "mime": "image/png"
+          }
+        }
+      }
+    },
+    "黑埼千岁": { "revision": 220940, "iconNumbers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+    "白雪千夜": { "revision": 198633, "iconNumbers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+    "涩谷凛": { "revision": 220911, "iconNumbers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] },
+    "久川飒": { "revision": 220932, "iconNumbers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+    "本田未央": { "revision": 220919, "iconNumbers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] },
+    "久川凪": { "revision": 220882, "iconNumbers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] }
+  }
+}

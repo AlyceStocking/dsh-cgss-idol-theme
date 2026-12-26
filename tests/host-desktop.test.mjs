@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { getEventListeners } from 'node:events';
 import { test as nodeTest } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 import { apply, installDesktop } from '../lib/index.js';
@@ -6,12 +7,13 @@ import { DesktopState } from '../lib/desktop-state.js';
 import { CARDS } from '../lib/assets.js';
 import { sceneText, clickLines, getCharacter } from '../lib/characters.js';
 import { validateHostMessage } from '../desktop/logic.js';
+import { loadTheme } from './helpers/theme-harness.mjs';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 
 // Exercise both the legacy roots() registry and the installed list()/origin
 // contract. Event payloads and onChanged(session, key, value, asOfSeq) are shared.
-function createHost({ roots = [], children = [], profile = 'desktop', initial = new Map(), api = 'current' } = {}) {
+function createHost({ roots = [], children = [], profile = 'desktop', initial = new Map(), api = 'current', helper = true } = {}) {
   for (const child of children) child.session.header.origin = 'subagent';
   const events = new Map(), projectionListeners = new Set(), routes = new Map(), effects = [];
   const values = new Map(initial), warnings = [], sent = [];
@@ -67,6 +69,7 @@ function createHost({ roots = [], children = [], profile = 'desktop', initial = 
   };
   const state = new DesktopState({ now: () => 100_000, random: () => 0 });
   const bridge = installDesktop(ctx, { state, startHelper(options) {
+    if (!helper) return null;
     callbacks = options;
     return { send: value => sent.push(clone(value)), close: () => { closeCount++; } };
   } });
@@ -80,7 +83,7 @@ function createHost({ roots = [], children = [], profile = 'desktop', initial = 
     message(value) { callbacks.onMessage(value); },
     exit() { callbacks.onExit(); },
     error(error) { callbacks.onError(error); },
-    rpc(endpoint, payload = {}) { return routes.get('/yukimi')(endpoint, payload); },
+    rpc(endpoint, payload = {}, signal) { return routes.get('/yukimi')(endpoint, payload, signal); },
     flush: () => delay(45),
     dispose() { bridge.dispose(); for (const dispose of effects.splice(0).reverse()) dispose(); },
     get closeCount() { return closeCount; },
@@ -494,4 +497,257 @@ nodeTest('unknown Agent registry fails clearly before attaching observers or sta
   };
   assert.throws(() => installDesktop(ctx, { startHelper() { touched = true; } }), /Unsupported agents registry: expected roots\(\) or list\(\)/);
   assert.equal(touched, false);
+});
+
+// Use both real plugin halves. Only the DSH unary transport and helper process
+// are in-memory here; the handler receives the same request AbortSignal.
+function connectedTheme(host, workspace, browserWindow) {
+  const calls = [], listeners = new Set();
+  const theme = loadTheme({ workspace, browserWindow, connection: { generation: {
+    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+  } }, rpc: {
+    call(channel, endpoint, payload, signal) {
+      assert.equal(channel, '/yukimi');
+      calls.push({ endpoint, payload: clone(payload), signal });
+      return host.rpc(endpoint, payload, signal);
+    },
+  } });
+  return { theme, calls, listeners };
+}
+
+nodeTest('one idle minute: one baseline, three long reads, no per-second activity or leaked observers', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  const h = createHost();
+  h.message({ type: 'ready' });
+  const { theme, calls, listeners } = connectedTheme(h);
+  t.after(() => { theme.dispose(); h.dispose(); });
+  assert.deepEqual((await h.rpc('state')).value, h.state.clientSnapshot(), 'unchanged legacy reply');
+  await theme.tick();
+  assert.equal(theme.render().children[1], null);
+  assert.equal(theme.intervals.size, 0);
+  assert.deepEqual([...theme.timeouts].map(timer => timer.delay), [30_000]);
+  assert.equal(calls.length, 2);
+  for (let second = 1; second <= 60; second++) {
+    t.mock.timers.tick(1000);
+    await theme.tick();
+    assert.equal(calls.length, 2 + Math.floor(second / 25));
+  }
+  assert.deepEqual(calls.map(c => c.endpoint), ['state', 'state', 'state', 'state']);
+  assert.deepEqual(calls.slice(1).map(c => getEventListeners(c.signal, 'abort').length), [0, 0, 1]);
+  theme.dispose();
+  assert.equal(calls.at(-1).signal.aborted, true);
+  assert.equal(getEventListeners(calls.at(-1).signal, 'abort').length, 0);
+  assert.equal(listeners.size, 0);
+  assert.equal(theme.timeouts.size, 0);
+  t.mock.timers.tick(60_000);
+  await theme.tick();
+  assert.equal(calls.length, 4);
+});
+
+nodeTest('only effective browser state changes wake reads; writes, navigation and reconnect do not wait for a timer', async t => {
+  const root = agent('root'), h = createHost({ roots: [root] }), opened = [];
+  const { theme, calls, listeners } = connectedTheme(h, { openSession: id => opened.push(id) });
+  t.after(() => { theme.dispose(); h.dispose(); });
+  await theme.tick();
+  h.message({ type: 'ready' });
+  await theme.tick();
+  assert.equal(theme.render().children[1], null);
+  const idleCount = calls.length;
+  h.message({ type: 'ready' });
+  h.message({ type: 'preferences', preferences: { showSign: true } });
+  h.message({ type: 'open-session', sessionId: 'not-live' });
+  h.project(root.session, 'title', 'PRIVATE');
+  h.emit('session/event', root.session, { type: 'turn/end', data: { turn: 1, reason: { kind: 'completed' } } });
+  await theme.tick();
+  assert.equal(calls.length, idleCount);
+  h.message({ type: 'preferences', preferences: { showSign: false } });
+  await theme.tick();
+  assert.equal(theme.preferences.getSnapshot().showSign, false);
+  assert.equal(calls.filter(c => c.endpoint === 'preferences').length, 0);
+  const read = calls.at(-1);
+  theme.update({ showSign: true });
+  theme.update({ cardIndex: 3 });
+  await theme.tick();
+  assert.equal(read.signal.aborted, true);
+  assert.deepEqual(calls.filter(c => c.endpoint === 'preferences').map(c => c.payload), [{ showSign: true, cardIndex: 3, expectedCharacterId: 'yukimi' }]);
+  assert.equal(h.state.preferences.cardIndex, 3);
+  assert.equal(theme.preferences.getSnapshot().showSign, true);
+  h.message({ type: 'open-session', sessionId: root.id });
+  await theme.tick();
+  assert.deepEqual(opened, [root.id]);
+  assert.equal(h.state.navigation, null);
+  const pending = calls.at(-1);
+  for (const fn of listeners) fn();
+  await theme.tick();
+  assert.equal(pending.signal.aborted, true);
+  assert.deepEqual(calls.at(-2).payload, { watch: 1 }, 'fresh baseline after reconnect');
+  assert.deepEqual(opened, [root.id]);
+  h.exit();
+  await theme.tick();
+  assert.ok(theme.render().children[1]);
+  assert.deepEqual([...theme.timeouts].map(timer => timer.delay), [15_000], 'no long read after helper exit');
+});
+
+nodeTest('a missing helper uses slow recovery but still accepts immediate preference changes', async t => {
+  const h = createHost({ helper: false });
+  const { theme, calls } = connectedTheme(h);
+  t.after(() => { theme.dispose(); h.dispose(); });
+  await theme.tick();
+  assert.equal(calls.length, 1);
+  assert.ok(theme.render().children[1]);
+  assert.deepEqual([...theme.timeouts].map(timer => timer.delay), [15_000]);
+  theme.update({ showSign: false });
+  await theme.tick();
+  assert.equal(h.state.preferences.showSign, false);
+  assert.equal(calls.length, 3);
+  assert.deepEqual([...theme.timeouts].map(timer => timer.delay), [15_000]);
+});
+
+nodeTest('outstanding tab reads are bounded and all released on Host disposal', async () => {
+  const h = createHost();
+  const { instance, revision } = (await h.rpc('state', { watch: 1 })).value;
+  const cursor = { watch: 1, instance, revision };
+  const signals = Array.from({ length: 3 }, () => new AbortController().signal);
+  const reads = signals.map(signal => h.rpc('state', cursor, signal));
+  const overflow = (await h.rpc('state', cursor)).value;
+  assert.equal(overflow.active, false);
+  assert.equal(overflow.revision, undefined, 'excess tabs get a normal reply without a long-read cursor');
+  h.dispose();
+  for (const result of await Promise.all(reads)) assert.equal(result.error.code, 'yukimi/disposed');
+  for (const signal of signals) assert.equal(getEventListeners(signal, 'abort').length, 0);
+});
+
+nodeTest('all waiting tabs observe changes across read gaps, without sharing stale acknowledgements after reload', async t => {
+  const root = agent('session'), h = createHost({ roots: [root] });
+  const replacement = createHost({ roots: [root] });
+  t.after(() => { h.dispose(); replacement.dispose(); });
+  const { instance, revision } = (await h.rpc('state', { watch: 1 })).value;
+  const cursor = { watch: 1, instance, revision };
+  const first = h.rpc('state', cursor), second = h.rpc('state', cursor);
+  await h.rpc('preferences', { showSign: false });
+  assert.equal((await first).value.preferences.showSign, false);
+  assert.equal((await second).value.preferences.showSign, false);
+  h.message({ type: 'open-session', sessionId: root.id });
+  const changed = (await h.rpc('state', cursor)).value;
+  assert.equal(changed.navigation.sessionId, root.id);
+  assert.ok(changed.revision > revision);
+  replacement.message({ type: 'open-session', sessionId: root.id });
+  const reloaded = (await replacement.rpc('state', cursor)).value;
+  assert.notEqual(reloaded.instance, instance);
+  assert.equal(reloaded.navigation.requestId, changed.navigation.requestId);
+  assert.equal((await replacement.rpc('ack-navigation', { requestId: changed.navigation.requestId, instance })).value, false);
+  assert.deepEqual(replacement.state.navigation, reloaded.navigation);
+});
+
+function savedBrowser(id) {
+  const values = new Map();
+  const browserWindow = { localStorage: { getItem: name => values.get(name) ?? null, setItem: (name, value) => values.set(name, value) } };
+  const page = loadTheme({ browserWindow });
+  page.update({ characterId: id, cardIndex: 3, petitIndex: 2, bg: getCharacter(id).CARDS[4].url, showSign: false });
+  page.dispose();
+  return browserWindow;
+}
+
+nodeTest('an uninitialized bridge cannot erase a browser save; an explicitly saved default still wins', async t => {
+  for (const saved of [true, false]) {
+    const h = createHost(), cache = savedBrowser('momoka');
+    const { theme, calls } = connectedTheme(h, undefined, cache);
+    t.after(() => { theme.dispose(); h.dispose(); });
+    await theme.tick();
+    assert.equal(theme.preferences.getSnapshot().characterId, 'momoka');
+    assert.equal(calls.some(c => c.endpoint !== 'state'), false);
+    h.message({ type: 'preferences', initial: true, hasSavedAppearance: saved, preferences: h.state.preferences });
+    h.message({ type: 'ready' });
+    await theme.tick();
+    const expected = saved ? 'yukimi' : 'momoka';
+    assert.equal(theme.preferences.getSnapshot().characterId, expected);
+    assert.equal(h.state.preferences.characterId, expected);
+    assert.equal(calls.filter(c => c.endpoint === 'restore').length, saved ? 0 : 1);
+    if (!saved) {
+      assert.equal(h.sent.at(-1).preferences.cardIndex, 3);
+      assert.equal(h.sent.at(-1).preferences.petitIndex, 2);
+      assert.equal(h.sent.at(-1).preferences.bg, getCharacter('momoka').CARDS[4].url);
+    }
+    const after = loadTheme({ browserWindow: cache });
+    assert.equal(after.preferences.getSnapshot().characterId, expected);
+    after.update({ characterId: 'momoka' });
+    assert.equal(after.preferences.getSnapshot().cardIndex, 3);
+    after.dispose();
+  }
+});
+
+nodeTest('a deliberate browser switch during startup survives the late desktop first packet, including legacy helpers', async t => {
+  const h = createHost();
+  const { theme } = connectedTheme(h);
+  t.after(() => { theme.dispose(); h.dispose(); });
+  await theme.tick();
+  theme.update({ characterId: 'momoka', cardIndex: 3, petitIndex: 2 });
+  await theme.tick();
+  h.message({ type: 'preferences', preferences: { characterId: 'arisu' } });
+  h.message({ type: 'ready' });
+  await h.flush(); await theme.tick();
+  assert.equal(theme.preferences.getSnapshot().characterId, 'momoka');
+  assert.equal(h.sent.at(-1).preferences.characterId, 'momoka');
+  assert.equal(h.sent.at(-1).preferences.petitIndex, 2);
+});
+
+nodeTest('an early visibility change or pose is not an explicit choice of default Yukimi over a desktop save', async t => {
+  const h = createHost();
+  const { theme } = connectedTheme(h);
+  t.after(() => { theme.dispose(); h.dispose(); });
+  theme.update({ showSign: false });
+  await theme.tick();
+  theme.update({ petitIndex: 1 });
+  await theme.tick();
+  h.message({ type: 'preferences', initial: true, hasSavedAppearance: true, preferences: { characterId: 'momoka', cardIndex: 3, petitIndex: 2 } });
+  h.message({ type: 'ready' });
+  await h.flush(); await theme.tick();
+  for (const current of [h.state.preferences, h.sent.at(-1).preferences, theme.preferences.getSnapshot()]) {
+    assert.equal(current.characterId, 'momoka');
+    assert.equal(current.petitIndex, 2);
+    assert.equal(current.showSign, false);
+  }
+});
+
+nodeTest('an unacknowledged edit survives reload only if the helper-less Host has not advanced', async t => {
+  for (const changed of [true, false]) {
+    const h = createHost({ helper: false });
+    await h.rpc('preferences', { characterId: 'yukimi' });
+    const browser = savedBrowser('yukimi');
+    const old = connectedTheme({ rpc: (endpoint, ...args) => endpoint === 'preferences' ? { ok: false } : h.rpc(endpoint, ...args) }, undefined, browser);
+    await old.theme.tick();
+    old.theme.update({ characterId: 'momoka', cardIndex: 3, petitIndex: 2 });
+    await old.theme.tick(); old.theme.dispose();
+    if (changed) await h.rpc('preferences', { characterId: 'tomoe' });
+    const page = connectedTheme(h, undefined, browser);
+    t.after(() => { page.theme.dispose(); h.dispose(); });
+    await page.theme.tick();
+    assert.equal(page.theme.preferences.getSnapshot().characterId, changed ? 'tomoe' : 'momoka');
+    assert.equal(h.state.preferences.characterId, changed ? 'tomoe' : 'momoka');
+    assert.equal(page.calls.filter(c => c.endpoint === 'restore').length, changed ? 0 : 1);
+  }
+});
+
+nodeTest('only one tab may seed an empty Host; stale restore and pose writes are rejected without disturbing another idol', async t => {
+  const h = createHost({ helper: false });
+  const first = connectedTheme(h, undefined, savedBrowser('momoka'));
+  const second = connectedTheme(h, undefined, savedBrowser('arisu'));
+  t.after(() => { first.theme.dispose(); second.theme.dispose(); h.dispose(); });
+  await Promise.all([first.theme.tick(), second.theme.tick()]);
+  assert.equal(h.state.preferences.characterId, 'momoka');
+  for (const page of [first, second]) assert.equal(page.theme.preferences.getSnapshot().characterId, 'momoka');
+  const payload = first.calls.find(c => c.endpoint === 'restore').payload;
+  assert.deepEqual(Object.keys(payload.preferences).sort(), ['bg', 'cardIndex', 'characterId', 'petitIndex', 'showMobamas', 'showSign']);
+  first.theme.update({ characterId: 'tomoe' });
+  await first.theme.tick();
+  second.theme.update({ petitIndex: 1 });
+  await second.theme.tick();
+  assert.equal(h.state.preferences.characterId, 'tomoe');
+  assert.equal(h.state.preferences.petitIndex, 0);
+  assert.equal(second.theme.preferences.getSnapshot().characterId, 'tomoe');
+  assert.equal((await h.rpc('restore', payload)).value, false);
+  const restart = createHost({ helper: false });
+  t.after(restart.dispose);
+  assert.equal((await restart.rpc('restore', payload)).value, false);
+  assert.equal(restart.state.preferences.characterId, 'yukimi');
 });

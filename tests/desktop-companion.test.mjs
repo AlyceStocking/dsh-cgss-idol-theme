@@ -6,6 +6,9 @@ import { profiles } from '../desktop/profiles.js';
 import source from '../research/roster/index.json' with { type: 'json' };
 
 test('personal fields match roster, all six room actions resolve for every playable idol', () => {
+  const characters = Object.values(CHARACTERS);
+  assert.equal(source.roster.length, 190);
+  assert.deepEqual(new Set(characters.map(c => c.name)), new Set(source.roster.map(c => c.page)));
   assert.equal(Object.keys(profiles).length, source.roster.length);
   for (const { page, group } of source.roster) {
     const p = profiles[page];
@@ -19,10 +22,17 @@ test('personal fields match roster, all six room actions resolve for every playa
       assert.doesNotMatch(value, /[{}<>|]|''/);
     }
   }
-  assert.equal(Object.keys(rooms).length, 6);
-  for (const [id, {name}] of Object.entries(CHARACTERS)) {
-    assert.equal(profileLines(name).length, 4);
-    for (const key of Object.keys(rooms)) assert.ok(sceneText(id, key)?.trim(), `${name}: ${key}`);
+  assert.deepEqual(Object.keys(rooms), ['bed', 'aroma', 'doll', 'dresser', 'treadmill', 'stand']);
+  for (const { name } of characters) assert.equal(profileLines(name).length, 4);
+  for (const key of Object.keys(rooms)) {
+    const texts = characters.map(({ id, name }) => {
+      const text = sceneText(id, key);
+      assert.ok(text?.trim(), `${name}: ${key}`);
+      assert.doesNotMatch(text, /\((家具名|营业名)\)|[{}<>]/, `${name}: ${key}`);
+      return text;
+    });
+    assert.equal(texts.length, 190);
+    assert.equal(new Set(texts).size, key === 'doll' ? 189 : 190, key);
   }
 });
 
