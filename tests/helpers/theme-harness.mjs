@@ -21,21 +21,35 @@ export function loadTheme(options = {}) {
       head: { appendChild: tag => styles.add(tag) },
     },
   });
+  const timerKey = options.timerKey ?? 'std:timer';
   const services = {
     theme: { overrideTokens: (_, value) => { tokens = value; return () => { tokens = undefined; }; } },
     slots,
     connection: rpc ? { rpc, ...options.connection } : undefined,
     uiWorkspace: workspace,
   };
+  const pending = new Map();
+  if (!options.lateTimer) services[timerKey] = {};
   plugin.apply({
+    inject([key], mount) {
+      if (services[key]) mount(this);
+      else pending.set(key, () => mount(this));
+    },
     get: key => services[key],
     effect: fn => { const dispose = fn(); if (typeof dispose === 'function') disposers.push(dispose); },
     interval: fn => { intervals.add(fn); return () => intervals.delete(fn); },
     timeout: (fn, delay) => { const timer = { fn, delay }; timeouts.add(timer); return () => timeouts.delete(timer); },
   });
+  if (options.lateTimer) {
+    if (registrations.length || styles.size) throw new Error('Theme mounted without a timer provider');
+    services[timerKey] = {};
+    pending.get(timerKey)?.();
+    // A second provider must not cause duplicate effects or overlays.
+    pending.get(timerKey === 'timer' ? 'std:timer' : 'timer')?.();
+  }
   const input = registrations[0].spec.inject();
   return {
-    tokens, styles, registrations, mediaListeners, intervals, timeouts, services,
+    tokens, styles, registrations, mediaListeners, intervals, timeouts, services, inject: plugin.inject,
     preferences: input.hooks.preferences,
     update: input.update,
     render: () => registrations[0].component({ usePreferences: selector => selector(input.hooks.preferences.getSnapshot()), update: input.update }),

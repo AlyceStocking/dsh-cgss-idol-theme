@@ -23,7 +23,8 @@ app.whenReady().then(async () => {
   `);
   const source = readFileSync(path.join(__dirname, '../../lib/client.js'), 'utf8');
   await run(source + '\n;void 0;');
-  await run(`plugin.apply({get:key=>key==='slots'?{inject(){}}:undefined,effect:fn=>{const dispose=fn();if(typeof dispose==='function')disposers.push(dispose);}});void 0;`);
+  await run(`plugin.apply({inject([key], mount) { if (key === 'std:timer') mount(this); },
+    get:key=>key==='slots'?{inject(){}}:undefined,effect:fn=>{const dispose=fn();if(typeof dispose==='function')disposers.push(dispose);}});void 0;`);
   // Remove just the fix first: the full theme must reproduce the original clipping.
   const fixedRule = await run(`(()=>{const sheet=document.querySelector('style[data-plugin]').sheet;const i=Array.from(sheet.cssRules).findIndex(r=>r.selectorText?.includes('.md-table-wide'));const text=sheet.cssRules[i].cssText;sheet.deleteRule(i);return text;})()`);
   const broken = await run('measure()');

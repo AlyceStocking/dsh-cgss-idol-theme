@@ -44,6 +44,7 @@ app.whenReady().then(async () => {
   await run(readFileSync(process.env.CGSS_THEME_CLIENT || path.join(__dirname, '../../lib/client.js'), 'utf8') + '\n;void 0;');
   await run(`
     plugin.apply({
+      inject([key], mount) { if (key === 'std:timer') mount(this); },
       get: key => key === 'slots' ? {inject(){}} : key === 'theme' ? {
         overrideTokens(_, tokens) {
           window.setMode = mode => {

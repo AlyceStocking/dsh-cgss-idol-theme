@@ -19,10 +19,13 @@ app.whenReady().then(async () => {
   await run(readFileSync(process.env.CGSS_THEME_CLIENT || path.join(__dirname, '../../lib/client.js'), 'utf8') + '\n;void 0;');
   await run(`
     plugin.apply({ get: key => key === 'slots' ? {inject(){}} : undefined,
+      inject([key], mount) { if (key === 'std:timer') mount(this); },
       effect: fn => { const dispose = fn(); if (typeof dispose === 'function') disposers.push(dispose); } });
     const style = document.createElement('style');
     style.textContent = 'body { margin:0; background:#204060; --yukimi-history-surface:rgba(240,244,252,.78); --yukimi-history-stroke:rgba(255,255,255,.55); --dsw-alias-label-primary:#16203a; --yukimi-composer-surface:#fff; } #scroll { height:500px; overflow:auto; } #flow { height:1200px; background:#e04040; } [data-composer-seat] { position:sticky; bottom:0; padding-top:24px; } #composer { height:100px; margin:0 40px; } section { display:inline-block; padding:20px; margin:10px; }';
     document.head.append(style);
+    // The 0.4 Chat view puts both marks directly on the shared scrollport.
+    Object.assign(document.getElementById('scroll').dataset, { conversationOverscroll: 'none', conversationScrollAnchor: 'none' });
     document.getElementById('scroll').scrollTop = 400;
     void 0;
   `);
@@ -60,6 +63,10 @@ app.whenReady().then(async () => {
   await run(`
     document.body.insertAdjacentHTML('beforeend', '<aside data-sidebar-right-panel="push" style="background-image:linear-gradient(90deg,white,black)"><div data-dockkit-pane><button data-sidebar-right-tab>file</button><div data-document-preview="source"><span data-textpreview-path>file.js</span><button data-textpreview-tool="wrap" aria-pressed="true">Wrap</button><pre style="overflow:auto;height:30px"><code style="color:rgb(80, 130, 180);display:block;height:200px">const x = 1</code></pre></div></div><div data-dockkit-float></div></aside><div data-rightbar-col><div data-textpreview-state="text">Plain</div></div><div id="outside" data-document-preview></div>');
     window.bg = selector => getComputedStyle(document.querySelector(selector)).backgroundColor;
+    document.querySelector('[data-rightbar-col]').insertAdjacentHTML('beforeend',
+      '<div id="preview" data-textpreview-state="text" data-document-preview="@deepseek-ai/dsh-client-ui-sidebar-documentpreview/code">' +
+      '<div data-textpreview-body><div data-slot-factory="code.viewer"><div data-code-viewer><button>Find</button>' +
+      '<div class="cm-scroller" style="height:30px;overflow:auto"><div class="cm-content" style="height:200px;color:rgb(80,130,180)">let x</div></div></div></div></div></div>');
     void 0;
   `);
   for (const [mode, surface, width] of [['light', 'rgb(248, 245, 255)', 540], ['dark', 'rgb(24, 17, 26)', 240]]) {
@@ -68,6 +75,7 @@ app.whenReady().then(async () => {
       document.body.style.setProperty('--dsw-alias-bg-layer-1', '${surface}');
       document.querySelector('aside').style.width = '${width}px';
       document.querySelector('aside pre').scrollTop = 60;
+      document.querySelector('.cm-scroller').scrollTop = 70;
     `);
     for (const selector of ['[data-dockkit-pane]', '[data-dockkit-float]', 'aside [data-document-preview]', '[data-textpreview-state]']) {
       await check(`bg('${selector}')`, surface, mode + ' opaque right surface: ' + selector);
@@ -75,10 +83,12 @@ app.whenReady().then(async () => {
     await check(`bg('#outside')`, 'rgba(0, 0, 0, 0)', mode + ' unrelated preview unchanged');
     await check(`getComputedStyle(document.querySelector('aside code')).color`, 'rgb(80, 130, 180)', mode + ' syntax color preserved');
     await check(`document.querySelector('aside pre').scrollTop`, 60, mode + ' preview still scrolls');
+    await check(`[bg('#preview'), getComputedStyle(document.querySelector('.cm-content')).color, document.querySelector('.cm-scroller').scrollTop]`, [surface, 'rgb(80, 130, 180)', 70], mode + ' 0.4 CodeMirror frame is opaque without restyling source or blocking scroll');
   }
   await run(`disposers.reverse().forEach(fn => fn());`);
   await check(`bg('[data-dockkit-pane]')`, 'rgba(0, 0, 0, 0)', 'unload removes right surface');
   await check(`document.querySelectorAll('[data-yukimi-history-fade]').length`, 0, 'unloading cleans up masks');
+  await check(`document.getElementById('scroll').matches('[data-conversation-overscroll="none"][data-conversation-scroll-anchor="none"]')`, true, 'unloading keeps both host scrollport marks');
   console.log('PASS: ' + checks + ' Chromium reading-surface checks');
   win.destroy(); app.exit(0);
 }).catch(error => { console.error(error); win?.destroy(); app.exit(1); });

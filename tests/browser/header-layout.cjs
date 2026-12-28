@@ -45,7 +45,8 @@ app.whenReady().then(async () => {
   const run = code => win.webContents.executeJavaScript(code);
   await run("document.head.innerHTML = '<style>' + " + JSON.stringify(hostCss) + " + '</style>'; document.body.innerHTML = '<main id=fixture></main>'; window.disposers=[]; window.__ModuleLoader__={load:entry=>window.plugin=entry.factory(()=>({}))}; void 0;");
   await run(readFileSync(process.env.CGSS_THEME_CLIENT || path.join(__dirname, '../../lib/client.js'), 'utf8') + '\n;void 0;');
-  await run(`plugin.apply({get:key=>key==='slots'?{inject(){}}:key==='theme'?{overrideTokens(_,tokens){window.setMode=mode=>{document.body.toggleAttribute('data-ds-dark-theme',mode==='dark'); for(const [key,value] of Object.entries(tokens)) document.body.style.setProperty(key,value[mode]);};}}:undefined,effect:fn=>{const dispose=fn();if(typeof dispose==='function')disposers.push(dispose);}}); void 0;`);
+  await run(`plugin.apply({inject([key], mount) { if (key === 'std:timer') mount(this); },
+    get:key=>key==='slots'?{inject(){}}:key==='theme'?{overrideTokens(_,tokens){window.setMode=mode=>{document.body.toggleAttribute('data-ds-dark-theme',mode==='dark'); for(const [key,value] of Object.entries(tokens)) document.body.style.setProperty(key,value[mode]);};}}:undefined,effect:fn=>{const dispose=fn();if(typeof dispose==='function')disposers.push(dispose);}}); void 0;`);
   let checks = 0;
   const failures = [], measurements = [];
   for (const width of [360,389,500,900]) {

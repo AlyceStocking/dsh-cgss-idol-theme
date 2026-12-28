@@ -117,6 +117,20 @@ test('composer focus restores the idol glow without tinting the idle card', t =>
   assert.doesNotMatch(css, /\[data-composer-card\] \{[^}]*--yukimi-accent-rgb/);
 });
 
+for (const timerKey of ['timer', 'std:timer']) {
+  test(`client activates once with ${timerKey} available at startup or registered later`, () => {
+    for (const lateTimer of [false, true]) {
+      const theme = loadTheme({ timerKey, lateTimer });
+      assert.deepEqual([...theme.inject], ['theme', 'slots', 'connection'], 'no timer key can block the outer plugin');
+      assert.deepEqual(theme.registrations.map(({ spec }) => spec.id), ['yukimi-decorations']);
+      assert.equal(theme.styles.size, 1);
+      theme.dispose();
+      assert.equal(theme.styles.size, 0);
+      assert.equal(theme.mediaListeners.size, 0);
+    }
+  });
+}
+
 test('disposing plugin removes its styles and token overrides', () => {
   const theme = loadTheme();
   assert.equal(theme.styles.size, 1);

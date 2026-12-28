@@ -8,6 +8,7 @@ This is the original `dsh-yukimi-theme` repository with `dsh-idol-theme` integra
 
 ## Features and coverage
 
+- **1.6.0 · Idol office and DSH 0.4:** Supports the `std:timer` service in DSH `0.4.0-rc.1`, fixing a missing Web theme even when the companion was running. Long-press the pet or right-click the Windows companion and choose 偶像事务所 to manage personalized looks for 190 idols. The page hides its own pet while the companion is active.
 - **Conversation motion and toolbar fix (1.5.1):** The selection indicator slides between Chat and Trajectory, and the composer glows in the idol’s color when focused. Hover over your message or an assistant reply to reveal the timestamp and actions with a downward fade. The left corners of the assistant toolbar are no longer clipped. Actions stay visible on touch devices and appear on keyboard focus. Animations respect reduced motion preferences.
 - **Companion integration and readability (1.5.0):** Plugins on the same Host can sync appearance, request interactions or outfit changes, and receive character changes and displayed dialogue. The Web theme unifies chat headers, improves timestamp and reading contrast in both modes, and keeps artwork clear of right-hand previews and toolbars.
 - **Idol palettes and companion interactions (1.4.0):** Adds per-idol light and dark palettes for Web and the companion, improves home and chat readability, preserves autograph colors, and adds companion profiles, room interactions and controls.
@@ -19,10 +20,10 @@ This is the original `dsh-yukimi-theme` repository with `dsh-idol-theme` integra
 
 - **Idol search and favorites (1.3.2):** Both Web and Windows settings use one searchable dropdown. Filter by name or romanization, and use the five-point star beside it to favorite the current idol. Favorites have an orange filled star, are marked in the dropdown, and appear first while preserving catalog order within each group. Arrow keys, Enter and Escape are supported. Favorites persist in local storage for each surface; Web and desktop favorites are not shared.
 
-- **Idol office (unreleased source):** Long-press the pet to search by name or romanization with portrait thumbnails. Under 衣装与姿态, star individual outfits and filter with 只看收藏. The star beside the search field still favorites the idol. In 卡面画廊, open a full-size preview, browse with ←/→ and apply to change the background, or press Esc to cancel. 搭配预设 provides three slots per idol. Overwriting and clearing require confirmation.
-- **190/190 selectable idols (unreleased source).** Web and Windows now include Takumi Mukai and Tomoe Murakami. The published npm 1.5.1 still has 188 selectable idols. All eight previously excluded outfits are back, with 100 earlier icon associations corrected and existing indices preserved. See the [roster report](research/roster/README.md) and [coverage exceptions](research/roster/coverage.json).
+- **Idol office:** Search by name or romanization with portrait thumbnails. Under 衣装与姿态, star individual outfits and filter with 只看收藏. The star beside the search field still favorites the idol. In 卡面画廊, open a full-size preview, browse with ←/→ and apply to change the background, or press Esc to cancel. 搭配预设 provides three slots per idol. Overwriting and clearing require confirmation.
+- **190/190 selectable idols.** Web and Windows now include Takumi Mukai and Tomoe Murakami. All eight previously excluded outfits are back, with 100 earlier icon associations corrected and existing indices preserved. See the [roster report](research/roster/README.md) and [coverage exceptions](research/roster/coverage.json).
 - **Asset catalog:** 1,883 selectable outfits, 7,532 petit poses and 3,752 CGSS background URLs. Character colors, signatures, Mobamas cards, stickers and transition animations are used where available; not every idol has a sticker or animation.
-- **Web backgrounds and performance (unreleased source):** A new card replaces the last good one only after decoding. If the first load fails, the theme color remains visible. Reconnecting retries a failed selection. You can also click the same background again in the Web panel, or switch away and back using the standalone companion. Search no longer expands every idol and line up front, and idle pages no longer check companion state every second. [Implementation and measurements](docs/phase2-performance.md)
+- **Web backgrounds and performance:** A new card replaces the last good one only after decoding. If the first load fails, the theme color remains visible. Reconnecting retries a failed selection. You can also reopen and apply the same card in the Web gallery, or switch away and back using the standalone companion. Search no longer expands every idol and line up front, and idle pages no longer check companion state every second. [Implementation and measurements](docs/phase2-performance.md)
 - **Character styling:** impression-color accents and glows, light/dark adaptation, translucent frosted reading surfaces, fading history edges and a separate composer surface.
 - **Pet interaction:** drag, single-click to flip and show text, double-click to change outfits, or long-press for settings. Enter/Space interact, the menu key opens settings, and Escape closes them. Resize the Web office from its bottom-right corner or use the expand/restore button. The separate desktop settings window remembers its position and size.
 - **Decorations:** signature watermarks and optional Mobamas card rotation (off by default), without reserving an extra sidebar. Below 1100px width or 640px height, cards/signatures hide and the pet shrinks. Immersive modes have separate visibility rules.
@@ -45,7 +46,7 @@ The separate companion starts only in the **desktop profile on Windows**; an ord
 - Supports multi-monitor dragging, screen bounds and click-through transparent regions. Pet and settings-window positions are saved separately.
 - Warms only the current and next outfit for the current idol (up to eight poses), with bounded decoding concurrency/cache size. Outfit changes wait for decoding; failure preserves the current image. The settings window does not batch-preload outfits.
 
-**Look memory (unreleased source):** Reloading the Web page restores the last idol. Switching back recalls that idol’s outfit, pose and background without using a preset slot. Signature and Mobamas visibility are global. Web data is local to the site. Desktop saves the current appearance and per-idol looks at `$DSH_HOME/idol-desktop/preferences.json` and reads older saves. Pages in the same desktop profile follow the companion’s current appearance; an existing desktop save takes precedence over the browser cache. Idol stars, outfit stars and the three presets are local to each surface and **do not merge across Web and desktop**. Clearing site data removes the corresponding records. With restricted storage, edits may last only for the session.
+**Look memory:** Reloading the Web page restores the last idol. Switching back recalls that idol’s outfit, pose and background without using a preset slot. Signature and Mobamas visibility are global. Web data is local to the site. Desktop saves the current appearance and per-idol looks at `$DSH_HOME/idol-desktop/preferences.json` and reads older saves. Pages in the same desktop profile follow the companion’s current appearance; an existing desktop save takes precedence over the browser cache. Idol stars, outfit stars and the three presets are local to each surface and **do not merge across Web and desktop**. Clearing site data removes the corresponding records. With restricted storage, edits may last only for the session.
 
 Host/helper communication uses a local named pipe with a random handshake; pages use authenticated DSH RPC. The legacy `/yukimi` RPC and some internal names remain for compatibility. No additional TCP listener is opened. The helper receives session identifiers, titles, status and preset lines—not chat message bodies.
 
@@ -64,6 +65,8 @@ In the Windows `desktop` profile, subscribe with `ctx.on('idol/dialogue', handle
 
 ## Installation
 
+**Upgrading the same package:** No uninstall is necessary. On Windows, wait for sessions to go idle, disable the theme and let the companion exit before updating. An older running companion can lock the package directory (`EPERM`). Back up `$DSH_HOME/idol-desktop/preferences.json`, especially before downgrading: older versions discard per-idol looks when saving. Favorites and presets are stored separately. After upgrading, enable both the bundle and the `cgss-idol-theme` entry, then fully restart Desktop and its Host. A valid Electron 44.5.1 cache can be reused.
+
 ### Migrating from the old packages
 
 Renaming the GitHub repository does not automatically rename existing profile dependencies. Work while sessions are idle and back up your companion preferences first.
@@ -79,23 +82,22 @@ dsh plugin --profile web remove dsh-yukimi-theme
 dsh plugin --profile web remove dsh-idol-theme
 ~~~
 
-### Lightweight npm package (1.5.1)
+### Lightweight package (1.6.0)
 
-Use 1.5.0 or later for companion events and the right-hand preview fix.
+Download `dsh-cgss-idol-theme-1.6.0.tgz` from [GitHub Release v1.6.0](https://github.com/AlyceStocking/dsh-cgss-idol-theme/releases/tag/v1.6.0). Use **Plugins → Add plugin** with the local archive, or replace `dsh-cgss-idol-theme@1.6.0` in the commands below with the absolute archive path (including for `npx --package`). Keep the archive for future dependency reinstalls.
 
 The lightweight package contains all Web theme and companion code, **but no Electron binaries**. Web users do not need the companion runtime; Windows x64 companion users must install it explicitly after installing the plugin. There is no `postinstall`, and plugin startup never downloads Electron automatically.
 
 - npm page: <https://www.npmjs.com/package/dsh-cgss-idol-theme>
-- 1.5.1 registry tarball: <https://registry.npmjs.org/dsh-cgss-idol-theme/-/dsh-cgss-idol-theme-1.5.1.tgz>
-- **Check the npm page/registry for published versions. If the specified version returns 404, use the GitHub installation below first.** A version in the repository does not by itself prove npm publication.
+- **Check the registry for available npm versions.** If the specified version is not yet listed, use the GitHub Release archive above.
 
 Choose the profile you actually use; for desktop installation, use **DSH Desktop's own CLI**:
 
 ~~~sh
 # Web theme
-dsh plugin --profile web add dsh-cgss-idol-theme@1.5.1
+dsh plugin --profile web add dsh-cgss-idol-theme@1.6.0
 # Windows companion (also requires the runtime step below)
-dsh plugin --profile desktop add dsh-cgss-idol-theme@1.5.1
+dsh plugin --profile desktop add dsh-cgss-idol-theme@1.6.0
 ~~~
 
 ### Lightweight package: explicitly install the Windows companion runtime
@@ -103,15 +105,15 @@ dsh plugin --profile desktop add dsh-cgss-idol-theme@1.5.1
 On Windows x64, with Node.js **22.12.0 or newer** and npm, explicitly run:
 
 ~~~powershell
-npx --yes --package=dsh-cgss-idol-theme@1.5.1 dsh-cgss-idol-runtime install
-npx --yes --package=dsh-cgss-idol-theme@1.5.1 dsh-cgss-idol-runtime status
+npx --yes --package=dsh-cgss-idol-theme@1.6.0 dsh-cgss-idol-runtime install
+npx --yes --package=dsh-cgss-idol-theme@1.6.0 dsh-cgss-idol-runtime status
 ~~~
 
 If the Host uses a custom `DSH_HOME`, installation and status checks must target the same directory, for example:
 
 ~~~powershell
-npx --yes --package=dsh-cgss-idol-theme@1.5.1 dsh-cgss-idol-runtime install --dsh-home "D:\DSHData"
-npx --yes --package=dsh-cgss-idol-theme@1.5.1 dsh-cgss-idol-runtime status --dsh-home "D:\DSHData"
+npx --yes --package=dsh-cgss-idol-theme@1.6.0 dsh-cgss-idol-runtime install --dsh-home "D:\DSHData"
+npx --yes --package=dsh-cgss-idol-theme@1.6.0 dsh-cgss-idol-runtime status --dsh-home "D:\DSHData"
 ~~~
 
 The runtime is pinned to Electron **44.5.1 / Windows x64**, stored under `$DSH_HOME/idol-desktop/runtimes/electron-44.5.1-win32-x64/` (`DSH_HOME` defaults to `~/.dsh`), not an npx temporary directory. A valid cache of the same version is reused without downloading again. Currently, every `status` check and every Host startup that resolves the cache reads and SHA-256-verifies each file across the entire Electron cache (roughly several hundred MB). This verification is offline, but incurs disk I/O on every check/startup, not just the first validation. After installation and verification with `status`, check activation switches and **fully restart DSH Desktop and its Host**. The Host uses Electron from this fixed cache to run [desktop/main.cjs](<desktop/main.cjs>) from the currently installed plugin; retaining an npx temporary directory is unnecessary.
@@ -119,12 +121,12 @@ The runtime is pinned to Electron **44.5.1 / Windows x64**, stored under `$DSH_H
 Use `--archive` with a previously downloaded [official Electron zip](https://github.com/electron/electron/releases/download/v44.5.1/electron-v44.5.1-win32-x64.zip) for offline runtime installation:
 
 ~~~powershell
-npx --yes --package=dsh-cgss-idol-theme@1.5.1 dsh-cgss-idol-runtime install --archive "D:\Downloads\electron-v44.5.1-win32-x64.zip" --dsh-home "D:\DSHData"
+npx --yes --package=dsh-cgss-idol-theme@1.6.0 dsh-cgss-idol-runtime install --archive "D:\Downloads\electron-v44.5.1-win32-x64.zip" --dsh-home "D:\DSHData"
 ~~~
 
 Online downloads and `--archive` must both pass the same pinned SHA-256 check: `9b382492dcfee91f8f9e92c91f7972550a1b95d2299cac72279dab33a600d7db`, from the [official v44.5.1 SHASUMS256.txt](https://github.com/electron/electron/releases/download/v44.5.1/SHASUMS256.txt). `--archive` only avoids downloading the runtime; the npm package and dependencies needed by npx must also be cached to run fully offline.
 
-**A smaller npm download does not mean a smaller total companion disk footprint**: first use still requires a separate Electron download and extraction. Version 1.3.3 has launched the companion to `BRIDGE_READY` and shut it down cleanly under the actual DSH Electron executable using isolated preferences. Live user-session GUI interactions have not been exhaustively tested; CLI `Ready` alone is not companion startup acceptance. While npm is unavailable, use GitHub for the Web theme, or the published v1.3.0 complete package/source-build workflow below for the companion.
+**A smaller download does not mean a smaller total companion disk footprint**: first use still requires a separate Electron download and extraction. A `Ready` status verifies the runtime, not a running companion.
 
 ### GitHub Web theme installation (when npm is unavailable)
 
@@ -174,7 +176,7 @@ Updating an existing package can preserve disabled switches. Successful installa
 
 - Edit non-generated sections of [the client](lib/client.js) for page logic. After asset/catalog changes, run `npm run build:characters` and `npm run build:client`, and commit generated output for GitHub installs.
 - `npm run check` validates syntax and generated-data freshness. `npm test` covers cleanup, character switching, dialogue, notices, preferences, image-loading races, window bounds and package identity.
-- Optional Host check (DSH Desktop 0.3.0-rc.5): set `DSH_TEST_HOST_ROOT` to the installed `app.asar/dsh` and `DSH_TEST_ELECTRON` to the app executable, then run `node --test tests/host-installed-api.test.mjs`. It checks titles, pending questions, approvals, forks and subagents in fresh in-memory sessions, without opening user sessions or launching the companion window. The bridge reads registered session state on newer Hosts and falls back to the projection API on older Hosts.
+- Optional installed-runtime checks (DSH Desktop 0.4.0-rc.1): set `DSH_TEST_HOST_ROOT` to the installed `app.asar/dsh` and `DSH_TEST_ELECTRON` to the app executable, then run `node --test tests/host-installed-api.test.mjs tests/client-installed-timer.test.mjs`. Isolated processes check Cordis dependency resolution, timed requests and disposal, plus titles, pending questions, approvals, forks and subagents in memory. They do not open user sessions or launch the companion window.
 - `npm run pack:npm` builds and checks the lightweight archive, rejecting bundled Electron binaries and archives of 10 MB or larger. Full distributions still use `desktop:package` and `desktop:install -- --bundle-only`.
 - `npm run desktop:preview` uses synthetic state and isolated `build/preview-data/`; it does not call a model or alter production preferences.
 - `desktop:sync` is only a temporary development copy, not a dependency-source update or an old-package rename migration. Prefer `desktop:install` for managed installation; dependency reinstalls may overwrite temporary copies.

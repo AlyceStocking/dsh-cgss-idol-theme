@@ -270,6 +270,20 @@ test('root Agents from different sessions are monitored; live children are exclu
   assert.equal(h.state.snapshot().runningCount, 1);
 });
 
+test('an inherited partial turn cannot create fork-local blocking waits', t => {
+  const fork = agent('session-fork', { parentSession: 'parent', events: [
+    { type: 'turn/start', data: { turn: 1 } },
+    { type: 'approval/asked', data: { id: 'parent-approval' } },
+    { type: 'tool/call', data: { name: 'ask_user_question', callId: 'parent-call' } },
+    { type: 'approval/asked', data: { id: 'local' } },
+  ] });
+  fork.session.inheritedEventCount = 3;
+  const h = host({ roots: [fork], initial: new Map([[fork.id, { turnBoundary: { openTurnStartSeq: 0 } }]]) });
+  t.after(() => h.dispose());
+  assert.deepEqual(fork.reads, [3]);
+  assert.deepEqual(noticeKeys(h.state), ['approval:local']);
+});
+
 test('startup joins legacy open calls, continued question projections and unmatched approvals without reading earlier chat', t => {
   const old = { type: 'user/message', get data() { throw new Error('Old chat must not be read'); } };
   const events = [old, old,
@@ -354,6 +368,48 @@ test('question waterfall preserves next result and error identity and clears for
     assert.deepEqual(noticeKeys(h.state), []);
   }
   assert.equal(nextCalls, 3);
+});
+
+test('blocking approvals and timeouts are independent of a simultaneous legacy tool wait', async t => {
+  const root = agent('session-a');
+  const h = host({ roots: [root] });
+  t.after(() => h.dispose());
+  h.emit('session/event', root.session, { type: 'tool/call', data: { name: 'ask_user_question', callId: 'legacy' } });
+  const controller = new AbortController();
+  let resolveApproval, resolveTimeout;
+  const [approval] = h.emit('user-questions/request', { agent: root, questions: [{ intent: { kind: 'approval' } }] },
+    () => new Promise(resolve => { resolveApproval = resolve; }));
+  const [timeout] = h.emit('user-questions/request', { agent: root, timeout: { id: 'deadline' }, signal: controller.signal },
+    () => new Promise(resolve => { resolveTimeout = resolve; }));
+  assert.deepEqual(h.state.snapshot().notices.map(n => n.kind), ['question', 'approval', 'question']);
+  controller.abort();
+  assert.deepEqual(h.state.snapshot().notices.map(n => n.kind), ['question', 'approval']);
+  resolveTimeout('late'); assert.equal(await timeout, 'late');
+  resolveApproval('answer'); assert.equal(await approval, 'answer');
+  assert.deepEqual(noticeKeys(h.state), ['question:legacy']);
+});
+
+test('cancelling a foreground question preserves its continued projection and releases abort listeners', async () => {
+  const root = agent('session-a');
+  const h = host({ roots: [root] });
+  const { signal } = new AbortController();
+  const controller = new AbortController();
+  let resolve;
+  const [pending] = h.emit('user-questions/request', { agent: root, wait: { callId: 'timed' }, signal: controller.signal },
+    () => new Promise(done => { resolve = done; }));
+  h.project(root.session, 'userQuestions', questionView([{ callId: 'timed', state: 'continued' }]));
+  controller.abort();
+  assert.deepEqual(noticeKeys(h.state), ['question:timed']);
+  h.project(root.session, 'userQuestions', questionView([]));
+  assert.deepEqual(noticeKeys(h.state), []);
+  resolve('late'); await pending;
+  const [answer] = h.emit('user-questions/request', { agent: root, signal }, () => 'ok');
+  assert.equal(await answer, 'ok');
+  assert.equal(getEventListeners(signal, 'abort').length, 0);
+  const [unloading] = h.emit('user-questions/request', { agent: root, signal }, () => 'ok');
+  h.dispose();
+  assert.equal(getEventListeners(signal, 'abort').length, 0);
+  assert.equal(await unloading, 'ok');
 });
 
 test('the installed legacy tool request has no wait identity and still produces only one question bubble', async t => {

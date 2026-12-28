@@ -41,6 +41,7 @@ app.whenReady().then(async () => {
   await evaluate(readFileSync(path.join(__dirname, '../../lib/client.js'), 'utf8') + '\n;void 0;');
   await evaluate(`
     window.mount = () => plugin.apply({
+      inject([key], mount) { if (key === 'std:timer') mount(this); },
       get: key => key === 'slots' ? { inject() {} } : undefined,
       effect: fn => { const dispose = fn(); if (typeof dispose === 'function') disposers.push(dispose); }
     });
@@ -144,6 +145,7 @@ app.whenReady().then(async () => {
   await check(`historyFlow.remove(); chat.dataset.contentPhase='hero'; tap(); shortcutsIgnored()`, true, 'home leaves blank clicks and shortcuts to the host');
   await check(`views.append(historyFlow); chat.dataset.contentPhase='settling'; shortcutsIgnored()`, true, 'a loading conversation cannot enter either mode even with stale history');
   await check(`chat.dataset.contentPhase='active'; views.innerHTML='<div id="timeline" data-conversation-composer-overlay>Timeline</div>'; tap('timeline'); shortcutsIgnored()`, true, 'trajectory and stats do not disappear on click or hotkey');
+  await check(`views.innerHTML='<div id="ledger" data-trajectory-scroll></div>'; tap('ledger'); shortcutsIgnored()`, true, '0.4 trajectory has no legacy composer overlay marker');
   await check(`views.replaceChildren(historyFlow); chat.dataset.conversationVariant='embedded'; tap(); shortcutsIgnored()`, true, 'embedded chat is never the main conversation');
   await check(`chat.dataset.conversationVariant='main'; chat.inert=true; shortcutsIgnored()`, true, 'an open drawer keeps the inactive center column untouched');
   await check(`chat.inert=false; key('I',{altKey:true,shiftKey:true},document.getElementById('composer'))`, false, 'chat shortcuts still work with composer focus');

@@ -98,6 +98,7 @@ function fixture() {
   function mount() {
     const cleanup = [];
     plugin.apply({
+      inject([key], mount) { if (key === 'std:timer') mount(this); },
       get: key => key === 'slots' ? { inject() {} } : undefined,
       effect: fn => { const dispose = fn(); if (dispose) cleanup.push(dispose); },
     });

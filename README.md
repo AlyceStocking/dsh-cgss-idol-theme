@@ -8,6 +8,7 @@
 
 ## 功能与覆盖范围
 
+- **1.6.0 · 偶像事务所与 DSH 0.4**：适配 DSH `0.4.0-rc.1` 的 `std:timer` 服务，解决桌宠仍在运行但页面主题未激活的问题。长按小人（或右键桌宠 →「偶像事务所」）即可管理 190 位偶像的独立搭配。桌宠运行时，页面内不会再显示第二个小人。
 - **会话动效与操作栏修复（1.5.1）**：切换「对话 / 轨迹」时选中标记平滑滑动，输入框聚焦时恢复偶像印象色光晕。鼠标悬停在你的消息或助手回复上时，下方的时间和操作按钮一起下滑渐显；修复助手操作栏左侧圆角被裁切的问题。触屏设备保留操作栏，键盘聚焦时也会显示，动效遵循系统的「减少动态效果」设置。
 - **桌宠联动与阅读优化（1.5.0）**：同一 Host 的插件可同步桌宠外观、请求互动或换装，并接收角色切换和实际显示的台词。Web 端统一会话标题栏，改善时间戳与深浅色阅读对比，避免立绘遮挡右侧预览和工具栏。
 - **偶像配色与桌宠互动（1.4.0）**：Web 和桌宠按偶像切换深浅色板，改善首页与会话信息的可读性，保留签名原色；新增桌宠档案、房间互动与控制选项。
@@ -19,10 +20,10 @@
 
 - **偶像查询与收藏（1.3.2）**：Web 面板与 Windows 桌宠均使用单个可搜索下拉框，输入姓名或罗马字即可筛选。点击旁边的五角星收藏当前偶像，已收藏显示橙色实心星；下拉列表为收藏角色加星标并优先排列，组内保持目录顺序。支持方向键、Enter 选择与 Escape 关闭。收藏保存在各自的本地存储中，重开后保留；Web 与桌宠之间不共享收藏。
 
-- **偶像事务所（当前源码，未发布）**：长按小人打开面板。按姓名或罗马字搜索，结合头像选人。「衣装与姿态」中点衣装旁的星标，再点「只看收藏」筛选；搜索框旁的星标收藏的是偶像。「卡面画廊」点缩略图看大图，←/→ 翻页，应用才换背景，Esc 退出预览。「搭配预设」每人 3 组，保存、应用、覆盖或清空；覆盖和清空需确认。
-- **角色目录（当前源码，未发布）**：Web 和 Windows 桌宠均可选择 **190/190 位**偶像，包括向井拓海和村上巴。已补齐先前排除的 8 套衣装，按原页纠正 100 个旧图标对应关系，保留旧衣装顺序。npm 1.5.1 仍为 188 位。详见[收录报告](research/roster/README.md)与[例外清单](research/roster/coverage.json)。
+- **偶像事务所**：按姓名或罗马字搜索，结合头像选人。「衣装与姿态」中点衣装旁的星标，再点「只看收藏」筛选；搜索框旁的星标收藏的是偶像。「卡面画廊」点缩略图看大图，←/→ 翻页，应用才换背景，Esc 退出预览。「搭配预设」每人 3 组，保存、应用、覆盖或清空；覆盖和清空需确认。
+- **角色目录**：Web 和 Windows 桌宠均可选择 **190/190 位**偶像，包括向井拓海和村上巴。已补齐先前排除的 8 套衣装，按原页纠正 100 个旧图标对应关系，保留旧衣装顺序。详见[收录报告](research/roster/README.md)与[例外清单](research/roster/coverage.json)。
 - **素材目录**：1,883 套服装、7,532 张小人姿态图与 3,752 张 CGSS 背景的 URL。印象色、签名、Mobamas 卡片、贴纸与过场动画按角色数据提供；并非每位角色都有贴纸或过场动画。
-- **Web 背景与性能（当前源码，未发布）**：选中后先解码再换图。失败时保留上张成功卡面；若首张就失败，显示主题底色。恢复联网后自动重试，也可在页面面板再点一次当前背景；使用独立桌宠时可切到另一张再切回。搜索名单无须先展开全部角色和台词，空闲时不再每秒请求桌宠状态。[实现与测量](docs/phase2-performance.md)
+- **Web 背景与性能**：选中后先解码再换图。失败时保留上张成功卡面；若首张就失败，显示主题底色。恢复联网后自动重试，也可在 Web 画廊重新打开当前卡面并点「应用背景」；使用独立桌宠时可切到另一张再切回。搜索名单无须先展开全部角色和台词，空闲时不再每秒请求桌宠状态。[实现与测量](docs/phase2-performance.md)
 - **角色配色与阅读**：强调色和光晕跟随角色印象色，适配浅色/深色；聊天内容、工具和部分管理页面使用半透明磨砂底板，历史记录上下渐隐，输入卡片独立遮挡滚动内容。
 - **小人互动**：拖动、单击翻转并显示台词、双击换装、长按打开设置。聚焦后可用 Enter/空格互动、菜单键打开设置、Escape 关闭设置。Web 事务所可拖动右下角调整大小，或用「展开事务所」和「还原事务所」；Windows 独立设置窗可拖动、缩放并记住位置和大小。
 - **装饰与布局**：签名水印、可选 Mobamas 轮播（默认关闭），不额外预留装饰侧栏。宽度小于 1100px 或高度小于 640px 时自动隐藏卡片与签名，小人缩小；沉浸模式另有显示规则。
@@ -45,7 +46,7 @@
 - 支持跨显示器拖动、屏幕边界约束和透明空白区域鼠标穿透。小人位置与设置面板位置独立保存。
 - 只预热当前角色的当前服装与下一套，最多 8 张；解码缓存有并发与容量上限。换装等待解码，失败时保留原图；设置窗口不批量预热服装。
 
-**搭配记忆（当前源码）**：普通 Web 刷新后恢复上次的偶像。切走再回来，会恢复这位偶像上次的衣装、姿态和背景，不必先保存到预设。签名和 Mobamas 开关全员共用。浏览器按站点保存；桌面端在 `$DSH_HOME/idol-desktop/preferences.json` 保存当前外观及分角色搭配，兼容旧存档。同一 desktop profile 的页面跟随桌宠当前外观，已有桌宠存档优先于页面缓存。偶像收藏、衣装收藏和 3 组预设保存在各自的本地存储中，**双端不自动合并**。清除站点数据会清除相应记录；存储受限时，临时修改可能在关闭后丢失。
+**搭配记忆**：普通 Web 刷新后恢复上次的偶像。切走再回来，会恢复这位偶像上次的衣装、姿态和背景，不必先保存到预设。签名和 Mobamas 开关全员共用。浏览器按站点保存；桌面端在 `$DSH_HOME/idol-desktop/preferences.json` 保存当前外观及分角色搭配，兼容旧存档。同一 desktop profile 的页面跟随桌宠当前外观，已有桌宠存档优先于页面缓存。偶像收藏、衣装收藏和 3 组预设保存在各自的本地存储中，**双端不自动合并**。清除站点数据会清除相应记录；存储受限时，临时修改可能在关闭后丢失。
 
 Host 与辅助程序通过带随机握手的本机命名管道通信，页面使用 DSH 认证 RPC。保留旧 `/yukimi` RPC 与部分内部命名以兼容现有实现；没有新增 TCP 监听端口。传给桌宠的是会话标识、标题、状态和预设台词，不包含聊天正文。
 
@@ -81,6 +82,8 @@ export function apply(ctx) {
 
 ## 安装
 
+**从同名包升级**：不用卸载。Windows 请在会话空闲时先停用本主题，等桌宠进程退出再更新，避免旧进程占用目录导致 `EPERM`。备份 `$DSH_HOME/idol-desktop/preferences.json`，尤其是降级前：旧版本再次保存时会丢失新版的分角色搭配。这个文件不含单独保存在本地存储的收藏与预设。更新后检查包与 `cgss-idol-theme` 条目均已启用，完整重启 Desktop 和 Host。已有有效的 Electron 44.5.1 缓存可复用。
+
 ### 从旧包迁移
 
 仓库改名不会自动把已安装的旧包依赖改成新包。请在会话空闲时操作，并先备份桌宠偏好：
@@ -96,23 +99,22 @@ dsh plugin --profile web remove dsh-yukimi-theme
 dsh plugin --profile web remove dsh-idol-theme
 ```
 
-### 轻量 npm 包（1.5.1）
+### 轻量包（1.6.0）
 
-如需桌宠联动事件或右侧预览修复，请使用 1.5.0 或更高版本。
+从 [GitHub Release v1.6.0](https://github.com/AlyceStocking/dsh-cgss-idol-theme/releases/tag/v1.6.0) 下载 `dsh-cgss-idol-theme-1.6.0.tgz`，在「插件 → 添加插件」选择本地压缩包，或把下面命令中的 `dsh-cgss-idol-theme@1.6.0` 换成该文件的绝对路径（同样适用于 `npx --package`）。请保留安装用的文件，方便日后重装依赖。
 
 轻量包包含全部 Web 主题与桌宠代码，**不包含 Electron 二进制**。Web 用户无需安装桌宠运行时；Windows x64 桌宠用户需在安装插件后显式安装运行时。没有 `postinstall`，插件启动也不会自动下载 Electron。
 
 - npm 页面：<https://www.npmjs.com/package/dsh-cgss-idol-theme>
-- 1.5.1 registry tarball：<https://registry.npmjs.org/dsh-cgss-idol-theme/-/dsh-cgss-idol-theme-1.5.1.tgz>
-- **npm 可用版本以页面/registry 为准；若指定版本返回 404，请先使用下方 GitHub 安装方式。** 仓库中的版本号不等于 npm 已发布。
+- **npm 可用版本以 registry 为准**。若指定版本尚未上架，请用上面的 GitHub Release 轻量包。
 
 按实际使用的 profile 二选一；desktop 安装使用 **DSH Desktop 自带 CLI**：
 
 ```sh
 # Web 主题
-dsh plugin --profile web add dsh-cgss-idol-theme@1.5.1
+dsh plugin --profile web add dsh-cgss-idol-theme@1.6.0
 # Windows 桌宠（还需下一步安装运行时）
-dsh plugin --profile desktop add dsh-cgss-idol-theme@1.5.1
+dsh plugin --profile desktop add dsh-cgss-idol-theme@1.6.0
 ```
 
 ### 轻量包：显式安装 Windows 桌宠运行时
@@ -120,15 +122,15 @@ dsh plugin --profile desktop add dsh-cgss-idol-theme@1.5.1
 在 Windows x64 上使用 Node.js **22.12.0 或以上**及 npm，显式运行：
 
 ```powershell
-npx --yes --package=dsh-cgss-idol-theme@1.5.1 dsh-cgss-idol-runtime install
-npx --yes --package=dsh-cgss-idol-theme@1.5.1 dsh-cgss-idol-runtime status
+npx --yes --package=dsh-cgss-idol-theme@1.6.0 dsh-cgss-idol-runtime install
+npx --yes --package=dsh-cgss-idol-theme@1.6.0 dsh-cgss-idol-runtime status
 ```
 
 若 Host 使用自定义 `DSH_HOME`，安装和状态检查必须指向同一目录，例如：
 
 ```powershell
-npx --yes --package=dsh-cgss-idol-theme@1.5.1 dsh-cgss-idol-runtime install --dsh-home "D:\DSHData"
-npx --yes --package=dsh-cgss-idol-theme@1.5.1 dsh-cgss-idol-runtime status --dsh-home "D:\DSHData"
+npx --yes --package=dsh-cgss-idol-theme@1.6.0 dsh-cgss-idol-runtime install --dsh-home "D:\DSHData"
+npx --yes --package=dsh-cgss-idol-theme@1.6.0 dsh-cgss-idol-runtime status --dsh-home "D:\DSHData"
 ```
 
 运行时固定为 Electron **44.5.1 / Windows x64**，保存在 `$DSH_HOME/idol-desktop/runtimes/electron-44.5.1-win32-x64/`（默认 `DSH_HOME` 为 `~/.dsh`），而不是 npx 临时目录。有效的同版本缓存直接复用，不重复下载。当前每次执行 `status`，以及 Host 启动时解析缓存，都会逐文件读取并进行 SHA-256 校验，覆盖整个 Electron 缓存（约几百 MB）；此校验不联网，但每次检查/启动都有磁盘 I/O 成本，并非仅首次验证。安装并用 `status` 确认后，检查插件开关并**完整重启 DSH Desktop 与 Host**；Host 使用固定缓存中的 Electron 运行当前已安装插件的 [desktop/main.cjs](<desktop/main.cjs>)，无需保留 npx 临时目录。
@@ -136,12 +138,12 @@ npx --yes --package=dsh-cgss-idol-theme@1.5.1 dsh-cgss-idol-runtime status --dsh
 可通过 `--archive` 使用预先下载的[官方 Electron zip](https://github.com/electron/electron/releases/download/v44.5.1/electron-v44.5.1-win32-x64.zip)，离线安装运行时：
 
 ```powershell
-npx --yes --package=dsh-cgss-idol-theme@1.5.1 dsh-cgss-idol-runtime install --archive "D:\Downloads\electron-v44.5.1-win32-x64.zip" --dsh-home "D:\DSHData"
+npx --yes --package=dsh-cgss-idol-theme@1.6.0 dsh-cgss-idol-runtime install --archive "D:\Downloads\electron-v44.5.1-win32-x64.zip" --dsh-home "D:\DSHData"
 ```
 
 在线下载与 `--archive` 都必须通过相同的固定 SHA-256 校验：`9b382492dcfee91f8f9e92c91f7972550a1b95d2299cac72279dab33a600d7db`，来源为[官方 v44.5.1 SHASUMS256.txt](https://github.com/electron/electron/releases/download/v44.5.1/SHASUMS256.txt)。`--archive` 只免除运行时下载；npx 所需的 npm 包及依赖也必须已缓存，才能在完全离线时执行。
 
-**轻量 npm 下载不等于桌宠总磁盘占用变小**：首次使用桌宠仍需单独下载、解压 Electron。1.3.3 已在真实 DSH Electron 执行环境中验证独立桌宠启动至 `BRIDGE_READY` 并正常关闭（隔离偏好目录）；尚未逐项验证真实用户会话的 GUI 交互，不能将 CLI 的 `Ready` 单独视为桌宠现场验收通过。npm 尚不可用时先用 GitHub 安装 Web 主题；桌宠可使用下方已发布的 v1.3.0 完整包或源码完整构建流程。
+**轻量包下载不等于桌宠总磁盘占用变小**：首次使用桌宠仍需单独下载、解压 Electron。`status` 显示 `Ready` 仅表示运行时可用，不代表桌宠已启动。
 
 ### GitHub 安装 Web 主题（npm 不可用时）
 
@@ -190,7 +192,7 @@ GitHub 源码不包含被 Git 忽略的 Electron 二进制。此完整包流程�
 
 - 编辑 `lib/client.js` 中非生成区块迭代页面逻辑；素材与角色数据变更后运行 `npm run build:characters` 和 `npm run build:client`。提交生成产物，保证 GitHub 源码安装可加载。
 - `npm run check` 检查语法和生成数据同步；`npm test` 检查主题清理、角色切换、台词、桌宠提醒、偏好、加载竞态、窗口边界和包身份契约。
-- 可选 Host 回归（DSH Desktop 0.3.0-rc.5）：将 `DSH_TEST_HOST_ROOT` 指向安装包的 `app.asar/dsh`，`DSH_TEST_ELECTRON` 指向该应用的可执行文件，再运行 `node --test tests/host-installed-api.test.mjs`。测试在新进程的内存会话中检查标题、待答问题、审批、分支和子代理；不打开用户会话，不启动桌宠窗口。新版从会话状态表读取已注册状态，旧版回退到投影接口。
+- 可选安装版回归（DSH Desktop 0.4.0-rc.1）：将 `DSH_TEST_HOST_ROOT` 指向安装包的 `app.asar/dsh`，`DSH_TEST_ELECTRON` 指向应用可执行文件，运行 `node --test tests/host-installed-api.test.mjs tests/client-installed-timer.test.mjs`。在隔离进程中检查真实 Cordis 依赖解析、定时请求和卸载，以及内存会话的标题、待答问题、审批、分支和子代理；不打开用户会话，不启动桌宠窗口。
 - `npm run pack:npm` 生成并检查轻量包，拒绝混入 Electron 二进制，并限制压缩包小于 10 MB；完整包仍使用 `desktop:package` 和 `desktop:install -- --bundle-only`。
 - `npm run desktop:preview` 使用隔离的 `build/preview-data/` 和合成状态，不调用模型、不修改正式偏好。
 - `desktop:sync` 仅用于临时开发同步，不能更新 profile 的依赖来源，也不是旧包更名迁移工具。正式安装使用 `desktop:install`；后续包管理器重装可能覆盖临时同步内容。
